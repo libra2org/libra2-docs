@@ -74,7 +74,7 @@ It can handle up to 2^16 64-bit transfers before requiring a rollover to the act
 During this accumulation, the pending balance chunks can grow up to 32 bits each.
 
 The actual balance consists of eight chunks, supporting 128-bit values.
-After any operation the actual balance should be [normalized](#normaliztion) back to 16-bit chunks to maintain efficient decryption.
+After any operation the actual balance should be [normalized](/build/smart-contracts/confidential-asset#normalization) back to 16-bit chunks to maintain efficient decryption.
 
 The `ConfidentialBalance` struct from the `confidential_balance` module is used to represent both the pending and actual balances:
 

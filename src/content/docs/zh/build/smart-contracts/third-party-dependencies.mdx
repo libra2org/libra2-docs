@@ -8,13 +8,13 @@ import { Aside, FileTree } from '@astrojs/starlight/components';
 
 ## 多 DEX 路由器示例
 
-多 DEX 路由器积极利用第三方依赖.与其提交多笔交易分别与不同 DEX 及其 swap 路径中的各自 [entry](/zh/build/smart-contracts/book/functions#entry-modifier) 函数交互,不如让一个模块(或 [脚本](/zh/build/smart-contracts/book/modules-and-scripts#scripts))将所有独立的 DEX 调用合并为一笔原子交易.多 DEX 路由器通过引用并调用每个第三方 DEX 模块中的函数来实现这一点.
+多 DEX 路由器积极利用第三方依赖.与其提交多笔交易分别与不同 DEX 及其 swap 路径中的各自 [entry](/zh/build/smart-contracts/book/functions#entry-修饰符) 函数交互,不如让一个模块(或 [脚本](/zh/build/smart-contracts/book/modules-and-scripts#脚本))将所有独立的 DEX 调用合并为一笔原子交易.多 DEX 路由器通过引用并调用每个第三方 DEX 模块中的函数来实现这一点.
 
 ## 来源
 
 第三方依赖的可靠性和可用信息量会因其来源而异.具体来说,部分实例可能没有文档,且逻辑可能被重构.
 
-应始终优先选择与链上已部署模块验证过的源代码,如 [Git 仓库](#git-repository) 和 [本地源代码](#local-source-code).如果这些不可用,还可以依赖其他可用代码,如 [反编译代码](#decompiled-code),[字节码](#bytecode) 和基于 [ABI](#abi) 手工编写的代码.
+应始终优先选择与链上已部署模块验证过的源代码,如 [Git 仓库](/zh/build/smart-contracts/third-party-dependencies#git-仓库) 和 [本地源代码](/zh/build/smart-contracts/third-party-dependencies#本地源代码).如果这些不可用,还可以依赖其他可用代码,如 [反编译代码](/zh/build/smart-contracts/third-party-dependencies#反编译代码),[字节码](/zh/build/smart-contracts/third-party-dependencies#字节码) 和基于 [ABI](#abi) 手工编写的代码.
 
 ### Git 仓库
 

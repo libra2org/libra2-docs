@@ -527,7 +527,7 @@ module 0x42::example {
 }
 ```
 
-[如前所述](#function-body),函数体是一个[表达式块](/zh/build/smart-contracts/book/variables).表达式块可以包含多条语句,其中最后一个表达式的值就是整个函数块的返回值.
+[如前所述](/zh/build/smart-contracts/book/functions#函数体),函数体是一个[表达式块](/zh/build/smart-contracts/book/variables).表达式块可以包含多条语句,其中最后一个表达式的值就是整个函数块的返回值.
 
 ```move
 module 0x42::example {
@@ -747,7 +747,7 @@ Move通过提供防止重入的内置保护机制使动态分派变得安全,用
 
 函数值的类型在[内联函数](#函数参数与-lambda-表达式)中已经介绍过.函数类型的表示方式例如 `|u64|bool`,表示一个接受数字并返回布尔值的函数.类型列表用逗号分隔,如 `|u64, bool|(bool,u4)`.
 
-函数类型可以有关联的能力,写作 `|u64|bool has copy`.多个能力用加号分隔,如 `|u64|bool has copy+drop`.如果没有提供能力,该值只能被移动和求值(关于函数值的求值,参见[下文](#function-evaluation)).
+函数类型可以有关联的能力,写作 `|u64|bool has copy`.多个能力用加号分隔,如 `|u64|bool has copy+drop`.如果没有提供能力,该值只能被移动和求值(关于函数值的求值,参见[下文](/zh/build/smart-contracts/book/functions#函数值的操作)).
 
 函数值可以存储在结构体或枚举的字段中.在这种情况下,字段类型继承结构体的能力:
 

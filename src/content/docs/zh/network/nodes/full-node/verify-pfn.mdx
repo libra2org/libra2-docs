@@ -36,7 +36,7 @@ curl 127.0.0.1:9101/metrics 2> /dev/null | grep "libra2_state_sync_version{.*\"s
 
   这应该显示同步状态数量的增加.您的节点可能需要几个小时才能快速同步到最新版本.最终,一旦快速同步完成,`libra2_state_sync_version{.*"synced"}`命令将返回节点当前同步的版本.
 
-  您可以在此处阅读有关快速同步的更多信息:[状态同步引导](/zh/network/nodes/configure/state-sync#bootstrapping-phase).
+  您可以在此处阅读有关快速同步的更多信息:[状态同步引导](/zh/network/nodes/configure/state-sync#引导阶段).
 </Aside>
 
 ### (可选)验证出站网络连接

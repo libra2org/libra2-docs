@@ -1,4 +1,4 @@
-import { ENV } from "~/lib/env";
+import { ENV } from "../lib/env";
 
 const ENABLE_MOVE_REFERENCE = ENV.ENABLE_MOVE_REFERENCE;
 const GITHUB_TOKEN = ENV.GITHUB_TOKEN;

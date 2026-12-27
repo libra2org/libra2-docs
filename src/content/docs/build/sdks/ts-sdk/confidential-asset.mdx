@@ -162,7 +162,7 @@ export const libra2 = new Libra2(config);
 
 ### Create Decryption Key (DK)
 
-To interact with the confidential asset, create a [unique key pair](/build/sdks/ts-sdk/confidential-asset#confidential-asset-store) first.
+To interact with the confidential asset, create a [unique key pair](/build/smart-contracts/confidential-asset#confidential-asset-store) first.
 
 Generate new:
 
@@ -260,7 +260,7 @@ Let's check the user's balance after the deposit.
 const userConfidentialBalance = await libra2.confidentialAsset.getBalance({ accountAddress: user.accountAddress, tokenAddress: TOKEN_ADDRESS });
 ```
 
-This method returns you the user's [`pending` and `actual`](/build/sdks/ts-sdk/confidential-asset#confidential-asset-store) confidential balances, and to [decrypt](/build/sdks/ts-sdk/confidential-asset#encryption-and-decryption) them, you can use `ConfidentialAmount` class
+This method returns you the user's [`pending` and `actual`](/build/smart-contracts/confidential-asset#confidential-asset-store) confidential balances, and to [decrypt](/build/smart-contracts/confidential-asset#encryption-and-decryption) them, you can use `ConfidentialAmount` class
 
 ```typescript
 export const getConfidentialBalances = async (
@@ -299,12 +299,12 @@ export const getConfidentialBalances = async (
 
 After you deposited to user's confidential balance, you can see, that he has, for instance `5n` at his `pending` balance, and `0n` at his `actual` balance.
 
-User can't operate with `pending` balance, so you could [rollover](/build/sdks/ts-sdk/confidential-asset#rollover-pending-balance) it to `actual` one.
+User can't operate with `pending` balance, so you could [rollover](/build/sdks/ts-sdk/confidential-asset#rollover) it to `actual` one.
 
 And to do so - use `libra2.confidentialAsset.rolloverPendingBalance`.
 
 <Aside type="caution">
-  Important note, that user's actual balance need to be [normalized](/build/sdks/ts-sdk/confidential-asset#normalize) before `rollover` operation.
+  Important note, that user's actual balance need to be [normalized](/build/sdks/ts-sdk/confidential-asset#normalization) before `rollover` operation.
 </Aside>
 
 To cover [normalization](#normalization) & `rollover` simultaneously, you could use `libra2.confidentialAsset.safeRolloverPendingCB`.
@@ -329,7 +329,7 @@ export const safelyRolloverConfidentialBalance = async (
 
 ### Normalization
 
-Usually you don't need to explicitly call [normalization](/build/sdks/ts-sdk/confidential-asset#normalize)
+Usually you don't need to explicitly call [normalization](/build/sdks/ts-sdk/confidential-asset#normalization)
 
 In case you want to:
 
@@ -402,7 +402,7 @@ export const withdrawConfidentialBalance = async (
 
 ### Transfer
 
-For [transfer](/build/sdks/ts-sdk/confidential-asset#confidential-transfer) you need to know the recipient's encryption key and `libra2` account address
+For [transfer](/build/sdks/ts-sdk/confidential-asset#transfer) you need to know the recipient's encryption key and `libra2` account address
 
 Let's say you have a recipient's account address, let's get their encryption key.
 
@@ -455,7 +455,7 @@ export const transferConfidentialCoin = async (
 
 ### Key Rotation
 
-To do [key rotation](/build/sdks/ts-sdk/confidential-asset#rotate-encryption-key), you need to create a new decryption key and use `libra2.confidentialAsset.rotateCBKey`
+To do [key rotation](/build/sdks/ts-sdk/confidential-asset#key-rotation), you need to create a new decryption key and use `libra2.confidentialAsset.rotateCBKey`
 
 <Aside type="caution">
   But keep in mind, that `key-rotation` checks that pending balance equals 0.

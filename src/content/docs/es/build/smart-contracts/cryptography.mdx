@@ -10,10 +10,10 @@ La criptografía juega un papel integral en garantizar la seguridad, integridad,
 
 Move, a través del adaptador de Libra2, abarca varias herramientas criptográficas fundamentales:
 
-1. [Funciones Hash Criptográficas](#cryptographic-hash-functions) – Algoritmos que producen una salida de tamaño fijo (hash) a partir de datos de entrada de tamaño variable. Las funciones soportadas incluyen SHA2-256, SHA3-256, Keccak256 y Blake2b-256.
-2. [Verificación de Firmas Digitales](#digital-signature-verification) – Algoritmos para firmar un mensaje y así asegurar su integridad, autenticar al remitente, garantizar la no repudio, o cualquier combinación de estos. Los esquemas de firma soportados incluyen Ed25519, ECDSA y BLS.
-3. [Aritmética de Curvas Elípticas](#elliptic-curve-arithmetic) – Las curvas elípticas son uno de los bloques de construcción de primitivas criptográficas avanzadas, como firmas digitales, cifrado de clave pública o compartición verificable de secretos. Las curvas soportadas incluyen Ristretto255 y BLS12-381.
-4. [Pruebas de Conocimiento Cero (ZKP)](#building-powerful-cryptographic-applications) – Estas técnicas criptográficas permiten a una parte demostrar que una relación $R(x; w)$ se satisface sobre una declaración pública $x$ sin revelar el testigo secreto $w$ que la hace válida. Actualmente, soportamos verificación de ZKP Groth16 y verificación de pruebas de rango ZK Bulletproofs.
+1. [Funciones Hash Criptográficas](/es/build/smart-contracts/cryptography#funciones-hash-criptográficas) – Algoritmos que producen una salida de tamaño fijo (hash) a partir de datos de entrada de tamaño variable. Las funciones soportadas incluyen SHA2-256, SHA3-256, Keccak256 y Blake2b-256.
+2. [Verificación de Firmas Digitales](/es/build/smart-contracts/cryptography#verificación-de-firmas-digitales) – Algoritmos para firmar un mensaje y así asegurar su integridad, autenticar al remitente, garantizar la no repudio, o cualquier combinación de estos. Los esquemas de firma soportados incluyen Ed25519, ECDSA y BLS.
+3. [Aritmética de Curvas Elípticas](/es/build/smart-contracts/cryptography#aritmética-de-curvas-elípticas) – Las curvas elípticas son uno de los bloques de construcción de primitivas criptográficas avanzadas, como firmas digitales, cifrado de clave pública o compartición verificable de secretos. Las curvas soportadas incluyen Ristretto255 y BLS12-381.
+4. [Pruebas de Conocimiento Cero (ZKP)](/es/build/smart-contracts/cryptography#construyendo-aplicaciones-criptográficas-poderosas) – Estas técnicas criptográficas permiten a una parte demostrar que una relación $R(x; w)$ se satisface sobre una declaración pública $x$ sin revelar el testigo secreto $w$ que la hace válida. Actualmente, soportamos verificación de ZKP Groth16 y verificación de pruebas de rango ZK Bulletproofs.
 
 Tres principios fundamentales guían el diseño e integración de las extensiones criptográficas de Libra2 en Move:
 
@@ -119,7 +119,7 @@ Estos módulos soportan operaciones de bajo nivel como:
 
 Ejemplos de aplicaciones poderosas que se pueden construir encima incluyen:
 
-1. **Rollups de validez** – Consulta el ejemplo del verificador de [`groth16` zkSNARK](#groth16-zksnark-verifier).
+1. **Rollups de validez** – Consulta el ejemplo del verificador de [`groth16` zkSNARK](/es/build/smart-contracts/cryptography#verificador-de-groth16-zksnark).
 2. **Juegos basados en aleatoriedad** – Consulta el ejemplo del verificador de [`drand`](#verificando-aleatoriedad-desde-el-beacon-drand).
 3. **Aplicaciones de privacidad** – Consulta el ejemplo de `veiled_coin` (#veiled-coins).
 
@@ -149,7 +149,7 @@ Comparado con fijar una curva particular en el código (por ejemplo, implementan
 
 Aunque actualmente el módulo `crypto_algebra` solo soporta aritmética sobre curvas BLS12-381 (a través de los tipos marcadores declarados en [`libra2_std::bls12381_algebra`](https://github.com/libra2org/libra2-core/blob/main/libra2-move/framework/libra2-stdlib/sources/cryptography/bls12381_algebra.move)), más curvas serán soportadas en el futuro (por ejemplo, BN254, Ristretto255, BLS12-377, BW6-761, secp256k1, secp256r1).
 
-Como ejemplo, un desarrollador de Move puede implementar el popular esquema de firma de Boneh-Lynn-Shacham (BLS) de forma genérica sobre **cualquier** curva usando [parámetros de tipo](/build/smart-contracts/book/functions#parámetros-de-tipo) para el tipo de curva en su implementación:
+Como ejemplo, un desarrollador de Move puede implementar el popular esquema de firma de Boneh-Lynn-Shacham (BLS) de forma genérica sobre **cualquier** curva usando [parámetros de tipo](/build/smart-contracts/book/functions#type-parameters) para el tipo de curva en su implementación:
 
 ```rust
 use std::option;
@@ -197,7 +197,7 @@ assert(
 
 Para más casos de uso del módulo `crypto_algebra`, consulta algunos ejemplos de Move:
 
-1. [Verificando pruebas de Groth16 zkSNARK](#groth16-zksnark-verifier) sobre **cualquier** curva
+1. [Verificando pruebas de Groth16 zkSNARK](/es/build/smart-contracts/cryptography#verificador-de-groth16-zksnark) sobre **cualquier** curva
 2. [Verificando aleatoriedad desde el beacon `drand`](#verificando-aleatoriedad-desde-el-beacon-drand)
 
 ## Construyendo aplicaciones criptográficas poderosas

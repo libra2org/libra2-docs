@@ -74,7 +74,7 @@ Puede manejar hasta 2^16 transferencias de 64-bit antes de requerir un rollover 
 Durante esta acumulación, los chunks del balance pendiente pueden crecer hasta 32 bits cada uno.
 
 El balance actual consiste en ocho chunks, soportando valores de 128-bit.
-Después de cualquier operación el balance actual debe ser [normalizado](#normaliztion) de vuelta a chunks de 16-bit para mantener una desencriptación eficiente.
+Después de cualquier operación el balance actual debe ser [normalizado](/es/build/smart-contracts/confidential-asset#normalización) de vuelta a chunks de 16-bit para mantener una desencriptación eficiente.
 
 La estructura `ConfidentialBalance` del módulo `confidential_balance` se usa para representar tanto los balances pendientes como actuales:
 
@@ -103,7 +103,7 @@ Normalización asegura que los chunks siempre se reduzcan a tamaños manejables 
 Sin normalización, los chunks pueden crecer demasiado, lo que hace que el proceso de desencriptación (resolución de DL) sea significativamente más lento o incluso impráctico.
 Este mecanismo se aplica automáticamente al balance actual después de cada operación,
 asegurando que los usuarios puedan siempre desencriptar sus balances, incluso a medida que los balances crecen a través de múltiples transacciones.
-Solo después de un rollover, los usuarios son requeridos para normalizar el balance actual [manualmente](#normalization).
+Solo después de un rollover, los usuarios son requeridos para normalizar el balance actual [manualmente](/es/build/smart-contracts/confidential-asset#normalización).
 
 ### Encriptación Homomórfica
 
@@ -274,7 +274,7 @@ Funciona con ninguna prueba adicional ya que esta función utiliza las propiedad
 
 <Aside type="caution">
   El balance actual debe ser [normalizado](#normalización) antes de realizar un rollover.
-  Si no está normalizado, puede usar la función [`normalize`](#normalize) para hacerlo.
+  Si no está normalizado, puede usar la función [`normalize`](/es/build/smart-contracts/confidential-asset#normalización) para hacerlo.
 </Aside>
 
 <Aside type="caution">

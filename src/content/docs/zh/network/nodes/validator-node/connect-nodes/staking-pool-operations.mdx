@@ -333,4 +333,4 @@ libra2 node analyze-validator-performance \
 
 ## 跟踪奖励
 
-当有资金从质押合约 (staking\_contract) 转给运营者或质押者(即所有者)时,会触发“分发事件” (`DistributeEvent`).要追踪奖励情况,可以选择监听这个“分发事件”,或使用 [view 函数](/zh/build/apis#reading-state-with-the-view-function)查询质押合约中的金额 (`staking_contract_amounts`).这样可以查看到累积奖励 (`accumulated_rewards`) 和佣金数额 (`commission_amount`).
+当有资金从质押合约 (staking\_contract) 转给运营者或质押者(即所有者)时,会触发“分发事件” (`DistributeEvent`).要追踪奖励情况,可以选择监听这个“分发事件”,或使用 [view 函数](/zh/build/apis/fullnode-rest-api#使用-view-函数读取状态)查询质押合约中的金额 (`staking_contract_amounts`).这样可以查看到累积奖励 (`accumulated_rewards`) 和佣金数额 (`commission_amount`).

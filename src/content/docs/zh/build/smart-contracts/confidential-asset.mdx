@@ -74,7 +74,7 @@ struct ConfidentialAssetStore has key {
 在此累积过程中,待处理余额块可以增长到每个 32 位.
 
 实际余额由八个块组成,支持 128 位值.
-在任何操作之后,实际余额应[归一化](#normaliztion)回 16 位块以保持高效解密.
+在任何操作之后,实际余额应[归一化](/zh/build/smart-contracts/confidential-asset#归一化)回 16 位块以保持高效解密.
 
 `confidential_balance` 模块中的 `ConfidentialBalance` 结构用于表示待处理和实际余额:
 
@@ -103,7 +103,7 @@ struct ConfidentialBalance has drop {
 如果没有归一化,块可能会增长过大,使解密过程(解决 DL)显著变慢甚至不切实际.
 此机制在每次操作后自动应用于实际余额,
 确保用户始终可以解密其余额,即使余额通过多次交易增长.
-只有在滚动后,用户才需要[手动](#normalization)归一化实际余额.
+只有在滚动后,用户才需要[手动](/zh/build/smart-contracts/confidential-asset#归一化)归一化实际余额.
 
 ### 同态加密
 
@@ -265,15 +265,15 @@ public entry fun rollover_pending_balance(sender: &signer, token: Object<Metadat
 ```
 
 `rollover_pending_balance` 函数将待处理余额添加到实际余额中,将待处理余额重置为零.
-它无需额外证明即可工作,因为此函数利用了协议中使用的[同态加密](#homomorphic-encryption)的属性.
+它无需额外证明即可工作,因为此函数利用了协议中使用的[同态加密](/zh/build/smart-contracts/confidential-asset#同态加密)的属性.
 
 <Aside type="note">
   您不能直接从待处理余额中消费资金.必须先将其滚动到实际余额中.
 </Aside>
 
 <Aside type="caution">
-  在执行滚动之前,必须[归一化](#normalization)实际余额.
-  如果未归一化,可以使用 [`normalize`](#normalize) 函数进行归一化.
+  在执行滚动之前,必须[归一化](/zh/build/smart-contracts/confidential-asset#归一化)实际余额.
+  如果未归一化,可以使用 [`normalize`](/zh/build/smart-contracts/confidential-asset#归一化) 函数进行归一化.
 </Aside>
 
 <Aside type="caution">
@@ -342,7 +342,7 @@ public entry fun confidential_transfer(
 
 `confidential_transfer` 函数将代币从发送者的实际余额转移到接收者的
 待处理余额.发送者使用接收者的加密密钥加密转移的金额,使接收者的
-机密余额能够[同态](#homomorphic-encryption)更新.
+机密余额能够[同态](/zh/build/smart-contracts/confidential-asset#同态加密)更新.
 
 为了确保透明性,发送者还可以使用审计员的 EK 加密转移的金额,
 允许审计员在其端解密转移的金额.
@@ -662,7 +662,7 @@ public entry fun normalize(
 public fun is_normalized(user: address, token: Object<Metadata>): bool
 ```
 
-`normalize` 函数确保实际余额减少到 16 位块以实现[高效解密](#normalization).
+`normalize` 函数确保实际余额减少到 16 位块以实现[高效解密](/zh/build/smart-contracts/confidential-asset#归一化).
 这仅在 `rollover_pending_balance` 操作之前是必要的,后者要求实际余额事先归一化.
 
 所有其他函数,例如 `withdraw` 或 `confidential_transfer`,都隐式处理归一化,因此在这些情况下不需要手动归一化.

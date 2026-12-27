@@ -47,7 +47,7 @@ dark: '~/images/digital-asset-dark.svg',
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Description** | 可选字符串,少于 2048 字符(可通过 `MutatorRef` 修改).                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | **Name**        | 必填字符串,用于标识 `Collection`.名称在每个账户内必须唯一,即单个创建者账户不能创建多个同名 `Collection`.                                                                                                                                                                                                                                                                                                                                                                                                     |
-| **Royalty**     | 可选 [`Royalty`](/zh/move-reference/mainnet/libra2-token-objects/royalty#Royalty) 结构体,表示销售价格中归创作者的分成比例.可通过 [Royalty 模块](https://github.com/libra2org/libra2-core/blob/main/libra2-move/framework/libra2-token-objects/sources/royalty.move) 生成的 `MutatorRef` 修改.该模块是 DA 标准的扩展.示例见 [`libra2_token.move`](https://github.com/libra2org/libra2-core/blob/main/libra2-move/framework/libra2-token-objects/sources/libra2_token.move). |
+| **Royalty**     | 可选 [`Royalty`](https://github.com/libra2org/libra2-core/blob/12e36ecdc0ac855ec795dca40fded62025387075/libra2-move/framework/libra2-token-objects/doc/royalty.md#0x4_royalty_Royalty) 结构体,表示销售价格中归创作者的分成比例.可通过 [Royalty 模块](https://github.com/libra2org/libra2-core/blob/main/libra2-move/framework/libra2-token-objects/sources/royalty.move) 生成的 `MutatorRef` 修改.该模块是 DA 标准的扩展.示例见 [`libra2_token.move`](https://github.com/libra2org/libra2-core/blob/main/libra2-move/framework/libra2-token-objects/sources/libra2_token.move). |
 | **URI length**  | 可选字符串,少于 512 字符,链接到 `Collection` 相关内容(可通过 `MutatorRef` 修改).                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 ### 创建 `Collection`
@@ -159,7 +159,7 @@ public entry fun create_collection(creator: &signer) {
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Description** | 可选字符串,少于 2048 字符(可通过 `MutatorRef` 修改).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | **Name**        | 必填字符串,用于标识 `Collection`,在每个 `Collection` 内唯一.即单个 `Collection` 账户不能有多个同名 `Token`.                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| **Royalty**     | 可选 [`Royalty`](https://docs.libra2.org/reference/move/?branch=mainnet\&page=libra2-token-objects/doc/royalty.md#0x4_royalty_Royalty) 结构体,表示销售价格中归创作者的分成比例.可通过 [Royalty 模块](https://github.com/libra2org/libra2-core/blob/main/libra2-move/framework/libra2-token-objects/sources/royalty.move) 生成的 `MutatorRef` 修改(该模块为 DA 标准扩展,示例见 [`libra2_token.move`](https://github.com/libra2org/libra2-core/blob/main/libra2-move/framework/libra2-token-objects/sources/libra2_token.move)).通常 royalty 设置在 collection 上,但也可为单独的 `Token` 设置自定义分成比例. |
+| **Royalty**     | 可选 [`Royalty`](https://github.com/libra2org/libra2-core/blob/12e36ecdc0ac855ec795dca40fded62025387075/libra2-move/framework/libra2-token-objects/doc/royalty.md#0x4_royalty_Royalty) 结构体,表示销售价格中归创作者的分成比例.可通过 [Royalty 模块](https://github.com/libra2org/libra2-core/blob/main/libra2-move/framework/libra2-token-objects/sources/royalty.move) 生成的 `MutatorRef` 修改(该模块为 DA 标准扩展,示例见 [`libra2_token.move`](https://github.com/libra2org/libra2-core/blob/main/libra2-move/framework/libra2-token-objects/sources/libra2_token.move)).通常 royalty 设置在 collection 上,但也可为单独的 `Token` 设置自定义分成比例. |
 | **URI length**  | 可选字符串,少于 512 字符,链接到 `Collection` 相关内容(可通过 `MutatorRef` 修改).                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 ### 创建 Token
@@ -267,7 +267,7 @@ public entry fun mint_token(creator: &signer) {
 
 #### Token 转账
 
-可通过 [`object::transfer`](/zh/move-reference/mainnet/libra2-framework/object#transfer) 转移 `Token`.
+可通过 [`object::transfer`](https://github.com/libra2org/libra2-core/blob/12e36ecdc0ac855ec795dca40fded62025387075/libra2-move/framework/libra2-framework/doc/object.md#0x1_object_transfer) 转移 `Token`.
 
 ```move filename="example.move"
 public entry fun transfer<T: key>(owner: &signer, object: object::Object<T>, to: address)
@@ -386,7 +386,7 @@ module 0x42::example {
 2. 铸造灵魂绑定 `Token`.
 3. 管理 NFT 的资源.
 
-所有可用辅助函数见 `libra2_token` [参考文档](/zh/move-reference/mainnet/libra2-token-objects/libra2_token).
+所有可用辅助函数见 `libra2_token` [参考文档](https://github.com/libra2org/libra2-core/blob/12e36ecdc0ac855ec795dca40fded62025387075/libra2-move/framework/libra2-token-objects/doc/aptos_token.md).
 
 <Aside type="caution">
   使用 `libra2_token` 模块的主要限制是 Token 不可扩展(`mint` 函数不会返回 `ConstructorRef`).
@@ -413,7 +413,7 @@ public entry fun mint(
 
 #### 灵魂绑定 Token
 
-如需铸造灵魂绑定 `Token`,可调用 [`libra2_token::mint_soul_bound`](/zh/move-reference/mainnet/libra2-token-objects/libra2_token#mint_soul_bound):
+如需铸造灵魂绑定 `Token`,可调用 [`libra2_token::mint_soul_bound`](https://github.com/libra2org/libra2-core/blob/12e36ecdc0ac855ec795dca40fded62025387075/libra2-move/framework/libra2-token-objects/doc/aptos_token.md#0x4_libra2_token_mint_soul_bound):
 
 ```move filename="example.move"
 public entry fun mint_soul_bound(
