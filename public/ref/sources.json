@@ -1,7 +1,7 @@
 {
-  "core": "90de55130f4db2619376f55c7106a0e0a787bdf4",
+  "core": "4a1020e28aaca269490f26e7e727a353913a960c",
   "sha256": {
-    "genesis": "a812a6ddc6acd3e45482421df22d97723980aacbdbf2c9a60f67ae83d9837281",
+    "genesis": "7820b018b6c71d67b9e50b1086598f44388812cd36f00a600208b39a4dc62730",
     "protocols/independent/README.md": "2d71da730dcbd5cd079bf3f05e51a1e3fd8ed94c3e15bcc464c9e35fd9875893",
     "protocols/independent/operators.py": "5f797ccfe2fb820ad501383f4dcd45218220e95728a10275095a2a716682c2b2",
     "protocols/independent/spec.json": "52fed32d070874cb881e1ce1aa5277acd7472621cde52df7115884280f5e9f60",
@@ -13,7 +13,7 @@
     "protocols/sovereign/audit.py": "ecc6fed370729395653d8f2e9ebf9aeed4c4c04d66d29aac54592db1e5498672",
     "protocols/independent/economy.py": "77a80c08be1ae9aa40c192da78c12b6c42789c605e52e4e5bb934e9118543f76",
     "protocols/independent/registry.md": "f2a866dcd33a8596065cec2e82b38a8d7d5111cfd4f046372b6629dadabbbfe4",
-    "api/doc/spec.json": "6e40b2e354cfe2d1bf229bdc6bf66e2dc5e052e99464bc527cc7ca921f770bed",
+    "api/doc/spec.json": "0f31bcc3c91604e75b852e3f5fb07a1e7b6a9eb9d7be95ccea805eaf7e6a7c8a",
     "protocols/alink/mcp_v2.py": "c9384c41b1cf192ed8c6c4489ab84fe018d6e0245e8a5d41d3dae216331da679",
     "protocols/independent/study.py": "737a459482c0b4053d48bd37dfcb0cb8a56b539b2496d3899136decebe14245f",
     "protocols/sovereign/README.md": "a292c8ac4fbae9b86d49f037d51dd9ef24ca910818fa582fb1f517f3ae29a513",
@@ -42,11 +42,11 @@
     "protocols/institution/research.py": "8bad93083a5e6ab48faf37bf99c293d0c75d358f087e4fcf5c14f0f658a19a97",
     "protocols/institution/observatory.py": "1d63ad17c517e09512c4a9a40dd06fa6052b203d0a5eb2446051dcfaf42b5471",
     "protocols/institution/registry.md": "158edaeaeead7b6d9ab769be875d04b04dbf32ff9451fe3121bb8463399d9b66",
-    "protocols/exchange/README.md": "570de37d02b2ca05a2210728500086b4883b80bb3f799ced0563722266b1a49a",
+    "protocols/exchange/README.md": "4568e010219b15f0e898bfedcceeddcaea878cdf4cb0212200b7c4e1240e170c",
     "protocols/exchange/market/sources/exchange.move": "edadf18bdec5c48bd6fa30d292e1a6e3f8499a8abbb69075d6397b1723223f84",
     "protocols/exchange/spec.json": "930478ad1745cc1dd0a19865e154fc15f55400a64cc0b8c3d840d9b495dea382",
     "protocols/exchange/commands.sh": "38ccc9cf7f479a774939ac880bac18d7670121a3a3547af20cfc68e6cd53b042",
-    "protocols/exchange/campaign.py": "48d044f6e4ae3713c9a484b7e18ad93ab2c2e6b1e92cfa4469a303a3f8a7078b",
+    "protocols/exchange/campaign.py": "db2ec2b9ea014d4890148184612117d83d73a286bdaf58027d0c5611bbd4561e",
     "protocols/exchange/recovery.py": "c511d0ce4f4a4dcb4beff3bbec9f9fa862c8965fcedd24825e61c5876c3fe59a",
     "protocols/exchange/accounting.py": "015e23a6f82b62871b902f7c61ef19b5aa05c5d037bf159c4b79443cbd8546f4",
     "protocols/exchange/intelligence.py": "f5b3fa267dd19467ef569a87bb3e84daacaa12d36f90538fe962ad9b8b4ec1bf",
@@ -63,6 +63,9 @@
     "protocols/exchange/wire13.py": "59cfe8bc3050101bbff174a4aaaad1c5ac84f1bd14e6748987d02742ee19ab60",
     "protocols/exchange/view.py": "3b761a4a51f746f48aac07b9aa5a09d74ad7c6da7a712685e474bb696de6149d",
     "protocols/exchange/baseline.py": "e2f8eb0a5330a2eb5da0d22049a0b23a5296282c482e9b7d746cd9c0a349cf87",
-    "protocols/exchange/index.html": "3c6673693102d4fd8b52010c6eb1ccce50e1eef039e3d67b9693c0fe5d924b78"
+    "protocols/exchange/index.html": "3c6673693102d4fd8b52010c6eb1ccce50e1eef039e3d67b9693c0fe5d924b78",
+    "protocols/exchange/readiness.py": "7ec88f5255e4fb69e8007d69f9a5503fe41d978509ebab6ae4cc3c8fc66b220f",
+    "protocols/exchange/test_readiness.py": "3c08250102b926b1b4e45da1005a5700c756fb936c204ee6ba670b0908ad75ee",
+    "protocols/exchange/test_sealed.sh": "ef0e069fb3c6db0c25465b861a47201adeafbd0c41d49ef1c45f1778a02c39ed"
   }
 }
