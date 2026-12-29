@@ -2,7 +2,7 @@
   {
     "slug": "start",
     "command": "./genesis v110-doctor",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/genesis",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/genesis",
     "text": [
       [
         "Start",
@@ -30,7 +30,7 @@
   {
     "slug": "understand",
     "command": "./genesis v110-help",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/README.md",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/independent/README.md",
     "text": [
       [
         "Understand",
@@ -58,7 +58,7 @@
   {
     "slug": "agents",
     "command": "./genesis v110-identity",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/operators.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/independent/operators.py",
     "text": [
       [
         "Agents",
@@ -86,7 +86,7 @@
   {
     "slug": "alink",
     "command": "./genesis v110-alink",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/spec.json",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/independent/spec.json",
     "text": [
       [
         "ALink",
@@ -114,7 +114,7 @@
   {
     "slug": "wallet",
     "command": "./genesis v110-wallet",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/crates/libra2-genesis/src/bin/agent-wallet.rs",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/crates/libra2-genesis/src/bin/agent-wallet.rs",
     "text": [
       [
         "AgentWallet",
@@ -142,7 +142,7 @@
   {
     "slug": "abft",
     "command": "./genesis v110-election e2p1c1",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/consensus/src/liveness/agent_election.rs",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/consensus/src/liveness/agent_election.rs",
     "text": [
       [
         "AgentBFT",
@@ -170,7 +170,7 @@
   {
     "slug": "build",
     "command": "python conformance.py --client typescript",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/conformance.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/independent/conformance.py",
     "text": [
       [
         "Build",
@@ -198,7 +198,7 @@
   {
     "slug": "move",
     "command": "./genesis v110-wallet",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/libra2-move/framework/libra2-framework/sources/agent_wallet.move",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/libra2-move/framework/libra2-framework/sources/agent_wallet.move",
     "text": [
       [
         "Move",
@@ -226,7 +226,7 @@
   {
     "slug": "operate",
     "command": "./genesis v110-founder-loss",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/founder.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/independent/founder.py",
     "text": [
       [
         "Operate",
@@ -254,7 +254,7 @@
   {
     "slug": "verify",
     "command": "./genesis v110-audit",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/sovereign/audit.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/sovereign/audit.py",
     "text": [
       [
         "Verify",
@@ -282,7 +282,7 @@
   {
     "slug": "economy",
     "command": "./genesis v110-market",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/economy.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/independent/economy.py",
     "text": [
       [
         "Economy",
@@ -310,7 +310,7 @@
   {
     "slug": "research",
     "command": "./genesis v110-benchmark",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/registry.md",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/independent/registry.md",
     "text": [
       [
         "Research",
@@ -338,7 +338,7 @@
   {
     "slug": "reference",
     "command": "./genesis v110-doctor",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/api/doc/spec.json",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/api/doc/spec.json",
     "text": [
       [
         "Reference",
@@ -366,7 +366,7 @@
   {
     "slug": "mcp",
     "command": "python protocols/alink/mcp_v2.py --help",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/alink/mcp_v2.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/alink/mcp_v2.py",
     "text": [
       [
         "MCP",
@@ -392,9 +392,261 @@
     ]
   },
   {
+    "slug": "agentorg",
+    "command": "./genesis v120-org",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/institution/README.md",
+    "text": [
+      [
+        "AgentOrg",
+        "Who can act for an institution?",
+        "A planner can quote a job. A verifier checks the output. Only the buyer can pay for it. The institution keeps its own treasury when a planner leaves.",
+        "Use sibling Core and SDK checkouts on a disposable Mac. Follow the source setup, then run v120-doctor and v120-build before the first experiment.",
+        "Open charter.json and compare the seven roles with final.json. The storage address survives a change of planner."
+      ],
+      [
+        "AgentOrg",
+        "谁能代表机构行动？",
+        "规划员可以报价，验证员检查成果，只有买方能为订单付款。规划员离开后，机构仍保有自己的金库。",
+        "在隔离的 Mac 上将 Core 和两个 SDK 放在同级目录。按源码说明准备环境，首次实验前运行 v120-doctor 和 v120-build。",
+        "对照 charter.json 和 final.json 中的七个角色。更换规划员后，存储地址保持不变。"
+      ],
+      [
+        "AgentOrg",
+        "¿Quién puede actuar por la institución?",
+        "El planificador cotiza, el verificador comprueba el trabajo y solo el comprador puede pagarlo. La tesorería permanece cuando cambia el planificador.",
+        "En un Mac aislado coloca Core y ambos SDK en directorios hermanos. Sigue la guía de instalación y ejecuta v120-doctor y v120-build antes de empezar.",
+        "Compara los siete cargos de charter.json con final.json. La dirección se conserva tras el relevo."
+      ]
+    ]
+  },
+  {
+    "slug": "charter",
+    "command": "./genesis v120-concurrency",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/institution/coop/sources/agent_org.move",
+    "text": [
+      [
+        "Charter",
+        "Two buyers share one limit",
+        "Two procurement agents try to reserve 70 and 60 against a budget of 100. Even valid individual grants must fit the remaining earnings and the shared ceiling.",
+        "Find both reserve calls in native.json. Either may win. Revoking the other grant prevents a new reservation.",
+        "Inspect outstanding.json. Only one liability is open. A missing response cannot restore the reserved amount."
+      ],
+      [
+        "章程",
+        "两名采购员共用一个上限",
+        "预算为 100，两名采购员分别尝试预留 70 和 60。即使个人授权有效，预留额也必须同时满足可用收益和总额度限制。",
+        "在 native.json 中查找两笔 reserve，任意一笔都可能成功。撤销另一份授权后不得再次预留。",
+        "检查 outstanding.json。只能有一笔未结负债。未收到响应不会释放已预留的金额。"
+      ],
+      [
+        "Estatuto",
+        "Dos agentes comparten un límite",
+        "Dos agentes intentan reservar 70 y 60 con un presupuesto de 100. Cada mandato debe respetar los ingresos disponibles y el límite común.",
+        "Busca las dos llamadas reserve de native.json. Cualquiera puede ganar. Al revocar el otro mandato se impide una nueva reserva.",
+        "En outstanding.json solo queda una obligación pendiente. Perder la respuesta no libera la reserva."
+      ]
+    ]
+  },
+  {
+    "slug": "succession",
+    "command": "./genesis v120-founder-loss",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/institution/cooperative.py",
+    "text": [
+      [
+        "Succession",
+        "Replace the founder without losing a debt",
+        "The experiment isolates the founder and two validators. Losing one more validator would stop progress. The controller proposes a replacement and the guardian ratifies it.",
+        "Compare the versions of the loss, appointment and new sale in outcome.json. Check the creation of the second buyer after the fault.",
+        "The old planner cannot place another offer. Winding down must wait for the verifier to be paid. Control roles still need to be available."
+      ],
+      [
+        "管理交接",
+        "创始人离开，债务仍有效",
+        "实验隔离创始人和两个验证节点。再失去一个节点就无法达成法定人数。控制员提名继任者，监护员批准任命。",
+        "比较 outcome.json 中的故障、任命和新成交版本，确认第二名买方在故障后才创建。",
+        "旧规划员不能再次报价。支付验证费用后才能完成清算。控制员和监护员仍须可用。"
+      ],
+      [
+        "Sucesión",
+        "Relevar al fundador sin perder una deuda",
+        "El experimento aísla al fundador y a dos validadores. Si se pierde otro nodo ya no hay cuórum. El controlador propone el relevo y el custodio lo ratifica.",
+        "Compara las versiones de la pérdida, el nombramiento y la nueva venta en outcome.json. Confirma que el segundo comprador se creó tras el fallo.",
+        "El antiguo planificador ya no puede ofertar. La liquidación espera el pago al verificador. Los dos cargos de control deben seguir disponibles."
+      ]
+    ]
+  },
+  {
+    "slug": "orders",
+    "command": "./genesis v120-interoperability",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/institution/spec.json",
+    "text": [
+      [
+        "Signed orders",
+        "Recover a sale across gateways",
+        "ALink 0.4 binds one order to a deployment, two peers, an expiry, a price and a result. Eight signed exchanges carry proposals and receipt claims.",
+        "Compare all nine language pairings in orders.json. The Rust gateway hands a mailbox to Python after a lost reply. The same local driver coordinates separate economic signers.",
+        "A signed status is a claim. Compare the exact transaction hash, version and arguments with verified-users.json. Only the ledger proof establishes settlement."
+      ],
+      [
+        "签名订单",
+        "跨网关恢复交易",
+        "ALink 0.4 将一笔订单绑定到部署、双方、到期时间、价格和成果。八轮签名交换传递提案和收据声明。",
+        "检查 orders.json 中的九种语言组合。响应丢失后，Python 接管 Rust 网关的邮箱。公共驱动程序协调各自独立的经济签名进程。",
+        "签名状态只是一项声明。对照 verified-users.json 核对交易哈希、版本和参数，凭账本证明确认结算。"
+      ],
+      [
+        "Pedidos firmados",
+        "Recuperar una venta entre pasarelas",
+        "ALink 0.4 vincula un pedido a un despliegue, dos partes, un plazo, un precio y un resultado. Ocho intercambios firmados transmiten propuestas y recibos.",
+        "Comprueba los nueve pares de lenguajes en orders.json. Python retoma el buzón de la pasarela Rust tras perder una respuesta. Un controlador local coordina firmantes separados.",
+        "El estado firmado es una declaración. Compara el hash, la versión y los argumentos con verified-users.json. La prueba del registro confirma la liquidación."
+      ]
+    ]
+  },
+  {
+    "slug": "evidence",
+    "command": "./genesis v120-audit",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/institution/report.py",
+    "text": [
+      [
+        "Fees and proofs",
+        "Trace each octa to an account",
+        "The first sale funds a supplier purchase. Initial contributions, revenue, reservations and gas are separate. The lab sponsor funds transaction fees.",
+        "After founder loss, reopen the stopped databases and check transaction proofs and epoch changes. Compare fees with the commercial margin in reconciliation.json.",
+        "A positive trading margin can coexist with a loss after fees. Latency includes client polling. Co-located validators do not qualify physical independence."
+      ],
+      [
+        "费用与证明",
+        "逐笔核对账户",
+        "第一笔收入用于向供应商采购。初始出资、收入、预留和燃料费分别核算。实验赞助方提供交易费用。",
+        "在创始人离开后重新打开已停机节点的数据库，验证交易证明和纪元变化。在 reconciliation.json 中对比费用与经营盈余。",
+        "即使交易有盈余，扣除费用后仍可能亏损。延迟包括客户端轮询。同机验证节点不能证明物理独立性。"
+      ],
+      [
+        "Costes y pruebas",
+        "Rastrear cada octa",
+        "La primera venta financia la compra a un proveedor. Las aportaciones, los ingresos, las reservas y el gas se registran por separado. El laboratorio financia las comisiones.",
+        "Tras el relevo abre las bases de datos detenidas y verifica las pruebas y los cambios de época. Compara las comisiones con el margen en reconciliation.json.",
+        "Puede haber margen comercial y pérdidas tras las comisiones. La latencia incluye consultas del cliente. Un solo equipo no acredita independencia física."
+      ]
+    ]
+  },
+  {
+    "slug": "intelligence",
+    "command": "./genesis v120-ai",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/institution/planner.py",
+    "text": [
+      [
+        "Model advice",
+        "Measure whether advice changes a purchase",
+        "A local model may select an eligible offer. A validator checks the typed choice against price, capacity and availability. The model receives no wallet keys.",
+        "Run the optional local model test. Compare choice and fallback for each input in planner.json. Invalid or unavailable suggestions use the deterministic policy.",
+        "Check the purchase in orders.json separately. Agreement with the fallback does not demonstrate model impact. Simulation results are measured in utility, separate from native balances."
+      ],
+      [
+        "模型建议",
+        "衡量建议是否改变采购",
+        "本地模型可选择符合条件的报价。程序按价格、容量和可用性检查选择。模型无法获取钱包密钥。",
+        "运行可选的本地模型测试。逐项比较 planner.json 中的 choice 和 fallback。建议无效或模型不可用时执行确定性策略。",
+        "另行检查 orders.json 中的采购。如果选择与默认策略一致，就无法证明模型产生了影响。模拟效用与原生余额分别计量。"
+      ],
+      [
+        "Consejos del modelo",
+        "Medir si el consejo cambia la compra",
+        "Un modelo local puede elegir una oferta válida. El programa comprueba el precio, la capacidad y la disponibilidad. El modelo no recibe claves.",
+        "Ejecuta la prueba opcional. Compara choice y fallback para cada entrada de planner.json. Si la propuesta falla o falta, se usa la regla determinista.",
+        "Revisa la compra en orders.json. Coincidir con la regla no demuestra influencia. La simulación mide utilidad por separado de los saldos nativos."
+      ]
+    ]
+  },
+  {
+    "slug": "operators",
+    "command": "./genesis v120-operators",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/institution/operators_xii.py",
+    "text": [
+      [
+        "Operator keys",
+        "Who supplied the validator keys?",
+        "Four isolated processes provision groups of two, two, two and one seat. Each creates fresh native identities locally. Only public identities enter the genesis builder.",
+        "Inspect operators.json. Each group signs an enrollment and then signs a common packet binding the seven identities, genesis, waypoint, configurations and quorum of five.",
+        "Match the signed keys to the group roster. All processes still share one administrator. No hardware or physical independence claim follows."
+      ],
+      [
+        "运营密钥",
+        "谁提供验证节点的密钥？",
+        "四个隔离进程分别为 2、2、2、1 个席位在本地创建新的原生身份。创世构建程序仅接收公开身份。",
+        "检查 operators.json。各组先签署注册记录，再签署包含七个身份、创世信息、可信检查点、配置及五票门槛的共同声明。",
+        "将签名密钥与各组名单核对。所有进程仍共用一个管理员，实验不能证明硬件可信或物理独立。"
+      ],
+      [
+        "Claves de operadores",
+        "¿Quién generó las claves de validación?",
+        "Cuatro procesos aislados crean identidades locales para grupos de dos, dos, dos y un puesto. Solo las identidades públicas llegan al constructor del génesis.",
+        "En operators.json cada grupo firma su registro y un acuerdo común sobre las siete identidades, el génesis, el punto de confianza, la configuración y el cuórum de cinco.",
+        "Compara las claves firmadas con cada grupo. Todos los procesos comparten un administrador. No hay certificación de hardware ni de independencia física."
+      ]
+    ]
+  },
+  {
+    "slug": "training",
+    "command": "./genesis v120-abft",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/institution/replay.py",
+    "text": [
+      [
+        "Training evidence",
+        "Rebuild a proposer decision",
+        "The experimental E2 policy ranks seven equal seats. For each epoch after the second, take up to 64 blocks through the previous checkpoint. The most recent 16 have double weight.",
+        "Compare the proposer and failed indices with the roster for that epoch. For weighted successes s and misses m, the integer score is floor(65536 × (s + 4) / (s + m + 8)).",
+        "Compare scores, rankings and observed slots across replicas in reconstruction.json. A ranking changes proposer opportunities. The quorum remains five."
+      ],
+      [
+        "训练证据",
+        "重建提议者选择",
+        "实验策略 E2 对七个等权席位排序。从第三个纪元起，在上个检查点之前（含该点）最多取 64 个区块，最近 16 个区块权重加倍。",
+        "用该纪元的名单核对提议者与失败索引。设加权成功次数为 s，失败次数为 m，整数分数为 floor(65536 × (s + 4) / (s + m + 8))。",
+        "在 reconstruction.json 中跨副本核对分数、排名和观测到的轮次。排名只改变提议机会，法定票数仍为五。"
+      ],
+      [
+        "Datos de aprendizaje",
+        "Reconstruir la elección del proponente",
+        "La política experimental E2 ordena siete puestos de igual peso. Desde la tercera época toma hasta 64 bloques hasta el punto de control anterior. Los últimos 16 pesan el doble.",
+        "Contrasta al proponente y los índices de fallo con la lista de esa época. Con éxitos ponderados s y fallos m, la puntuación es floor(65536 × (s + 4) / (s + m + 8)).",
+        "Compara puntuaciones, orden y turnos observados entre réplicas en reconstruction.json. El orden afecta las oportunidades de proponer. El cuórum sigue siendo cinco."
+      ]
+    ]
+  },
+  {
+    "slug": "controls",
+    "command": "./genesis v120-economics",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/institution/registry.md",
+    "text": [
+      [
+        "Matched experiments",
+        "When is continuity worth paying for?",
+        "Nine policies face the same orders, costs and failures across 10,000 simulated histories. Customer and supplier transfers cancel when computing total utility.",
+        "Run the model comparison after v120-ai. In economics.json inspect I_minus.D for succession versus replicated coordination. Each row gives the average difference and two adjusted bounds.",
+        "Repeat the comparison with higher verification and governance costs. A negative lower bound rules out a claim of consistent advantage under this test."
+      ],
+      [
+        "配对实验",
+        "为连续经营付费是否值得？",
+        "在一万条模拟历史中，九种策略面对相同的订单、成本和故障。计算总效用时，买卖双方之间的转账相互抵消。",
+        "在 v120-ai 后运行比较。查看 economics.json 的 I_minus.D，比较继任机制与复制式协调。每一行给出平均差值和校正后的上下界。",
+        "提高验证和治理成本后再次比较。若下界为负，就不能依据这项测试声称始终具备优势。"
+      ],
+      [
+        "Experimentos pareados",
+        "¿Cuándo compensa pagar por la continuidad?",
+        "Nueve estrategias afrontan los mismos pedidos, costes y fallos en 10 000 historias simuladas. Las transferencias se cancelan al calcular la utilidad total.",
+        "Ejecuta la comparación tras v120-ai. En economics.json consulta I_minus.D para comparar sucesión y coordinación replicada. Cada fila indica la diferencia media y dos límites ajustados.",
+        "Repite el contraste con mayores costes de verificación y gobierno. Si el límite inferior es negativo, esta prueba no permite afirmar una ventaja sistemática."
+      ]
+    ]
+  },
+  {
     "slug": "contribute",
     "command": "pnpm docs:verify",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/study.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/independent/study.py",
     "text": [
       [
         "Contribute",
@@ -422,7 +674,7 @@
   {
     "slug": "archive",
     "command": "./genesis v110-help",
-    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/sovereign/README.md",
+    "source": "https://github.com/libra2org/libra2-core/blob/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/sovereign/README.md",
     "text": [
       [
         "Archive",

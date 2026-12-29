@@ -1,12 +1,12 @@
 {
-  "core": "c201e1f67a6b43412d4d1dd4d66b886f3aff2d66",
+  "core": "2306e8e80ef7fc2bdf74025008d6b77a6708962d",
   "sha256": {
-    "genesis": "1c7e436db2052f050c6588abc2be37e0ccda744a11de46a92ad4c24959826c5c",
+    "genesis": "67c9dcdf688911dcfac8f4f60ef19735828a90fad88106b4bedfe62cae3f6be4",
     "protocols/independent/README.md": "2d71da730dcbd5cd079bf3f05e51a1e3fd8ed94c3e15bcc464c9e35fd9875893",
     "protocols/independent/operators.py": "5f797ccfe2fb820ad501383f4dcd45218220e95728a10275095a2a716682c2b2",
     "protocols/independent/spec.json": "52fed32d070874cb881e1ce1aa5277acd7472621cde52df7115884280f5e9f60",
-    "crates/libra2-genesis/src/bin/agent-wallet.rs": "0118ad87a800d612a9fed0860b2c1580d5e99c85a94e5ba4814fdd0e617fc818",
-    "consensus/src/liveness/agent_election.rs": "fa5adec2dad3da093e13159e2e97934c813b234cb0dcdf9c4a5bb548359a85b6",
+    "crates/libra2-genesis/src/bin/agent-wallet.rs": "4d5fbc041d126fd7ca3a09ac92439846d77f64a3bfe629183535ce138f7c4afb",
+    "consensus/src/liveness/agent_election.rs": "b85b3d3c05037c01fb06b159f2e8159bb6f6e579626adf0995a7a379593cce38",
     "protocols/independent/conformance.py": "5de52a27c61a43c5b2d6b02b563d8212035414736afbc420fadc5fd82a6f8484",
     "libra2-move/framework/libra2-framework/sources/agent_wallet.move": "c739ce461e04bdc64b5915ef573eda75836718d675bb433a63f85f2d8519a015",
     "protocols/independent/founder.py": "65116c052a5319ece436197652ca2425c212ccba803f7ba13adf2d9acbf164a7",
@@ -28,7 +28,19 @@
     "protocols/independent/custody.py": "e61f3a8a8f195d2dfb11a5684462626cefd7b1b96d92c0fe63b0488d22e701ab",
     "protocols/sovereign/vanish.py": "0ad171d7dc0140acef2bae566117561c506e690fd932c5a7c57ba8b0a63a965b",
     "protocols/sovereign/operator_x.py": "0adeecffa21d337cfeace06087ea9cb0737dedf127ba3199530e1a1b3ccb0b66",
-    "consensus/src/quorum_store/batch_proof_queue.rs": "9ba52575092209a933a374ee1e406c534bf896450b46ed9e923e07d09d72a960",
-    "protocols/sovereign/wallet_drill.py": "3e81b3ea7a81db747d89628147b709011f9e74b492d7c762e7c986f800161bd5"
+    "consensus/src/quorum_store/batch_proof_queue.rs": "67ca6b4e72b9bcac72ebc64c3aa49fa17b0c0e615e135b259675e4d3c97e35b7",
+    "protocols/sovereign/wallet_drill.py": "3e81b3ea7a81db747d89628147b709011f9e74b492d7c762e7c986f800161bd5",
+    "protocols/institution/README.md": "90627d13efb007c4d2cc3c2cc4e55e1a7b1c6bc388ad574ec67341d081c017da",
+    "protocols/institution/coop/sources/agent_org.move": "8086f18c37e60585410dd8bfb4e65ab128d68e4ae6d45042dea7ad9e338abcc1",
+    "protocols/institution/spec.json": "8727614b6cc1ffa62540a2afbcde609370663f9784ea303595698d27fc28fbb0",
+    "protocols/institution/commands.sh": "518a1c6b0264df505449b087ae176e3ffd5700d1ca4d3d8a17c058d7f2114163",
+    "protocols/institution/cooperative.py": "8025e2c5502cc5dbc6746902098acb82e713a9bb9f64082b6bb1d31104028cbb",
+    "protocols/institution/replay.py": "85559fee39cc335d428ea91255f2cb19c5366f3af6e00f9b940f5feaa5d441ed",
+    "protocols/institution/report.py": "eeaa91c664604b22f0a622ad7de3bc58b5e0500364ccb0fa6eba0a48b209b430",
+    "protocols/institution/planner.py": "4c1ff53063825217a1d455c94316c75ec01238cf2c9e7f4cab2e4f1c4699be0b",
+    "protocols/institution/operators_xii.py": "e2bec5803ba8fb5e07cccc18a78a4125fd27f380e13c736b16ce3df267925574",
+    "protocols/institution/research.py": "8bad93083a5e6ab48faf37bf99c293d0c75d358f087e4fcf5c14f0f658a19a97",
+    "protocols/institution/observatory.py": "1d63ad17c517e09512c4a9a40dd06fa6052b203d0a5eb2446051dcfaf42b5471",
+    "protocols/institution/registry.md": "158edaeaeead7b6d9ab769be875d04b04dbf32ff9451fe3121bb8463399d9b66"
   }
 }

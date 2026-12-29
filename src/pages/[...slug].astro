@@ -33,6 +33,10 @@ const data = JSON.parse(fs.readFileSync("public/ref/interfaces.json", "utf8")) a
   string,
   string[]
 >;
+const orgSpec = JSON.parse(fs.readFileSync("public/ref/0.4.0.json", "utf8")) as {
+  methods: string[];
+  statuses: string[];
+};
 const lab = tr("Local experiment", "本地实验", "Prueba local");
 const source = tr("Source", "来源", "Fuente");
 const stages = tr(
@@ -95,13 +99,13 @@ const stages = tr(
       >
       <select id="version" aria-label="Version"
         ><option value="">{tr("All versions", "所有版本", "Versiones")}</option><option>X</option
-        ><option>XI</option></select
+        ><option>XI</option><option>XII</option></select
       ><div id="results"></div>
     </dialog>
     <div class="frame">
       <aside>
         <details open>
-          <summary>{tr("Handbook", "手册", "Manual")} <span>1.0</span></summary>
+          <summary>{tr("Handbook", "手册", "Manual")} <span>1.1</span></summary>
           <nav>
             {
               chapters.map((c, j) => (
@@ -120,7 +124,7 @@ const stages = tr(
             <section class="hero">
               <div>
                 <>
-                  <b class="tag">GENESIS XI / {lab}</b>
+                  <b class="tag">GENESIS XII / {lab}</b>
                   <h1>{t}</h1>
                   <p>{intro}</p>
                 </>
@@ -196,6 +200,105 @@ const stages = tr(
                 <h2 id="verify">{tr("Verify", "验证", "Verifica")}</h2>
                 <p>{verify}</p>
               </>
+              {slug === "agentorg" && (
+                <section id="follow-org">
+                  <h2>{tr("Follow the organization", "跟踪机构变化", "Sigue a la institución")}</h2>
+                  <p>
+                    {tr(
+                      "Open each stage of the local experiment. The amounts are test octas.",
+                      "逐步查看本地实验。金额单位为测试 octa。",
+                      "Abre cada etapa del experimento local. Las cifras son octas de prueba.",
+                    )}
+                  </p>
+                  <ol>
+                    {[
+                      [
+                        tr("Formation", "成立", "Fundación"),
+                        tr(
+                          "11 contributed · 10 protected · 0 earned",
+                          "出资 11 · 保护 10 · 收益 0",
+                          "11 aportados · 10 protegidos · 0 ganados",
+                        ),
+                      ],
+                      [
+                        tr("First sale", "首次销售", "Primera venta"),
+                        tr(
+                          "Buyer → verified layout → treasury",
+                          "买方 → 已验证排版 → 金库",
+                          "Comprador → plano verificado → tesorería",
+                        ),
+                      ],
+                      [
+                        tr("Founder loss", "创始人离线", "Pérdida del fundador"),
+                        tr(
+                          "7 → 5 validators. The reservation remains open.",
+                          "7 → 5 个验证节点，预留仍有效。",
+                          "7 → 5 validadores. La reserva sigue abierta.",
+                        ),
+                      ],
+                      [
+                        tr("Succession", "交接", "Relevo"),
+                        tr(
+                          "Controller + guardian → planner generation 2",
+                          "控制员 + 监护员 → 第 2 代规划员",
+                          "Controlador + custodio → planificador de generación 2",
+                        ),
+                      ],
+                      [
+                        tr("New engagement", "新订单", "Nuevo pedido"),
+                        tr(
+                          "Revenue → supply → verified order → one payment",
+                          "收益 → 采购 → 订单验证 → 一次付款",
+                          "Ingresos → suministro → pedido verificado → un pago",
+                        ),
+                      ],
+                      [
+                        tr("Dissolution", "清算", "Liquidación"),
+                        tr(
+                          "Pay the verifier before distributing the residual.",
+                          "先支付验证费用，再分配剩余资产。",
+                          "Se paga al verificador antes de repartir el saldo.",
+                        ),
+                      ],
+                    ].map(([label, desc]) => (
+                      <li>
+                        <details>
+                          <summary>{label}</summary>
+                          <p>{desc}</p>
+                        </details>
+                      </li>
+                    ))}
+                  </ol>
+                  <a href={url("succession")}>
+                    {tr("Check the succession", "核对管理交接", "Verifica el relevo")} →
+                  </a>
+                </section>
+              )}
+              {slug === "orders" && (
+                <section>
+                  <h2>ALink 0.4.0</h2>
+                  <ol>
+                    {orgSpec.methods.map((method, index) => (
+                      <li>
+                        <code>{method}</code> → {orgSpec.statuses[index]}
+                      </li>
+                    ))}
+                  </ol>
+                  <p>
+                    {tr(
+                      "After the Core audit, use the Docs reader with the verified experiment directory. It checks both signatures, the payment bytes and the layout for all nine orders.",
+                      "完成 Core 审计后，将已验证的实验目录传给文档仓库中的读取工具，核对九笔订单的双方签名、支付字节和排版。",
+                      "Después de auditar en Core, indica al lector de Docs el directorio verificado. Comprueba ambas firmas, los bytes de pago y el plano de los nueve pedidos.",
+                    )}
+                  </p>
+                  <pre>
+                    <code>node scripts/orders.mjs "$EXPERIMENT"</code>
+                  </pre>
+                  <a href="/ref/0.4.0.json">
+                    {tr("Message contract", "消息规范", "Contrato de mensajes")}
+                  </a>
+                </section>
+              )}
               <a href={chapter.source}>{source} ↗</a>
             </article>
           )
@@ -305,7 +408,9 @@ const stages = tr(
           <a href="/.well-known/libra2.json">libra2.json</a><a href="/ref/sources.json">{source}</a
           ><a href="/llms.txt">llms.txt</a><a href="/ref/openapi.json">OpenAPI</a><a
             href="/ref/txnstream.proto">gRPC</a
-          ><a href="/ref/0.2.0.json">ALink 0.2</a><a href="/ref/0.3.0.json">0.3</a>
+          ><a href="/ref/0.2.0.json">ALink 0.2</a><a href="/ref/0.3.0.json">0.3</a><a
+            href="/ref/0.4.0.json">0.4</a
+          >
         </footer>
       </main>
     </div></body

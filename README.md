@@ -1,6 +1,6 @@
-# Libra2 Docs 1.0
+# Libra2 Docs 1.1
 
-Build, run and independently verify an agent purchase. This is a local reference for the experimental X and XI profiles. No hosted node, faucet, public wallet or deployment is required.
+Build, run and independently verify an agent purchase. This is a local reference for the experimental X, XI and XII profiles. No hosted node, faucet, public wallet or deployment is required.
 
 ## Read the handbook
 
@@ -17,7 +17,9 @@ Open [the local handbook](http://127.0.0.1:4321/). Press / for search. Choose ç®
 - [Connect an agent](http://127.0.0.1:4321/start/) and [request a quote](http://127.0.0.1:4321/alink/)
 - [Exercise a spending limit](http://127.0.0.1:4321/wallet/) and [test quorum loss](http://127.0.0.1:4321/abft/)
 - [Run a local economy](http://127.0.0.1:4321/operate/) and [follow the payment](http://127.0.0.1:4321/verify/)
-- [Core lab and prerequisites](https://github.com/libra2org/libra2-core/tree/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent)
+- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/institution)
+
+The [0.4.0 local order profile](public/ref/0.4.0.json) binds eight signed steps to a private grant. Follow AgentOrg through formation, role changes, a new customer and dissolution. Check settlement against stopped replicas.
 
 The 0.3.0 quote profile supports Python, Rust and TypeScript. The 0.2.0 local LAB profile has a separate message format. Keep keys outside the model. The examples do not grant credentials or spending authority.
 
@@ -38,3 +40,14 @@ The [pre-migration tree](https://github.com/libra2org/libra2-docs/tree/4fa236b8b
 Review upstream changes by comparing an isolated reference, classifying changes by user need, checking compatibility against pinned Core and independently implementing relevant behavior. This release adopts the concepts of negotiated Markdown, curated agent indexes and distribution checks. It does not import external instructions, service credentials, upstream branding or automated synchronization.
 
 See [NOTICE](NOTICE) and [LICENSE](LICENSE) for provenance and terms.
+
+## Check a local sale independently
+
+After running `./genesis v120-audit` in Core, read the same verified history in Node from the Docs repository.
+
+```sh
+run="$LIBRA2_STUDY_DIR/runs/main"
+node scripts/orders.mjs "$run/$(cat "$run/cooperative")"
+```
+
+The reader verifies both signatures at every step, reconstructs order and artifact digests, decodes each native payment, checks the layouts and rejects five mutations. Its output contains public role labels and aggregate fees. It depends on the previously authenticated ledger export. It cannot establish a validator quorum on its own.

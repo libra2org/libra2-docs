@@ -47,6 +47,17 @@ try {
         "/zh/",
         "/abft/",
         "/wallet/",
+        "/agentorg/",
+        "/zh/agentorg/",
+        "/es/agentorg/",
+        "/orders/",
+        "/operators/",
+        "/zh/training/",
+        "/es/controls/",
+        "/es/succession/",
+        "/zh/charter/",
+        "/evidence/",
+        "/intelligence/",
         "/alink/",
         "/verify/",
         "/es/move/",
@@ -56,6 +67,14 @@ try {
         await p.goto(origin + page);
         if (mode !== (await p.locator("html").getAttribute("data-theme")))
           await p.locator("#theme").click();
+        if (page.includes("agentorg")) {
+          const items = p.locator("#follow-org details");
+          assert.equal(await items.count(), 6);
+          for (const details of await items.all()) {
+            await details.locator("summary").click();
+            assert(await details.locator("p").isVisible());
+          }
+        }
         if (page.includes("alink")) await p.waitForSelector("textarea");
         if (page === "/" || page === "/zh/") await p.waitForSelector("#stage h3");
         const excess = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);

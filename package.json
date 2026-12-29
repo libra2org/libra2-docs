@@ -1,7 +1,7 @@
 {
   "name": "libra2-docs-astro",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scripts": {
     "audit-sidebar": "node scripts/verify.mjs navigation",
     "dev": "astro dev",
