@@ -133,35 +133,85 @@ if ($("#stage")) {
     all("[data-step]").forEach((x, j) => x.setAttribute("aria-pressed", String(j === step)));
     node("h3", box, actors[step] + " / " + operations[step]);
     node("p", box, notes[step] + " · " + faults[Number($("#fault").value)]);
-    node(
-      "pre",
-      box,
-      JSON.stringify(
-        {
-          replay: r.source,
-          stage: step + 1,
-          permission:
-            step < 4
-              ? "proposal"
-              : step < 9
-                ? "scoped mandate"
-                : step < 14
-                  ? "validator rules"
-                  : "verify",
+    const fault = Number($("#fault").value);
+    const outcomes = [
+      "",
+      "UNKNOWN",
+      "RECOVER_TERMS",
+      "RELOAD_OUTBOX",
+      "RESUME",
+      "HALTED",
+      "VERIFY_AGAIN",
+      "ABORT_DUPLICATE",
+      "REQUIRE_CANCELLATION",
+      "QUARANTINE",
+      "REPLAY",
+    ];
+    const stages = [
+      "identity",
+      "offer",
+      "quote",
+      "choice",
+      "limits",
+      "hold",
+      "artifact",
+      "verdict",
+      "permit",
+      "outbox",
+      "election",
+      "order",
+      "effects",
+      "ledger_info",
+      "proof",
+      "application",
+      "balances",
+    ];
+    const authority = [
+      "identity",
+      "publish",
+      "quote",
+      "proposal",
+      "mandate",
+      "custody",
+      "deliver",
+      "verify output",
+      "authorize",
+      "relay",
+      "propose",
+      "vote",
+      "Move",
+      "certify",
+      "verify ledger",
+      "apply once",
+      "audit",
+    ];
+    const view = {
+      stage: step + 1,
+      permission: authority[step],
+      evidence: stages[step],
+      quotedOctas: r.amount,
+    };
+    if (fault) {
+      view.simulation = outcomes[fault];
+      view.newPaymentAuthorized = false;
+      view.releaseWithoutProof = false;
+    } else {
+      view.replay = r.source;
+      view.heldOctas = step >= 5 && step < 16 ? r.principal : 0;
+      if (step >= 10) view.epoch = r.epoch;
+      if (step >= 13) view.version = r.version;
+      if (step >= 14)
+        Object.assign(view, {
+          checkpoint: r.ledger_version,
+          receipt: r.status,
           principal: r.principal,
-          provider: r.amount,
           verifier: r.verification,
           coordination: r.coordination,
           gas: r.gas,
-          epoch: r.epoch,
-          version: r.version,
-          checkpoint: r.ledger_version,
-          receipt: r.status,
-        },
-        null,
-        2,
-      ),
-    );
+        });
+      if (step >= 15) view.applications = 1;
+    }
+    node("pre", box, JSON.stringify(view, null, 2));
     const path = Object.keys(source.sha256).find((x) => x.endsWith("/" + files[step]));
     node("a", box, files[step] + " ↗", {
       href: "https://github.com/libra2org/libra2-core/blob/" + source.core + "/" + path,
@@ -170,6 +220,7 @@ if ($("#stage")) {
   all("[data-step]").forEach(
     (b, j) =>
       (b.onclick = () => {
+        $("#fault").selectedIndex = 0;
         step = j;
         render();
       }),
@@ -182,6 +233,31 @@ if ($("#stage")) {
 }
 if (route === "abft") {
   const seats = [];
+  const history = [
+    [5, 0, 1, 1],
+    [8, 3, 2, 0],
+    [2, 1, 3, 0],
+    [7, 1, 1, 0],
+    [5, 2, 0, 1],
+    [6, 0, 0, 2],
+    [2, 5, 2, 0],
+  ];
+  node(
+    "p",
+    exp,
+    t(
+      "Simulated prior epoch. Toggle seats to change availability. E1 and E2 show nine proposer opportunities using the same history.",
+      "模拟上一纪元。切换席位改变在线状态。E1 和 E2 使用相同历史展示九次提议机会。",
+      "Época anterior simulada. Cambia los nodos disponibles. E1 y E2 muestran nueve oportunidades con el mismo historial.",
+    ),
+  );
+  const epoch = combo(exp, t("Epoch", "纪元", "Época"), ["2", "3", "4"], show);
+  const controls = combo(
+    exp,
+    t("Polling and packing", "轮询与打包", "Sondeo y lotes"),
+    ["P0 C0", "P1 C0", "P0 C1", "P1 C1"],
+    show,
+  );
   function show() {
     const count = seats.filter((b) => b.getAttribute("aria-pressed") === "true").length;
     result.textContent =
@@ -194,6 +270,33 @@ if (route === "abft") {
       ["E0 · native", "E1 · Beta(1,1)", "E2 · Beta(4,4)"][policy.selectedIndex] +
       "\n" +
       t("Threshold remains five.", "法定人数始终为五。", "El umbral sigue siendo cinco.");
+    const prior = policy.selectedIndex === 2 ? 4 : 1,
+      weight = prior === 4 ? 2 : 1;
+    const e = epoch.selectedIndex + 2;
+    const ranked = history
+      .map(([ok, miss, newOk, newMiss], i) => {
+        const a = ok + newOk * weight,
+          b = miss + newMiss * weight;
+        return { i, score: Math.floor(((a + prior) * 65536) / (a + b + 2 * prior)) };
+      })
+      .sort((a, b) => b.score - a.score || ((a.i - e + 7) % 7) - ((b.i - e + 7) % 7));
+    const schedule = [...ranked, ranked[0], ranked[prior === 4 ? 2 : 1]];
+    if (policy.selectedIndex > 0)
+      result.textContent +=
+        "\n" +
+        schedule
+          .map((x) => "V" + x.i + (seats[x.i].getAttribute("aria-pressed") === "true" ? "" : " ×"))
+          .join(" → ");
+    const mode = controls.selectedIndex;
+    result.textContent +=
+      "\n" +
+      (mode % 2
+        ? t("Adaptive local polling", "自适应本地轮询", "Sondeo adaptativo")
+        : t("Stock polling", "默认轮询", "Sondeo normal")) +
+      " · " +
+      (mode > 1
+        ? t("Expiry first", "到期优先", "Primero vence")
+        : t("Stock packing", "默认打包", "Orden normal"));
   }
   const policy = combo(exp, t("Election", "选举", "Elección"), ["E0", "E1", "E2"], show);
   for (let i = 0; i < 7; i++) {
@@ -279,6 +382,18 @@ if (route === "alink") {
     );
   }
   const select = combo(exp, "ALink 0.2.0", keys, load);
+  const vector = await get("vector-0.3.0");
+  const info = node("details", exp, "");
+  node(
+    "summary",
+    info,
+    t(
+      "ALink 0.3.0 · signed quote fixture",
+      "ALink 0.3.0 · 签名报价样例",
+      "ALink 0.3.0 · ejemplo firmado",
+    ),
+  );
+  node("pre", info, JSON.stringify(vector, null, 2));
   const editor = node("textarea", node("label", exp, "params"), "", { maxLength: 4096 });
   const bad = node("button", exp, t("Invalid example", "无效示例", "Ejemplo inválido"));
   bad.onclick = () => load(true);

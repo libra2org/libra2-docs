@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { createHash, verify, createPublicKey } from "node:crypto";
 import { rank } from "../public/search.mjs";
 const sha = (x) => createHash("sha256").update(x).digest("hex");
 const read = (p) => readFileSync(p, "utf8"),
@@ -180,3 +180,34 @@ console.log(
     sourceComparison: Boolean(remote),
   }),
 );
+
+assert.deepEqual(json("dist/ref/openapi.json"), json("dist/libra2-spec.json"));
+function canonical(v) {
+  if (Array.isArray(v)) return "[" + v.map(canonical).join(",") + "]";
+  if (v && typeof v === "object")
+    return (
+      "{" +
+      Object.keys(v)
+        .sort()
+        .map((k) => JSON.stringify(k) + ":" + canonical(v[k]))
+        .join(",") +
+      "}"
+    );
+  return JSON.stringify(v);
+}
+const vector = json("dist/ref/vector-0.3.0.json");
+for (const { body, signature } of [vector.request, vector.response]) {
+  const raw = Buffer.from("302a300506032b6570032100" + vector.publicKeys[body.actor], "hex");
+  const key = createPublicKey({ format: "der", type: "spki", key: raw });
+  assert(verify(null, Buffer.from(canonical(body)), key, Buffer.from(signature, "hex")));
+  assert(
+    !verify(
+      null,
+      Buffer.from(canonical({ ...body, domain: "other" })),
+      key,
+      Buffer.from(signature, "hex"),
+    ),
+  );
+  assert(body.expires > vector.historicalTime && body.expires <= vector.historicalTime + 60);
+}
+assert.equal(vector.response.body.request, sha(canonical(vector.request)));

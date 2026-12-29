@@ -345,21 +345,21 @@
         "Inspect a pinned interface",
         "Read the exact Core OpenAPI snapshot, headers and protobuf below. Send requests to your own local node under /v1. Preserve string-encoded ledger versions as integers of sufficient width. Header names are case insensitive.",
         "For the transaction stream retain the last independently verified version. Resume from the next version after a disconnect. Deduplicate replays and check the chain identifier. An indexer may lag the node.",
-        "Compare the linked sources and hashes before upgrading. The catalog advertises no public node, faucet, hosted indexer or production wallet."
+        "Compare the linked sources and hashes before upgrading. The catalog advertises no public node, faucet, hosted indexer or production wallet. Use JSON for literal hex examples. Some YAML parsers convert two examples into numbers. The local node also emits an explicit null default for block_metadata_extension that the repository snapshot omits."
       ],
       [
         "参考",
         "查阅固定版本的接口",
         "下方列出 Core 的 OpenAPI 快照、响应头和 protobuf。请求发送到自有本地节点的 /v1。以足够宽的整数解析字符串编码的账本版本。响应头名称不区分大小写。",
         "交易流要保存最后一个独立验证的版本。断线后从下一版本继续，去除重复事件并检查链标识。索引器可能落后于节点。",
-        "升级前比较来源和哈希。目录没有公布公共节点、水龙头、托管索引器或生产钱包。"
+        "升级前比较来源和哈希。目录没有公布公共节点、水龙头、托管索引器或生产钱包。 十六进制示例请使用 JSON。部分 YAML 解析器会把两个示例转换成数字。本地节点还为 block_metadata_extension 显式给出 null 默认值，仓库快照省略了该值。"
       ],
       [
         "Referencia",
         "Consulta una interfaz fijada",
         "Lee OpenAPI, cabeceras y protobuf. Usa /v1 en tu nodo local. Conserva la precisión de las versiones. Las cabeceras no distinguen mayúsculas.",
         "Guarda la última versión verificada y reanuda desde la siguiente. Elimina duplicados y comprueba la cadena. El indexador puede ir retrasado.",
-        "Verifica los hashes antes de actualizar. El catálogo no ofrece nodos públicos, grifos ni carteras de producción."
+        "Verifica los hashes antes de actualizar. El catálogo no ofrece nodos públicos, grifos ni carteras de producción. Usa JSON para los ejemplos hexadecimales. Algunos analizadores YAML convierten dos ejemplos en números. El nodo indica un valor nulo para block_metadata_extension que se omite en la referencia."
       ]
     ]
   },
