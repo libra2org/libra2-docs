@@ -11,7 +11,12 @@ const chapters = json("src/chapters.json"),
   methods = Object.keys(json("public/ref/0.2.0.json"));
 const save = (p, x) =>
   writeFileSync("dist/" + p, typeof x === "string" ? x : JSON.stringify(x, null, 2) + "\n");
+const org = json("public/ref/0.4.0.json");
 const terms = {
+  agentorg: "Who controls AgentOrg? 谁能代表机构行动？ constitución",
+  orders: org.methods.join(" "),
+  succession: "founder loss 交接 sucesión",
+  evidence: "fees treasury gas",
   start: "How do I connect an AI agent? 如何接入 Libra2 智能体？ requirements Rust Python setup",
   wallet:
     "How does AgentWallet recover a payment? How do I revoke an agent's authority? AgentWallet delegation reserve",
@@ -59,7 +64,7 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
     save(path + "index.md", md);
     const hash = createHash("sha256").update(md).digest("hex");
     pages.push({ lang, title, url, source: c.source, markdown: url + "index.md", sha256: hash });
-    const versions = ["X", "XI"];
+    const versions = c.command.startsWith("./genesis v120-") ? ["XII"] : ["X", "XI"];
     if (["research", "agents", "operate", "start", "economy"].includes(c.slug)) versions.shift();
     search.push({
       url,
@@ -78,6 +83,7 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
         command: c.command,
         source: c.source,
         classification:
+          c.command.startsWith("./genesis v120-") ||
           c.command.includes("founder") ||
           c.command.includes("wallet") ||
           c.command.includes("benchmark")
@@ -102,7 +108,7 @@ save("ref/examples.json", examples);
 mkdirSync("dist/.well-known", { recursive: true });
 save(".well-known/libra2.json", {
   specification: "Libra2 project discovery",
-  version: "1.0.0",
+  version: "1.1.0",
   status: "experimental",
   productionEndpoints: [],
   source: refs.core,
@@ -132,8 +138,16 @@ save(".well-known/libra2.json", {
       scope: "negotiation and layout quotes",
       extensions: ["Python events.read", "Python facts.append"],
     },
+    {
+      version: org.version,
+      contract: "/ref/0.4.0.json",
+      auth: "Ed25519",
+      scope: "Private local order grant with separate transaction signer",
+      methods: org.methods,
+    },
   ],
   capabilities: {
+    AgentOrg: "experimental lab",
     ALink: "lab",
     AgentBFT: "experimental policies",
     AgentWallet: "native lab",
