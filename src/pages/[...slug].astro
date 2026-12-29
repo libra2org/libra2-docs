@@ -33,6 +33,15 @@ const data = JSON.parse(fs.readFileSync("public/ref/interfaces.json", "utf8")) a
   string,
   string[]
 >;
+const market = JSON.parse(fs.readFileSync("public/ref/0.5.0.json", "utf8")) as {
+  methods: Record<string, Record<string, string>>;
+};
+const examples = [
+  'request=\'["link.negotiate",{"versions":["0.5.0"]}]\'',
+  'echo "$request" | python libra2-python-sdk/examples/agent_exchange.py "$DIR" "$PORT" gate0',
+  'echo "$request" | node --experimental-strip-types libra2-ts-sdk/examples/agent-exchange.mts "$DIR" "$PORT" gate0',
+  'echo "$request" | "$V/fed/debug/exchange-link" "$DIR" "$PORT" gate0',
+].join("\n");
 const orgSpec = JSON.parse(fs.readFileSync("public/ref/0.4.0.json", "utf8")) as {
   methods: string[];
   statuses: string[];
@@ -99,13 +108,13 @@ const stages = tr(
       >
       <select id="version" aria-label="Version"
         ><option value="">{tr("All versions", "所有版本", "Versiones")}</option><option>X</option
-        ><option>XI</option><option>XII</option></select
+        ><option>XI</option><option>XII</option><option>XIII</option></select
       ><div id="results"></div>
     </dialog>
     <div class="frame">
       <aside>
         <details open>
-          <summary>{tr("Handbook", "手册", "Manual")} <span>1.1</span></summary>
+          <summary>{tr("Handbook", "手册", "Manual")} <span>1.2</span></summary>
           <nav>
             {
               chapters.map((c, j) => (
@@ -124,7 +133,7 @@ const stages = tr(
             <section class="hero">
               <div>
                 <>
-                  <b class="tag">GENESIS XII / {lab}</b>
+                  <b class="tag">GENESIS XIII / {lab}</b>
                   <h1>{t}</h1>
                   <p>{intro}</p>
                 </>
@@ -200,6 +209,75 @@ const stages = tr(
                 <h2 id="verify">{tr("Verify", "验证", "Verifica")}</h2>
                 <p>{verify}</p>
               </>
+              {slug === "exchange" && (
+                <section id="purchase" class="purchase">
+                  <h2>{tr("Try a purchase", "模拟采购", "Simula una compra")}</h2>
+                  <p>
+                    {tr(
+                      "Illustration only. All amounts are test octas. Move the budget and advance the conversation.",
+                      "仅为示例。金额单位为测试 octa。调整预算并逐步查看对话。",
+                      "Ejemplo con octas de prueba. Ajusta el presupuesto y recorre la conversación.",
+                    )}
+                  </p>
+                  <label for="budget">{tr("Spending limit", "支出上限", "Límite de gasto")}</label>
+                  <input
+                    id="budget"
+                    type="range"
+                    min="250000"
+                    max="500000"
+                    step="10000"
+                    value="400000"
+                  />
+                  <output for="budget" />
+                  <div id="choose" />
+                  <div class="cut-bars" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </div>
+                  <div id="decision" aria-live="polite" />
+                </section>
+              )}
+              {slug === "transport" && (
+                <section class="purchase">
+                  <h2>
+                    {tr(
+                      "One request, three clients",
+                      "同一请求，三种客户端",
+                      "Una petición, tres clientes",
+                    )}
+                  </h2>
+                  <p>
+                    {tr(
+                      "From the workspace root, point DIR at a disposable client directory and PORT at its own gateway. Run one of these commands per session. Never copy a wallet key.",
+                      "在工作区根目录设置 DIR 指向一次性客户端目录，PORT 指向对应网关。每次会话选择一条命令。切勿复制钱包私钥。",
+                      "Desde el directorio raíz, asigna DIR al cliente temporal y PORT a su pasarela. Elige un comando por sesión. Nunca copies la clave de la cartera.",
+                    )}
+                  </p>
+                  <pre>
+                    <code>{examples}</code>
+                  </pre>
+                  <a href="/ref/0.5.0.json">ALink 0.5.0 · JSON</a>
+                  <h2>{tr("Method reference", "方法参考", "Referencia de métodos")}</h2>
+                  {Object.entries(market.methods).map(([m, record]) => (
+                    <details>
+                      <summary>
+                        <code>{m}</code>
+                      </summary>
+                      <p>
+                        {record.caller} → {record.endpoint}
+                      </p>
+                      <p>
+                        {tr("Input", "输入", "Entrada")} · <code>{record.input || "{}"}</code>
+                      </p>
+                      <p>
+                        {tr("Output", "输出", "Salida")} · <code>{record.output}</code>
+                      </p>
+                      <p>{record.retry}</p>
+                    </details>
+                  ))}
+                </section>
+              )}
               {slug === "agentorg" && (
                 <section id="follow-org">
                   <h2>{tr("Follow the organization", "跟踪机构变化", "Sigue a la institución")}</h2>
@@ -410,7 +488,7 @@ const stages = tr(
             href="/ref/txnstream.proto">gRPC</a
           ><a href="/ref/0.2.0.json">ALink 0.2</a><a href="/ref/0.3.0.json">0.3</a><a
             href="/ref/0.4.0.json">0.4</a
-          >
+          ><a href="/ref/0.5.0.json">0.5</a>
         </footer>
       </main>
     </div></body

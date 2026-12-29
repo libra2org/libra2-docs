@@ -413,3 +413,56 @@ form input {
     font-size: 42px;
   }
 }
+.purchase {
+  padding: 1.3rem;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--panel);
+  margin: 1.5rem 0;
+}
+.purchase label,
+.purchase output {
+  font-weight: 650;
+}
+.purchase input {
+  max-width: 100%;
+  margin: 1rem;
+  accent-color: var(--accent);
+}
+.purchase select {
+  max-width: 100%;
+  margin: 0.6rem;
+}
+.purchase details {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--edge);
+}
+.purchase summary {
+  cursor: pointer;
+}
+.purchase code {
+  overflow-wrap: anywhere;
+}
+.cut-bars {
+  display: grid;
+  gap: 7px;
+  margin: 1.2rem 0;
+}
+.cut-bars i {
+  display: block;
+  background: linear-gradient(to right, var(--blue) var(--size), var(--code) var(--size));
+  height: 12px;
+  border-radius: 3px;
+}
+.cut-bars i:first-child {
+  --size: 56%;
+}
+.cut-bars i:nth-child(2) {
+  --size: 61%;
+}
+.cut-bars i:last-child {
+  --size: 68%;
+}
+.cut-bars.available i {
+  background: linear-gradient(to right, var(--accent) var(--size), var(--soft) var(--size));
+}

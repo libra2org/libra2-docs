@@ -11,8 +11,11 @@ const chapters = json("src/chapters.json"),
   methods = Object.keys(json("public/ref/0.2.0.json"));
 const save = (p, x) =>
   writeFileSync("dist/" + p, typeof x === "string" ? x : JSON.stringify(x, null, 2) + "\n");
+const market = json("public/ref/0.5.0.json");
 const org = json("public/ref/0.4.0.json");
 const terms = {
+  exchange: "Follow an intelligence purchase 跟踪一次智能服务采购",
+  transport: Object.keys(market.methods).slice(2).join(" "),
   agentorg: "Who controls AgentOrg? 谁能代表机构行动？ constitución",
   orders: org.methods.join(" "),
   succession: "founder loss 交接 sucesión",
@@ -46,9 +49,11 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
         ? [...api.rest, ...api.headers, ...api.rpc]
         : c.slug === "move"
           ? api.move
-          : c.slug === "alink"
-            ? methods
-            : [];
+          : c.slug === "transport"
+            ? Object.keys(market.methods)
+            : c.slug === "alink"
+              ? methods
+              : [];
     const md =
       [
         "# " + title,
@@ -64,7 +69,11 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
     save(path + "index.md", md);
     const hash = createHash("sha256").update(md).digest("hex");
     pages.push({ lang, title, url, source: c.source, markdown: url + "index.md", sha256: hash });
-    const versions = c.command.startsWith("./genesis v120-") ? ["XII"] : ["X", "XI"];
+    const versions = c.command.startsWith("./genesis v130-")
+      ? ["XIII"]
+      : c.command.startsWith("./genesis v120-")
+        ? ["XII"]
+        : ["X", "XI"];
     if (["research", "agents", "operate", "start", "economy"].includes(c.slug)) versions.shift();
     search.push({
       url,
@@ -83,6 +92,7 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
         command: c.command,
         source: c.source,
         classification:
+          c.command.startsWith("./genesis v130-") ||
           c.command.startsWith("./genesis v120-") ||
           c.command.includes("founder") ||
           c.command.includes("wallet") ||
@@ -108,7 +118,7 @@ save("ref/examples.json", examples);
 mkdirSync("dist/.well-known", { recursive: true });
 save(".well-known/libra2.json", {
   specification: "Libra2 project discovery",
-  version: "1.1.0",
+  version: "1.2.0",
   status: "experimental",
   productionEndpoints: [],
   source: refs.core,
@@ -139,6 +149,14 @@ save(".well-known/libra2.json", {
       extensions: ["Python events.read", "Python facts.append"],
     },
     {
+      version: market.version,
+      contract: "/ref/0.5.0.json",
+      auth: "pinned mTLS 1.3 + Ed25519",
+      scope: "private authenticated procurement",
+      methods: Object.keys(market.methods),
+      skills: market.skills,
+    },
+    {
       version: org.version,
       contract: "/ref/0.4.0.json",
       auth: "Ed25519",
@@ -147,6 +165,7 @@ save(".well-known/libra2.json", {
     },
   ],
   capabilities: {
+    AgentExchange: "private chain 4",
     AgentOrg: "experimental lab",
     ALink: "lab",
     AgentBFT: "experimental policies",
