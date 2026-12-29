@@ -1,6 +1,10 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 const json = (p) => JSON.parse(readFileSync(p, "utf8"));
+saveAlias();
+function saveAlias() {
+  writeFileSync("dist/ref/openapi.json", readFileSync("public/libra2-spec.json"));
+}
 const chapters = json("src/chapters.json"),
   refs = json("public/ref/sources.json"),
   api = json("public/ref/interfaces.json"),
@@ -123,6 +127,7 @@ save(".well-known/libra2.json", {
     {
       version: "0.3.0",
       contract: "/ref/0.3.0.json",
+      vector: "/ref/vector-0.3.0.json",
       auth: "mTLS 1.3 + Ed25519",
       scope: "negotiation and layout quotes",
       extensions: ["Python events.read", "Python facts.append"],

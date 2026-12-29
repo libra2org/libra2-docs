@@ -85,6 +85,11 @@ try {
           assert.match(await p.innerText("#stage"), /1050000/);
           await p.selectOption("#fault", "5");
           assert.match(await p.innerText("#stage"), /Wait for quorum/);
+          for (let fault = 1; fault <= 10; fault++) {
+            await p.selectOption("#fault", String(fault));
+            assert.doesNotMatch(await p.innerText("#stage"), /FINALIZED/);
+            assert.match(await p.innerText("#stage"), /newPaymentAuthorized": false/);
+          }
           await p.keyboard.press("/");
           await p.fill("#query", "如何验证一笔原生交易？");
           await p.waitForSelector("#results a");
@@ -94,6 +99,8 @@ try {
         if (page === "/abft/") {
           await p.locator("#experiment button").first().click();
           assert.match(await p.innerText("#verdict"), /halted/);
+          await p.locator("#experiment select").last().selectOption("2");
+          assert.match(await p.innerText("#verdict"), /V[0-6]/);
         }
         if (page === "/wallet/") {
           await p.locator("#experiment input").first().fill("1");

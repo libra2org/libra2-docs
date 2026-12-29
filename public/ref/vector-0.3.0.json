@@ -1,0 +1,36 @@
+{
+  "request": {
+    "body": {
+      "version": "0.3.0",
+      "domain": "0000000000000000000000000000000000000000000000000000000000000000",
+      "actor": "reader",
+      "to": "provider",
+      "method": "service.quote",
+      "params": {
+        "service": "layout"
+      },
+      "id": "abababababababababababababababab",
+      "expires": 1000000060
+    },
+    "signature": "e29e0dd36b335a2f8493cfd697418896b24e63cf358ab6f9d9a442bb2c1fdecd3bb8d20c432d527c96ba187706534ba278cd0b1989e9c1b23d4239ea494e380d"
+  },
+  "response": {
+    "body": {
+      "version": "0.3.0",
+      "domain": "0000000000000000000000000000000000000000000000000000000000000000",
+      "actor": "provider",
+      "request": "9541a4980c57acb48adc7400fbe419bb1a954315408f6e3c67ea30947e163353",
+      "expires": 1000000060,
+      "result": {
+        "price": 300,
+        "service": "layout"
+      }
+    },
+    "signature": "9ce97bc9acce1344c97521848f55c9f53ca5984a796a3a77cb94a35f9944ddde46ec3ba7f871de4bb87144df0824c80bdc903070a50c83e88bb8c4ef6963e90e"
+  },
+  "publicKeys": {
+    "reader": "263609da15a3fb67c4204ba74a27693902d0450738b776f0d6cff53a99f661d7",
+    "provider": "6f9d9a2b5cc67ab776f22f2c94e27f4193e9d89ad7105218c34e782fdb0bd22a"
+  },
+  "historicalTime": 1000000001
+}
