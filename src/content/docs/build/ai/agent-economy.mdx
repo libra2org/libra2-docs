@@ -1,0 +1,51 @@
+---
+title: "AgentBFT, AgentWallet and ALink"
+description: "Discover a service, scope an agent's authority and independently verify a disposable native payment in Genesis X."
+---
+
+# Connect an agent to Libra2
+
+Genesis X is an experimental local network. An application can discover services, propose terms and follow receipts without running a validator or possessing a wallet signing key. Try the portable conformance suite first. It requires no account, bot token or real asset.
+
+| Component | Responsibility | Evidence to check |
+| --- | --- | --- |
+| **ALink** | AgentLink identifies peers, exchanges messages and negotiates work. AssetLink scopes intents, wallet views and receipts. | Pinned deployment, authenticated actor, expiry, business ID and method permissions |
+| **AgentWallet** | Checks exact terms, reserves capital, binds an approved delivery to a permit and reconciles execution | Mandate version, beneficiary, maximum principal and gas, signed outbox and remaining obligations |
+| **AgentBFT (ABFT)** | Selects the next proposer from certified history on an opted-in committee. Existing native voting and finality rules remain in force. | Trusted waypoint, epoch changes, validator set, executed ledger signatures and an inclusion proof |
+
+## Implement ALink
+
+Use Python 3.11+, Node 22.6+ and Rust with Cargo. From a checkout of [Libra2 Core](https://github.com/libra2org/libra2-core), create a dedicated environment.
+
+```sh
+python3 -m venv "$HOME/.venvs/libra2-x"
+. "$HOME/.venvs/libra2-x/bin/activate"
+python -m pip install -r protocols/sovereign/requirements.txt
+cd protocols/alink
+python -m unittest discover -v
+python conformance.py
+```
+
+The Python, TypeScript and Rust clients each request work and verify a synthetic LAB receipt. The local MCP bridge permits inspection and proposals. It denies payment commitment to the proposal-only identity. This test uses a disposable local ledger. It cannot establish settlement of native LBT.
+
+Start with [ALink 0.2.0](https://github.com/libra2org/libra2-core/blob/main/protocols/alink/docs/v2.md). Ask for `link.discover` using a deployment-bound signature. Negotiate a supported version and call only advertised methods. Keep one stable business identifier across transport retries. Each transmission requires its own short-lived signed request. A service description or tool response cannot authorize a debit. Older 0.1.0 clients retain their original endpoint and format.
+
+## Verify a native payment after the planner exits
+
+For the [macOS laboratory](https://github.com/libra2org/libra2-core/tree/main/protocols/sovereign), return to the core checkout root. Use a private study directory outside the checkout, a local build toolchain and disposable credentials.
+
+```sh
+export LIBRA2_STUDY_DIR="$(mktemp -d "$HOME/libra2-study.XXXXXXXX")"
+./genesis v100-doctor
+./genesis v100-build
+./genesis v100-vanish
+./genesis v100-audit
+./genesis v100-intent
+./genesis v100-observatory
+```
+
+A buyer selects a provider, checks an artifact and reserves a bounded payment. The original planner, wallet service and gateway stop before the buyer receives confirmation. After a network split, a successor asks for the original commitment and checks a proof independently. A missing response keeps the funds reserved. An accepted transaction may still fail execution and incur gas. The audit checks the seven original databases, native payment and fee amounts, unique logical intent and durable consumer result.
+
+The committee consists of seven equal software-operated validators on one host. Five can reach the required 47 of 70 power. Extra intelligence, earnings or copies of a process cannot grant another vote. Scheduling changes require agreed configuration. Hardware custody, remote operator independence, general economic advantage and production readiness remain unqualified.
+
+See the [consensus specification](https://github.com/libra2org/libra2-core/blob/main/protocols/sovereign/abft.md), [wallet enforcement rules](https://github.com/libra2org/libra2-core/blob/main/protocols/sovereign/wallet.md) and [economic findings](https://github.com/libra2org/libra2-core/blob/main/protocols/sovereign/FINDINGS.md).

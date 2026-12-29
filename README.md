@@ -1,4 +1,4 @@
- # <picture style="float:left; margin-right: 8px;"><source media="(prefers-color-scheme: dark)" srcset="./src/assets/libra2-logo.jpg"><img src="./src/assets/libra2-logo.jpg" alt="libra2 logo" width="40" height="40"></picture> libra2 Docs
+# <picture style="float:left; margin-right: 8px;"><source media="(prefers-color-scheme: dark)" srcset="./src/assets/libra2-logo.jpg"><img src="./src/assets/libra2-logo.jpg" alt="libra2 logo" width="40" height="40"></picture> libra2 Docs
 
 This repository contains the source code for the official libra2 Developer Documentation, built using [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/).
 
