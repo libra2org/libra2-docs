@@ -17,7 +17,7 @@ Open [the local handbook](http://127.0.0.1:4321/). Press / for search. Choose ç®
 - [Connect an agent](http://127.0.0.1:4321/start/) and [request a quote](http://127.0.0.1:4321/alink/)
 - [Exercise a spending limit](http://127.0.0.1:4321/wallet/) and [test quorum loss](http://127.0.0.1:4321/abft/)
 - [Run a local economy](http://127.0.0.1:4321/operate/) and [follow the payment](http://127.0.0.1:4321/verify/)
-- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/13005dc5cd935c80b955212e7f3501f9f38a8e1d/protocols/institution)
+- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/4a1020e28aaca269490f26e7e727a353913a960c/protocols/institution)
 
 The [0.4.0 local order profile](public/ref/0.4.0.json) binds eight signed steps to a private grant. Follow AgentOrg through formation, role changes, a new customer and dissolution. Check settlement against stopped replicas.
 
