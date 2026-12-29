@@ -1,0 +1,14 @@
+{
+  "source": "Genesis X",
+  "version": 18,
+  "epoch": 2,
+  "gas": 158500,
+  "amount": 900000,
+  "verification": 100000,
+  "coordination": 50000,
+  "principal": 1050000,
+  "status": "FINALIZED",
+  "sequence": 0,
+  "ledger_version": 27,
+  "service": "layout"
+}

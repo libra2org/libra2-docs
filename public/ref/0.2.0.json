@@ -1,0 +1,2140 @@
+{
+  "agent.authenticate": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "deployment": {
+          "type": "string"
+        },
+        "methods": {
+          "type": "array"
+        },
+        "public_key": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["alias", "public_key", "deployment", "status", "methods"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "agent.capabilities": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "deployment": {
+          "type": "string"
+        },
+        "methods": {
+          "type": "array"
+        },
+        "public_key": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["alias", "public_key", "deployment", "status", "methods"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "agent.describe": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "deployment": {
+          "type": "string"
+        },
+        "methods": {
+          "type": "array"
+        },
+        "public_key": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["alias", "public_key", "deployment", "status", "methods"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "agent.resolve": {
+    "example": {
+      "alias": "supplier"
+    },
+    "negative": {
+      "alias": "supplier",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        }
+      },
+      "required": ["alias"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "deployment": {
+          "type": "string"
+        },
+        "methods": {
+          "type": "array"
+        },
+        "public_key": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["alias", "public_key", "deployment", "status", "methods"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "agent.status": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "deployment": {
+          "type": "string"
+        },
+        "methods": {
+          "type": "array"
+        },
+        "public_key": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["alias", "public_key", "deployment", "status", "methods"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "consensus.committee": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "committee": {
+          "type": "object"
+        },
+        "epoch": {
+          "type": "null"
+        },
+        "head": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "height": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "native_finality": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "required": ["epoch", "scope", "native_finality", "committee", "head", "height"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "consensus.epoch": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "committee": {
+          "type": "object"
+        },
+        "epoch": {
+          "type": "null"
+        },
+        "head": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "height": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "native_finality": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "required": ["epoch", "scope", "native_finality", "committee", "head", "height"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "consensus.finality": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "committee": {
+          "type": "object"
+        },
+        "epoch": {
+          "type": "null"
+        },
+        "head": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "height": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "native_finality": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "required": ["epoch", "scope", "native_finality", "committee", "head", "height"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "consensus.status": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "committee": {
+          "type": "object"
+        },
+        "epoch": {
+          "type": "null"
+        },
+        "head": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "height": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "native_finality": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "required": ["epoch", "scope", "native_finality", "committee", "head", "height"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "intent.authorize": {
+    "example": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "proof": {
+        "actor": "buyer",
+        "expires": 310,
+        "signature": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "negative": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "proof": {
+        "actor": "buyer",
+        "expires": 310,
+        "signature": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "proof": {
+          "additionalProperties": false,
+          "properties": {
+            "actor": {
+              "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+              "type": "string"
+            },
+            "expires": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "signature": {
+              "pattern": "^[0-9a-f]{128}$",
+              "type": "string"
+            }
+          },
+          "required": ["actor", "expires", "signature"],
+          "type": "object"
+        }
+      },
+      "required": ["intent_id", "proof"],
+      "type": "object"
+    },
+    "result": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "expires": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "intent_id": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": ["intent_id", "status", "expires"],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "intent_id": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": ["intent_id", "status"],
+          "type": "object"
+        }
+      ]
+    },
+    "retry": "intent_id",
+    "role": "buyer"
+  },
+  "intent.cancel": {
+    "example": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "proof": {
+        "actor": "buyer",
+        "expires": 310,
+        "signature": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "negative": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "proof": {
+        "actor": "buyer",
+        "expires": 310,
+        "signature": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "proof": {
+          "additionalProperties": false,
+          "properties": {
+            "actor": {
+              "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+              "type": "string"
+            },
+            "expires": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "signature": {
+              "pattern": "^[0-9a-f]{128}$",
+              "type": "string"
+            }
+          },
+          "required": ["actor", "expires", "signature"],
+          "type": "object"
+        }
+      },
+      "required": ["intent_id", "proof"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["intent_id", "status"],
+      "type": "object"
+    },
+    "retry": "intent_id",
+    "role": "buyer"
+  },
+  "intent.commit": {
+    "example": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["intent_id"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "certificate": {
+          "type": "object"
+        },
+        "statement": {
+          "type": "object"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["status", "statement", "certificate"],
+      "type": "object"
+    },
+    "retry": "intent_id",
+    "role": "buyer"
+  },
+  "intent.prepare": {
+    "example": {
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["quote_id"],
+      "type": "object"
+    },
+    "result": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "intent": {
+              "type": "object"
+            },
+            "intent_id": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": ["intent_id", "intent"],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "affordable": {
+              "type": "boolean"
+            },
+            "authorized": {
+              "type": "boolean"
+            },
+            "terms": {
+              "type": "object"
+            },
+            "verified": {
+              "type": "boolean"
+            }
+          },
+          "required": ["terms", "authorized", "verified", "affordable"],
+          "type": "object"
+        }
+      ]
+    },
+    "retry": "quote_id",
+    "role": "buyer/planner"
+  },
+  "intent.reconcile": {
+    "example": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["intent_id"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "native_finality": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["intent_id", "status", "native_finality", "scope"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "intent.simulate": {
+    "example": {
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["quote_id"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "affordable": {
+          "type": "boolean"
+        },
+        "authorized": {
+          "type": "boolean"
+        },
+        "terms": {
+          "type": "object"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "required": ["terms", "authorized", "verified", "affordable"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer/planner"
+  },
+  "intent.status": {
+    "example": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["intent_id"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "native_finality": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["intent_id", "status", "native_finality", "scope"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "ledger.audit": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "balances": {
+          "type": "object"
+        },
+        "head": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "height": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "native_finality": {
+          "type": "boolean"
+        },
+        "pending": {
+          "type": ["string", "null"]
+        },
+        "supply": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": ["balances", "height", "head", "supply", "pending", "native_finality"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "link.capabilities": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "deployment": {
+          "type": "string"
+        },
+        "methods": {
+          "type": "array"
+        },
+        "profiles": {
+          "type": "array"
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": ["protocol", "version", "deployment", "profiles", "methods"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "link.discover": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "deployment": {
+          "type": "string"
+        },
+        "methods": {
+          "type": "array"
+        },
+        "profiles": {
+          "type": "array"
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": ["protocol", "version", "deployment", "profiles", "methods"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "link.health": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": ["version", "status"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "link.negotiate": {
+    "example": {
+      "versions": ["0.2.0"]
+    },
+    "negative": {
+      "unexpected": true,
+      "versions": ["0.2.0"]
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "versions": {
+          "contains": {
+            "const": "0.2.0"
+          },
+          "type": "array"
+        }
+      },
+      "required": ["versions"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "deployment": {
+          "type": "string"
+        },
+        "methods": {
+          "type": "array"
+        },
+        "profiles": {
+          "type": "array"
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": ["protocol", "version", "deployment", "profiles", "methods"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "message.ack": {
+    "example": {
+      "message_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "message_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "message_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["message_id"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "message_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["message_id", "status"],
+      "type": "object"
+    },
+    "retry": "message_id",
+    "role": "recipient"
+  },
+  "message.list": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "messages": {
+          "type": "array"
+        }
+      },
+      "required": ["messages", "cursor"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "message.send": {
+    "example": {
+      "recipient": "supplier",
+      "request_id": "supplier",
+      "text": "hello"
+    },
+    "negative": {
+      "recipient": "supplier",
+      "request_id": "supplier",
+      "text": "hello",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "recipient": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": ["request_id", "recipient", "text"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "message_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["message_id", "status"],
+      "type": "object"
+    },
+    "retry": "actor + request_id",
+    "role": "buyer/supplier"
+  },
+  "message.subscribe": {
+    "example": {
+      "cursor": 3
+    },
+    "negative": {
+      "cursor": 3,
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": ["cursor"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "messages": {
+          "type": "array"
+        }
+      },
+      "required": ["messages", "cursor"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "native.network": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "assurance": {
+          "type": "string"
+        },
+        "block_height": {
+          "type": "string"
+        },
+        "chain_id": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "epoch": {
+          "type": "string"
+        },
+        "finality_verified": {
+          "type": "boolean"
+        },
+        "ledger_timestamp": {
+          "type": "string"
+        },
+        "ledger_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "chain_id",
+        "epoch",
+        "ledger_version",
+        "assurance",
+        "finality_verified",
+        "block_height",
+        "ledger_timestamp"
+      ],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "native.observe": {
+    "example": {
+      "tx_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "tx_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "tx_hash": {
+          "pattern": "^0x[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["tx_hash"],
+      "type": "object"
+    },
+    "result": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "assurance": {
+              "type": "string"
+            },
+            "chain_id": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "epoch": {
+              "type": "string"
+            },
+            "finality_verified": {
+              "type": "boolean"
+            },
+            "ledger_version": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "tx_hash": {
+              "pattern": "^0x[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "chain_id",
+            "epoch",
+            "ledger_version",
+            "assurance",
+            "finality_verified",
+            "tx_hash",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "accumulator_root_hash": {
+              "pattern": "^0x[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "assurance": {
+              "type": "string"
+            },
+            "chain_id": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "epoch": {
+              "type": "string"
+            },
+            "finality_verified": {
+              "type": "boolean"
+            },
+            "gas": {
+              "type": "object"
+            },
+            "ledger_version": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "tx_hash": {
+              "pattern": "^0x[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "chain_id",
+            "epoch",
+            "ledger_version",
+            "assurance",
+            "finality_verified",
+            "tx_hash",
+            "status",
+            "version",
+            "accumulator_root_hash",
+            "gas"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "native.relay": {
+    "example": {
+      "bcs_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "native_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "proof": {
+        "actor": "buyer",
+        "expires": 310,
+        "signature": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "revision": 3,
+      "tx_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "bcs_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "native_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "proof": {
+        "actor": "buyer",
+        "expires": 310,
+        "signature": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "revision": 3,
+      "tx_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "bcs_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "native_pin": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "proof": {
+          "additionalProperties": false,
+          "properties": {
+            "actor": {
+              "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+              "type": "string"
+            },
+            "expires": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "signature": {
+              "pattern": "^[0-9a-f]{128}$",
+              "type": "string"
+            }
+          },
+          "required": ["actor", "expires", "signature"],
+          "type": "object"
+        },
+        "revision": {
+          "maximum": 256,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "tx_hash": {
+          "pattern": "^0x[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["tx_hash", "revision", "native_pin", "bcs_sha256", "proof"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "assurance": {
+          "type": "string"
+        },
+        "finality_verified": {
+          "type": "boolean"
+        },
+        "revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tx_hash": {
+          "pattern": "^0x[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["status", "tx_hash", "revision", "finality_verified", "assurance"],
+      "type": "object"
+    },
+    "retry": "signed bytes",
+    "role": "buyer"
+  },
+  "native.verify": {
+    "example": {
+      "native_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": 3,
+      "tx_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "native_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": 3,
+      "tx_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "native_pin": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 256,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "tx_hash": {
+          "pattern": "^0x[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["tx_hash", "revision", "native_pin"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "assurance": {
+          "type": "string"
+        },
+        "chain_id": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finality_verified": {
+          "type": "boolean"
+        },
+        "native_pin": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 256,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tx_hash": {
+          "pattern": "^0x[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "verified_by": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "waypoint": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tx_hash",
+        "revision",
+        "native_pin",
+        "version",
+        "waypoint",
+        "status",
+        "chain_id",
+        "assurance",
+        "verified_by",
+        "finality_verified"
+      ],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "receipt.get": {
+    "example": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["intent_id"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "certificate": {
+          "type": "object"
+        },
+        "statement": {
+          "type": "object"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["status", "statement", "certificate"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer/planner"
+  },
+  "receipt.subscribe": {
+    "example": {
+      "cursor": 3
+    },
+    "negative": {
+      "cursor": 3,
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": ["cursor"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "events": {
+          "type": "array"
+        }
+      },
+      "required": ["cursor", "events"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "receipt.verify": {
+    "example": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["intent_id"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "native_finality": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "valid": {
+          "type": "boolean"
+        }
+      },
+      "required": ["valid", "scope", "native_finality"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer/planner"
+  },
+  "service.accept": {
+    "example": {
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["quote_id"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["quote_id", "status"],
+      "type": "object"
+    },
+    "retry": "quote_id",
+    "role": "buyer"
+  },
+  "service.decline": {
+    "example": {
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["quote_id"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["quote_id", "status"],
+      "type": "object"
+    },
+    "retry": "quote_id",
+    "role": "provider"
+  },
+  "service.deliver": {
+    "example": {
+      "artifact": {
+        "n": 1
+      },
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "artifact": {
+        "n": 1
+      },
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "type": "object"
+        },
+        "quote_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["quote_id", "artifact"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["quote_id", "status"],
+      "type": "object"
+    },
+    "retry": "quote_id + artifact",
+    "role": "provider"
+  },
+  "service.discover": {
+    "example": {
+      "category": "supplier"
+    },
+    "negative": {
+      "category": "supplier",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        }
+      },
+      "required": ["category"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "offers": {
+          "type": "array"
+        }
+      },
+      "required": ["offers"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "service.list": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {},
+          "required": [],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": ["cursor"],
+          "type": "object"
+        }
+      ]
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "type": ["integer", "null"]
+        },
+        "orders": {
+          "type": "array"
+        }
+      },
+      "required": ["orders", "cursor"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "admitted"
+  },
+  "service.publish": {
+    "example": {
+      "category": "layout",
+      "expires": 350,
+      "price": 3,
+      "request_id": "supplier"
+    },
+    "negative": {
+      "category": "layout",
+      "expires": 350,
+      "price": 3,
+      "request_id": "supplier",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "expires": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "request_id": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        }
+      },
+      "required": ["category", "price", "request_id", "expires"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "offer_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["offer_id"],
+      "type": "object"
+    },
+    "retry": "provider + request_id",
+    "role": "provider"
+  },
+  "service.quote": {
+    "example": {
+      "job": {
+        "n": 1
+      },
+      "offer_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "supplier"
+    },
+    "negative": {
+      "job": {
+        "n": 1
+      },
+      "offer_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "supplier",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "job": {
+          "type": "object"
+        },
+        "offer_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        }
+      },
+      "required": ["offer_id", "job", "request_id"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "buyer": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "category": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "expires": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "job": {
+          "type": "object"
+        },
+        "offer_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "price": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "provider": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "quote_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "quote_id",
+        "buyer",
+        "provider",
+        "offer_id",
+        "price",
+        "category",
+        "expires",
+        "job"
+      ],
+      "type": "object"
+    },
+    "retry": "buyer + request_id",
+    "role": "buyer/planner"
+  },
+  "service.verify": {
+    "example": {
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "valid": true
+    },
+    "negative": {
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true,
+      "valid": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "valid": {
+          "type": "boolean"
+        }
+      },
+      "required": ["quote_id", "valid"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["quote_id", "status"],
+      "type": "object"
+    },
+    "retry": "quote_id + decision",
+    "role": "auditor"
+  },
+  "settlement.status": {
+    "example": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "negative": {
+      "intent_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["intent_id"],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "native_finality": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["intent_id", "status", "native_finality", "scope"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "wallet.balance": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "height": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "locked": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mandate": {
+          "type": "object"
+        },
+        "policy_available": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "settled": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": ["asset", "settled", "locked", "policy_available", "mandate", "height"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer/planner"
+  },
+  "wallet.describe": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "deployment": {
+          "type": "string"
+        },
+        "native_finality": {
+          "type": "boolean"
+        },
+        "owner": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "required": ["owner", "asset", "scope", "deployment", "native_finality"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "wallet.exposure": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "pattern": "^[a-zA-Z0-9._-]{1,96}$",
+          "type": "string"
+        },
+        "locked": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "policy_available": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": ["asset", "locked", "policy_available"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  },
+  "wallet.mandate": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "mandate": {
+          "type": "object"
+        }
+      },
+      "required": ["mandate"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer/planner"
+  },
+  "wallet.obligations": {
+    "example": {},
+    "negative": {
+      "unexpected": true
+    },
+    "params": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "locked": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pending": {
+          "type": ["string", "null"]
+        }
+      },
+      "required": ["pending", "locked"],
+      "type": "object"
+    },
+    "retry": "read",
+    "role": "buyer"
+  }
+}

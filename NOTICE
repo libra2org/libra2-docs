@@ -1,0 +1,9 @@
+Libra2 Docs
+Copyright 2026 Libra2 contributors
+
+This repository derives from aptos-labs/aptos-docs through qwy16/aptos-docs.
+Copyright and attribution of original contributors remain with their respective owners.
+The predecessor sources and notices remain in version history at
+4fa236b8b34af8c8acb35eb27da5f8b225aa16ef.
+The handbook, visual identity and local release tooling were replaced by Libra2 contributors.
+Distributed under the Apache License, Version 2.0. See LICENSE.

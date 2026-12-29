@@ -1,0 +1,29 @@
+name: Handbook verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  handbook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/prepare-runner
+      - run: pnpm audit-sidebar
+      - run: pnpm build
+      - uses: actions/checkout@v4
+        with:
+          repository: libra2org/libra2-core
+          ref: c201e1f67a6b43412d4d1dd4d66b886f3aff2d66
+          path: .reference
+          persist-credentials: false
+          sparse-checkout: |
+            protocols
+            consensus/src
+            api/doc
+            api/types/src
+            crates/libra2-genesis/src
+            libra2-move/framework/libra2-framework/sources
+            protos/proto/libra2/txnstream
+      - run: LIBRA2_CORE="$GITHUB_WORKSPACE/.reference" pnpm docs:drift
