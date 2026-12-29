@@ -1,6 +1,6 @@
-# Libra2 Docs 1.1
+# Libra2 Docs 1.2
 
-Build, run and independently verify an agent purchase. This is a local reference for the experimental X, XI and XII profiles. No hosted node, faucet, public wallet or deployment is required.
+Build, run and independently verify an agent purchase. This is a local reference for the experimental X, XI, XII and XIII profiles. No hosted node, faucet, public wallet or deployment is required.
 
 ## Read the handbook
 
@@ -17,7 +17,7 @@ Open [the local handbook](http://127.0.0.1:4321/). Press / for search. Choose ç®
 - [Connect an agent](http://127.0.0.1:4321/start/) and [request a quote](http://127.0.0.1:4321/alink/)
 - [Exercise a spending limit](http://127.0.0.1:4321/wallet/) and [test quorum loss](http://127.0.0.1:4321/abft/)
 - [Run a local economy](http://127.0.0.1:4321/operate/) and [follow the payment](http://127.0.0.1:4321/verify/)
-- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/2306e8e80ef7fc2bdf74025008d6b77a6708962d/protocols/institution)
+- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/90de55130f4db2619376f55c7106a0e0a787bdf4/protocols/institution)
 
 The [0.4.0 local order profile](public/ref/0.4.0.json) binds eight signed steps to a private grant. Follow AgentOrg through formation, role changes, a new customer and dissolution. Check settlement against stopped replicas.
 
@@ -51,3 +51,15 @@ node scripts/orders.mjs "$run/$(cat "$run/cooperative")"
 ```
 
 The reader verifies both signatures at every step, reconstructs order and artifact digests, decodes each native payment, checks the layouts and rejects five mutations. Its output contains public role labels and aggregate fees. It depends on the previously authenticated ledger export. It cannot establish a validator quorum on its own.
+
+## Follow an intelligence purchase
+
+Open /exchange/ for the illustrated purchase, /transport/ for the methods generated from the pinned ALink 0.5.0 contract and /portable/ for recovery. Both translated editions include these routes. The public illustration uses synthetic numbers.
+
+To check a local deployment, run ./genesis v130-audit in Core first. From Docs, run the following with R pointing to the private run. Keep all exports outside this repository.
+
+```sh
+node scripts/exchange.mjs "$R/$(cat "$R/exchange")"
+```
+
+The independent reader checks signatures, artifact feasibility, ordering, settlement and consumption against the verified native export. It relies on the Core database verifier for quorum proofs. A changed domain, missing sale or duplicate settlement must fail.

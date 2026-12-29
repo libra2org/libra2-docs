@@ -50,6 +50,10 @@ try {
         "/agentorg/",
         "/zh/agentorg/",
         "/es/agentorg/",
+        "/exchange/",
+        "/zh/exchange/",
+        "/es/exchange/",
+        "/transport/",
         "/orders/",
         "/operators/",
         "/zh/training/",
@@ -67,6 +71,14 @@ try {
         await p.goto(origin + page);
         if (mode !== (await p.locator("html").getAttribute("data-theme")))
           await p.locator("#theme").click();
+        if (page.includes("exchange")) {
+          await p.locator("#choose select").selectOption("7");
+          assert.equal(await p.locator("#decision").getAttribute("data-result"), "settled");
+          await p.locator("#budget").fill("300000");
+          assert.equal(await p.locator("#decision").getAttribute("data-result"), "declined");
+        }
+        if (page.includes("transport"))
+          assert.equal(await p.locator(".purchase details").count(), 22);
         if (page.includes("agentorg")) {
           const items = p.locator("#follow-org details");
           assert.equal(await items.count(), 6);

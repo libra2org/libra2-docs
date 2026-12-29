@@ -419,3 +419,78 @@ if (route === "alink") {
   select.selectedIndex = keys.indexOf("service.quote");
   load();
 }
+
+if (route === "exchange") {
+  const budget = $("#budget"),
+    result = $("#decision");
+  const stages = t(
+    "Demand|Local baseline|Offers|Counteroffer|Reserve|Review|Gateway loss|Reconcile",
+    "需求|本地基线|报价|还价|预留|复核|网关消失|对账",
+    "Pedido|Cálculo local|Ofertas|Contraoferta|Reserva|Revisión|Pérdida de pasarela|Conciliación",
+  ).split("|");
+  const notes = [
+    t(
+      "Cut lengths 56, 61 and 68. Each fresh bar holds 100.",
+      "切割长度为 56、61、68，每根新料可用长度为 100。",
+      "Corta piezas de 56, 61 y 68. Cada barra nueva mide 100.",
+    ),
+    t(
+      "No pair fits together. Three new bars are needed.",
+      "任意两件都不能合并，需要三根新料。",
+      "Ningún par cabe junto. Hacen falta tres barras nuevas.",
+    ),
+    t(
+      "Mill asks 280,000. Yard asks 310,000. Both require 80,000 for review.",
+      "Mill 报价 280,000，Yard 报价 310,000，另需复核费 80,000。",
+      "Mill pide 280 000 y Yard 310 000. La revisión cuesta 80 000.",
+    ),
+    t(
+      "Mill signs a lower quote of 271,600. The buyer checks the new terms.",
+      "Mill 签署新报价 271,600，买方核对更新的条款。",
+      "Mill firma una rebaja a 271 600. El comprador revisa el acuerdo.",
+    ),
+    t(
+      "Reserve 351,600 including review. No artifact exists yet.",
+      "含复核费共预留 351,600。此时尚未生成交付物。",
+      "Se reservan 351 600 con revisión. El resultado aún no existe.",
+    ),
+    t(
+      "Offcuts 70, 80 and 90 hold all three pieces. The reviewer checks dimensions and signs the result.",
+      "余料 70、80、90 可以容纳三件。复核方核对尺寸后签署结果。",
+      "Los retales de 70, 80 y 90 bastan. El revisor comprueba cada medida y firma.",
+    ),
+    t(
+      "The gateway vanished after submission. Keep the funds reserved while evidence is missing.",
+      "提交后网关消失。证据不足时继续保留资金。",
+      "Desaparece la pasarela tras enviar el pago. Se mantiene la reserva mientras falten pruebas.",
+    ),
+    t(
+      "A fresh gateway finds one payment. Verify the certified ledger before counting one sale. A bounty of 1,200,000 leaves 848,400 before gas.",
+      "替补网关找到一笔付款。核对已证明的账本后只计一次销售。奖励 1,200,000，扣除支出后燃气费前剩余 848,400。",
+      "Otra pasarela encuentra un pago. Verifica el historial certificado antes de contar una venta. Una recompensa de 1 200 000 deja 848 400 antes del gas.",
+    ),
+  ];
+  const stage = combo($("#choose"), t("Stage", "阶段", "Etapa"), stages, render);
+  function render() {
+    const i = stage.selectedIndex,
+      no = i >= 4 && Number(budget.value) < 351600;
+    $(".purchase output").textContent = Number(budget.value).toLocaleString();
+    result.dataset.result = no ? "declined" : i === 7 ? "settled" : "open";
+    result.replaceChildren();
+    node("h3", result, no ? t("Declined", "放弃采购", "Rechazado") : stages[i]);
+    node(
+      "p",
+      result,
+      no
+        ? t(
+            "Below 351,600. No payment or consumption.",
+            "低于 351,600，不付款也不消费。",
+            "Menos de 351 600. Sin pago ni consumo.",
+          )
+        : notes[i],
+    );
+    $(".cut-bars").classList.toggle("available", !no && i >= 5);
+  }
+  budget.oninput = render;
+  render();
+}
