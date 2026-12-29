@@ -1,0 +1,53 @@
+{
+  "rest": [
+    "GET /v1/accounts/{address}",
+    "GET /v1/accounts/{address}/resources",
+    "GET /v1/accounts/{address}/balance/{asset_type}",
+    "GET /v1/accounts/{address}/modules",
+    "GET /v1/spec",
+    "GET /v1/info",
+    "GET /v1/-/healthy",
+    "GET /v1/blocks/by_height/{block_height}",
+    "GET /v1/blocks/by_version/{version}",
+    "GET /v1/accounts/{address}/events/{creation_number}",
+    "GET /v1/accounts/{address}/events/{event_handle}/{field_name}",
+    "GET /v1/",
+    "GET /v1/accounts/{address}/resource/{resource_type}",
+    "GET /v1/accounts/{address}/module/{module_name}",
+    "POST /v1/tables/{table_handle}/item",
+    "POST /v1/tables/{table_handle}/raw_item",
+    "GET /v1/transactions",
+    "POST /v1/transactions",
+    "GET /v1/transactions/by_hash/{txn_hash}",
+    "GET /v1/transactions/wait_by_hash/{txn_hash}",
+    "GET /v1/transactions/by_version/{txn_version}",
+    "GET /v1/accounts/{address}/transactions",
+    "GET /v1/accounts/{address}/transaction_summaries",
+    "POST /v1/transactions/batch",
+    "POST /v1/transactions/simulate",
+    "POST /v1/transactions/encode_submission",
+    "GET /v1/estimate_gas_price",
+    "POST /v1/view"
+  ],
+  "headers": [
+    "X-Libra2-Chain-Id",
+    "X-Libra2-Epoch",
+    "X-libra2-ledger-Version",
+    "X-libra2-ledger-Oldest-Version",
+    "X-Libra2-Block-Height",
+    "X-Libra2-Oldest-Block-Height",
+    "X-libra2-ledger-TimestampUsec",
+    "X-Libra2-Cursor",
+    "X-Libra2-Gas-Used",
+    "x-libra2-client"
+  ],
+  "rpc": [
+    "rpc GetChainId(Empty) returns (ChainIdResponse);",
+    "rpc GetServerInfo(Empty) returns (ServerInfoResponse);",
+    "rpc StreamTransactions(TransactionsRequest) returns (stream TransactionsResponse);"
+  ],
+  "move": [
+    "public entry fun administer(\n        admin: &signer, domain: vector<u8>, generation: u64, state: u8, approver: vector<u8>\n    ) acquires Mandate ",
+    "public entry fun settle(\n        relay: &signer, deployment: vector<u8>, waypoint: vector<u8>, service: u8, beneficiary: address,\n        amount: u64, generation: u64, expiry: u64, id: vector<u8>, artifact: vector<u8>,\n        signature: vector<u8>, cancel: bool\n    ) acquires Mandate, Vault, Receipt "
+  ]
+}

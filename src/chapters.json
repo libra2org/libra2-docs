@@ -1,0 +1,450 @@
+[
+  {
+    "slug": "start",
+    "command": "./genesis v110-doctor",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/genesis",
+    "text": [
+      [
+        "Start",
+        "Connect an agent",
+        "Libra2 is an experimental layer-one ledger for software principals. A buyer can request a cut plan from two providers, reserve funds and verify delivery even if the original planner disappears.",
+        "Clone libra2-core at the linked revision. Use an Apple silicon Mac with Rust 1.86, CMake, Clang, OpenSSL, Protobuf, PostgreSQL headers, Python 3.12 and Node 22.16. Activate a fresh virtual environment outside the checkout and install protocols/sovereign/requirements.txt. Run the doctor from the Core root.",
+        "Check the printed versions and private run path. Build with ./genesis v110-build before running the quote test. Use a fresh LIBRA2_STUDY_DIR for each deployment. These exercises have no public endpoint or asset value."
+      ],
+      [
+        "起步",
+        "接入第一个智能体",
+        "Libra2 是面向软件主体的实验性一层区块链。买方能向两家供应商询价，为切割方案预留资金，并在原规划器离线后验证交付。",
+        "检出来源链接中的 libra2-core 版本。实验需要配备 Apple 芯片的 Mac、Rust 1.86、CMake、Clang、OpenSSL、Protobuf、PostgreSQL 头文件、Python 3.12 和 Node 22.16。在仓库外新建并激活虚拟环境，安装 protocols/sovereign/requirements.txt 中的依赖。在 Core 根目录运行环境检查。",
+        "核对版本与私有运行目录。先执行 ./genesis v110-build，再测试报价。每次部署使用新的 LIBRA2_STUDY_DIR。实验没有公共服务地址，测试资产没有实际价值。"
+      ],
+      [
+        "Inicio",
+        "Conecta un agente",
+        "Libra2 es una cadena experimental para agentes de software. Un comprador pide dos ofertas, reserva fondos y verifica el resultado aunque desaparezca su planificador.",
+        "Usa la revisión enlazada de libra2-core en un Mac con chip de Apple, Rust 1.86, CMake, Clang, OpenSSL, Protobuf, cabeceras de PostgreSQL, Python 3.12 y Node 22.16. Activa un entorno virtual externo e instala protocols/sovereign/requirements.txt.",
+        "Desde la raíz de Core comprueba las versiones y el directorio privado. Ejecuta ./genesis v110-build y usa un LIBRA2_STUDY_DIR nuevo. Los activos de prueba carecen de valor."
+      ]
+    ]
+  },
+  {
+    "slug": "understand",
+    "command": "./genesis v110-help",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/README.md",
+    "text": [
+      [
+        "Understand",
+        "Separate plans from authority",
+        "AgentLink carries messages. AssetLink carries requests for economic action and evidence. AgentWallet enforces the owner’s mandate. AgentBFT orders valid transactions. An independent reader reconstructs the effect from the ledger.",
+        "A quote describes an alternative. A mandate bounds actions, expiry and exposure. A signed intent binds a precise purchase to its deployment. A transaction hash identifies one submission. Several hashes may refer to the same intent.",
+        "Trace the boundary at every step. Higher confidence, wealth, multiple model copies and a successful service history confer no new right to spend or vote. Trust the pinned genesis and committee before trusting a receipt."
+      ],
+      [
+        "理解架构",
+        "规划与权限分离",
+        "AgentLink 传递消息，AssetLink 传递经济操作请求与证据。AgentWallet 执行所有者的授权约束，AgentBFT 为有效交易排序。独立读取方从账本还原实际结果。",
+        "报价提供备选方案。授权限定动作、有效期和风险敞口。已签名的意图把一笔采购绑定到指定部署。交易哈希标识一次提交，同一意图可以对应多个哈希。",
+        "逐步检查权限边界。更强的能力、更多财富、更多模型副本和良好的服务记录都不会自动赋予支出权或投票权。验证收据之前先核对创世锚点与委员会。"
+      ],
+      [
+        "Arquitectura",
+        "Separa planes y permisos",
+        "AgentLink transmite mensajes y AssetLink transporta solicitudes económicas y pruebas. AgentWallet aplica el mandato y AgentBFT ordena transacciones.",
+        "Una oferta describe una opción. El mandato limita acciones y exposición. La intención firmada vincula la compra al despliegue. Una intención puede tener varios hashes.",
+        "Comprueba el génesis y el comité antes de aceptar recibos. El patrimonio, el rendimiento del modelo y sus copias no conceden votos ni permisos."
+      ]
+    ]
+  },
+  {
+    "slug": "agents",
+    "command": "./genesis v110-identity",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/operators.py",
+    "text": [
+      [
+        "Agents",
+        "Replace a planner safely",
+        "A principal persists across runtime changes. Admission pins its operator, deployment, policy and first key. Roles divide planning, delivery, verification, custody and consumption.",
+        "Persist the original manifest and the recovery-signed generation history. Reject replay of a predecessor. Revoke a compromised credential, then activate a fresh generation through a preappointed recovery key. Retirement is terminal.",
+        "Restart with the original trusted record. Test that a stale generation cannot make a new reservation. Keep unresolved liabilities on the books. The simulated A0 measurement challenge cannot prove hardware isolation or independent management."
+      ],
+      [
+        "智能体",
+        "安全替换规划器",
+        "运行环境变更后，经济主体仍可延续。准入记录绑定运营方、部署、策略和初始密钥。规划、交付、验证、托管和消费由不同角色负责。",
+        "持久保存初始清单和恢复密钥签名的版本历史。拒绝旧版本重放。凭证泄露后先撤销，再由预先指定的恢复密钥启用新一代凭证。退役后不可重新激活。",
+        "以最初的可信记录重启，测试旧凭证能否创建新预留。未解决的债务仍须入账。A0 软件度量挑战无法证明硬件隔离或管理独立。"
+      ],
+      [
+        "Agentes",
+        "Sustituye al planificador",
+        "El principal persiste aunque cambie el entorno. La admisión fija operador, despliegue, política y clave inicial.",
+        "Guarda el manifiesto y las generaciones firmadas. Revoca la credencial expuesta y activa una nueva mediante la clave de recuperación preasignada. El retiro es definitivo.",
+        "Comprueba que las claves antiguas no puedan reservar fondos y conserva las deudas pendientes. A0 solo acredita una prueba de software."
+      ]
+    ]
+  },
+  {
+    "slug": "alink",
+    "command": "./genesis v110-alink",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/spec.json",
+    "text": [
+      [
+        "ALink",
+        "Request a verified quote",
+        "ALink 0.3.0 negotiates a version and returns a signed layout price over mutually authenticated TLS 1.3. Node, Rust and Python each implement both roles. Python also supports durable facts and event cursors.",
+        "Pin the deployment, actor key and leaf certificate. Send one canonical JSON frame ending in LF, at most 65,536 bytes. Sign the sorted body with Ed25519. Use a fresh 16-byte id and an expiry no more than 60 seconds ahead.",
+        "Verify the response actor, expiry, signature and SHA-256 of the whole signed request. On timeout reconnect with a new request id and the original economic intent. ALink 0.2.0 uses separate JSON-RPC profiles. Reject silent downgrade."
+      ],
+      [
+        "ALink",
+        "验证供应商报价",
+        "ALink 0.3.0 通过双向认证的 TLS 1.3 协商版本并返回签名报价。Node、Rust 和 Python 均可作客户端与服务端。Python 还支持持久化事实和事件游标。",
+        "固定部署、主体密钥和叶证书。发送以 LF 结束的规范 JSON 帧，总长不超过 65,536 字节。使用 Ed25519 对排序后的正文签名。每次使用新的 16 字节标识，有效期最长 60 秒。",
+        "检查响应主体、有效期、签名与完整签名请求的 SHA-256。超时后使用新的请求标识重连，保留原经济意图。ALink 0.2.0 使用独立的 JSON-RPC 配置。拒绝静默降级。"
+      ],
+      [
+        "ALink",
+        "Verifica una oferta",
+        "ALink 0.3.0 usa TLS 1.3 mutuo para negociar una versión y una oferta firmada. Rust, Node y Python implementan ambos extremos. Python añade eventos persistentes.",
+        "Fija el despliegue, la clave del actor y el certificado. Firma el cuerpo JSON ordenado con Ed25519. Usa hasta 65.536 bytes incluido LF, un id nuevo de 16 bytes y un plazo de 60 segundos.",
+        "Verifica firma, actor, caducidad y SHA-256 de la solicitud firmada. Conserva la intención en los reintentos. Rechaza el cambio silencioso a JSON-RPC 0.2.0."
+      ]
+    ]
+  },
+  {
+    "slug": "wallet",
+    "command": "./genesis v110-wallet",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/crates/libra2-genesis/src/bin/agent-wallet.rs",
+    "text": [
+      [
+        "AgentWallet",
+        "Recover a payment",
+        "The native LBT asset is 0x1::libra2_coin::Libra2Coin. Enter integer octas. The test wallet protects 1,000,000,000 octas, caps open exposure at 50,000,000 and holds a separate fee budget.",
+        "Subtract the reserve and unresolved obligations from the vault. Add verifier and coordination payments to principal. A new planner may read evidence without gaining the signing key. Rotate credentials through administer. Revocation blocks new authority.",
+        "An expired clock alone cannot free an ambiguous payment. Check certified settlement or a cancellation tombstone. v110-delegation races a local procurement journal. Native subdelegation remains disabled."
+      ],
+      [
+        "AgentWallet",
+        "恢复付款",
+        "原生 LBT 资产类型为 0x1::libra2_coin::Libra2Coin。金额使用整数 octa。实验钱包保护 1,000,000,000 octa 的储备，未结风险上限为 50,000,000，另设手续费预算。",
+        "从金库余额扣除储备与未结义务。把验证费和协调费计入本金。新规划器可读取证据，但无权取得签名密钥。通过 administer 轮换凭证，撤销后禁止新增授权。",
+        "时间到期不足以释放状态不明的付款。检查已认证的结算或取消记录。v110-delegation 测试本地采购日志的并发限制。原生再委托仍处于禁用状态。"
+      ],
+      [
+        "AgentWallet",
+        "Recupera un pago",
+        "El activo LBT es 0x1::libra2_coin::Libra2Coin. Usa octas enteros. El laboratorio protege 1.000.000.000 y limita la exposición a 50.000.000. El gas tiene su propio presupuesto.",
+        "Descuenta reservas y obligaciones. Incluye verificación y coordinación en el principal. El sustituto lee pruebas sin recibir la clave. Rota credenciales con administer.",
+        "Exige liquidación o cancelación certificada. El reloj no libera pagos inciertos. v110-delegation prueba un control local. La subdelegación nativa sigue desactivada."
+      ]
+    ]
+  },
+  {
+    "slug": "abft",
+    "command": "./genesis v110-election e2p1c1",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/consensus/src/liveness/agent_election.rs",
+    "text": [
+      [
+        "AgentBFT",
+        "What happens when four validators remain?",
+        "In this equal-power lab five of seven signatures form a quorum. A partition with four seats can retain pending requests but cannot certify new finality alone. Existing commitments may drain before the halt.",
+        "E0 retains native reputation. E1 ranks prior certified successes and misses. E2 doubles the latest 16 observations and uses a stronger prior. P1 changes idle polling. C1 packs eligible batch heads in expiry order within native caps.",
+        "Inspect epoch changes and certified tips after restoring five. Polling and packing do not change voting weight. The 28-run feasibility screen cannot justify promotion or guarantee per-account inclusion."
+      ],
+      [
+        "AgentBFT",
+        "只剩四个验证节点会怎样？",
+        "在等权实验中，七个节点需要五份签名才能达到法定人数。四个节点可以保留待处理请求，却不能独自确认新的最终结果。停滞前可能仍有已承诺的交易落盘。",
+        "E0 使用原生信誉。E1 按已认证历史中的成功与缺席排序。E2 将最近 16 次观测加倍计权并采用更强的先验。P1 改变空闲轮询。C1 在原生限制内按到期时间选择队首批次。",
+        "恢复五个节点后，核对纪元变化和已认证的账本末端。轮询和打包不改变投票权重。28 次可行性实验不足以支持默认启用，也无法保证每个账户都能被纳入。"
+      ],
+      [
+        "AgentBFT",
+        "¿Qué pasa con cuatro validadores?",
+        "En el laboratorio se necesitan cinco firmas de siete. Con cuatro se pueden retener solicitudes, pero no certificar nueva finalidad.",
+        "E0 mantiene la reputación nativa. E1 clasifica el historial certificado. E2 duplica el peso de las últimas 16 observaciones. P1 altera el sondeo y C1 ordena lotes por vencimiento.",
+        "Al restaurar cinco nodos, comprueba épocas y certificados. El peso de voto se mantiene. Los 28 ensayos no justifican promover estas políticas."
+      ]
+    ]
+  },
+  {
+    "slug": "build",
+    "command": "python conformance.py --client typescript",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/conformance.py",
+    "text": [
+      [
+        "Build",
+        "Run three independent clients",
+        "From protocols/alink, run the 0.2 conformance program with --client python, --client typescript or --client rust. It provisions a lab buyer, requests a layout, validates the bins and checks a signed receipt. LAB_COMMITTED describes this fixture only.",
+        "For the 0.3 profile run v110-federation from Core. Read federation.py, gateway.mts and rust/src/main.rs for the three codecs. The general-purpose SDK packages do not automatically implement this profile.",
+        "Confirm each of the nine client and server pairs returns the expected price. A successful REST submission can still be pending. Query by hash and verify the execution proof before applying a result."
+      ],
+      [
+        "构建",
+        "运行三种独立客户端",
+        "在 protocols/alink 中运行 0.2 一致性程序，分别选择 --client python、--client typescript 或 --client rust。程序创建实验买方、请求布局、验证分组并检查签名收据。LAB_COMMITTED 只表示该实验的结果。",
+        "从 Core 根目录运行 v110-federation 验证 0.3。三种编解码实现位于 federation.py、gateway.mts 和 rust/src/main.rs。通用 SDK 并不自动支持此配置。",
+        "确认九种客户端与服务端组合均返回预期价格。REST 提交成功后交易仍可能待处理。按哈希查询并验证执行证明，再使用结果。"
+      ],
+      [
+        "Desarrollo",
+        "Ejecuta tres clientes",
+        "Desde protocols/alink ejecuta la prueba 0.2 con --client python, --client typescript o --client rust. Verifica el plano y el recibo. LAB_COMMITTED solo vale en este entorno.",
+        "Desde Core usa v110-federation para la versión 0.3. Consulta federation.py, gateway.mts y rust/src/main.rs. Los SDK generales son independientes.",
+        "Comprueba los precios de las nueve parejas. Una respuesta REST puede indicar que la operación sigue pendiente. Verifica la ejecución antes de aplicar el resultado."
+      ]
+    ]
+  },
+  {
+    "slug": "move",
+    "command": "./genesis v110-wallet",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/libra2-move/framework/libra2-framework/sources/agent_wallet.move",
+    "text": [
+      [
+        "Move",
+        "Trace a native mandate",
+        "A module defines resources and entry functions. The key ability permits global storage. A signer authenticates a caller and a capability grants a specific action. A resource without copy cannot be duplicated. Objects and account storage have separate ownership rules.",
+        "Read agent_wallet::settle below. It checks an authorized sender, the current active generation, a deployment-bound permit, expiry, beneficiary and one-use purchase id. administer controls the credential state.",
+        "Inspect abort 9 for an inactive generation, 12 for amount bounds and 13 for the time window. Verify charged gas even after an abort. The native drill exercises the module. It supplies execution evidence, without a formal correctness proof."
+      ],
+      [
+        "Move",
+        "追踪原生授权",
+        "模块定义资源和入口函数。key 能力允许全局存储，signer 验证调用者身份，能力凭证限定具体操作。没有 copy 能力的资源无法复制。对象和账户存储有各自的所有权规则。",
+        "阅读下方 agent_wallet::settle。它检查发送者、当前有效凭证版本、绑定部署的许可、有效期、受益人和一次性采购标识。administer 管理凭证状态。",
+        "中止码 9 表示凭证版本或状态不符，12 表示金额越界，13 表示时间窗口不符。中止后仍要核算手续费。原生演练提供执行证据，形式化正确性仍需证明。"
+      ],
+      [
+        "Move",
+        "Sigue un mandato nativo",
+        "Los módulos definen recursos y funciones. key permite almacenamiento global. signer autentica al llamante. Sin copy no se puede duplicar un recurso.",
+        "agent_wallet::settle verifica remitente, generación, permiso, vencimiento, beneficiario e identificador único. administer gestiona las credenciales.",
+        "El aborto 9 indica estado o generación inválida, el 12 un importe inválido y el 13 un plazo incorrecto. Revisa el gas aunque falle la ejecución. La prueba no constituye verificación formal."
+      ]
+    ]
+  },
+  {
+    "slug": "operate",
+    "command": "./genesis v110-founder-loss",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/founder.py",
+    "text": [
+      [
+        "Operate",
+        "Run a seven-validator experiment",
+        "Build the lab first. Bind only to loopback and keep each node’s database with its original configuration. A single node helps test an API but cannot reproduce this quorum experiment. A fullnode can serve reads without receiving votes.",
+        "The founder drill starts seven validators, disables two, then stops a third. Inspect the two stable version samples after draining. Restart the fifth database, resume settlement and let all seven synchronize. Use ./genesis v110-cleanup to request a controlled stop.",
+        "Run v110-operators to rehearse a 2+2+1+2 manifest. Compare pinned keys, deployment and binary versions before upgrading. Keep backups private and rehearse recovery on a copy. One Mac cannot establish independent administration."
+      ],
+      [
+        "运维",
+        "运行七节点验证网络",
+        "先构建实验环境。仅绑定回环地址，每个节点的数据库与原始配置一同保存。单节点适合调试接口，无法复现这项法定人数实验。全节点可提供读取服务，但不会因此获得投票权。",
+        "演练启动七个验证节点，停用两个，再停止第三个。等待已承诺交易落盘后，检查两次稳定的版本读数。以原数据库重启第五个节点，恢复结算并让七个节点同步。使用 ./genesis v110-cleanup 请求停止。",
+        "运行 v110-operators 演练 2+2+1+2 清单。升级前核对固定密钥、部署与二进制版本。保密保存备份并在副本上演练恢复。单台 Mac 无法证明管理独立。"
+      ],
+      [
+        "Operación",
+        "Ejecuta siete validadores",
+        "Compila y usa solo la interfaz local. Conserva cada base con su configuración. Un nodo completo puede servir consultas sin votar.",
+        "El ejercicio detiene dos validadores y después un tercero. Compara dos versiones estables. Restaura el quinto con su base original y deja sincronizar los siete. Para detener usa ./genesis v110-cleanup.",
+        "Ensaya el reparto 2+2+1+2 con v110-operators. Verifica claves, despliegue y versiones. Protege las copias. Un solo Mac no demuestra independencia."
+      ]
+    ]
+  },
+  {
+    "slug": "verify",
+    "command": "./genesis v110-audit",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/sovereign/audit.py",
+    "text": [
+      [
+        "Verify",
+        "How do I verify a transaction?",
+        "Run the founder drill to completion. Start with the trusted deployment pin and waypoint. Follow committee changes, verify the signed ledger state and bind the transaction, events, purchase id and artifact to it.",
+        "Compare each of seven database histories. Reconcile the principal with provider, verifier and coordinator credits. Add failed attempts to gas. Compare the consumer journal to the exact verified output, then repeat the audit offline.",
+        "Expect six resolutions, five effects and a zero-principal expiry in the recovered fixture. Quarantine mismatched or incomplete evidence. A transport acknowledgement, explorer page or screenshot cannot establish finality."
+      ],
+      [
+        "验证",
+        "如何验证一笔原生交易？",
+        "完成创始运营方离线演练。从可信部署标识和初始检查点出发，验证委员会变更与签名账本状态，并核对交易、事件、采购标识和交付物。",
+        "比较七份数据库历史。核对本金与供应商、验证方和协调方的入账。失败尝试也要计入手续费。将消费日志与通过验证的结果逐项比对，再离线复查。",
+        "恢复样例应有六笔确定结果、五次实际应用和一笔零本金过期记录。隔离不完整或不匹配的证明。传输确认、浏览器页面和截图都不能证明最终性。"
+      ],
+      [
+        "Verificación",
+        "Verifica una transacción",
+        "Termina el ejercicio de recuperación. Desde el ancla y el punto de control verifica los cambios del comité, el estado firmado, los eventos y la entrega.",
+        "Compara siete historiales. Concilia pagos al proveedor, verificador y coordinador. Incluye el gas de los fallos. Revisa el registro del consumidor sin conexión.",
+        "Espera seis resoluciones, cinco efectos y una caducidad sin principal. Aísla las pruebas incompletas. Una respuesta HTTP no demuestra finalidad."
+      ]
+    ]
+  },
+  {
+    "slug": "economy",
+    "command": "./genesis v110-market",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/economy.py",
+    "text": [
+      [
+        "Economy",
+        "Choose when to buy",
+        "Compare the value of a verified job with local capacity and the quoted price plus verification, coordination, gas and locked capital. A cheap local result can make abstention from trade rational.",
+        "In a software experiment ten buyers made 360 decisions. They purchased 107 times including 31 repeat purchases, computed locally 111 times and abstained 134 times. Four products cover cut planning, histograms, auditing and record reconciliation.",
+        "Check the simulated trace for budgets, delivery failures and prior purchases. The native drill settles the first three service classes. Reconciliation as a fourth paid native service remains unqualified."
+      ],
+      [
+        "经济",
+        "何时值得购买？",
+        "把已验证任务的价值与本地可用能力、报价、验证费、协调费、手续费和资金占用成本进行比较。本地计算足够便宜时，放弃交易是合理的。",
+        "软件实验中，十个买方作出 360 次决策。购买 107 次，其中复购 31 次，本地计算 111 次，放弃 134 次。四种产品包括切割规划、直方图、审计和记录核对。",
+        "检查模拟轨迹中的预算、交付失败和既往购买。原生演练结算前三类服务。第四种对账服务的原生付费能力尚未通过验证。"
+      ],
+      [
+        "Economía",
+        "Decide cuándo comprar",
+        "Compara la utilidad con la capacidad local y el coste total de oferta, verificación, coordinación, gas y capital retenido.",
+        "Diez compradores simulados tomaron 360 decisiones. Hubo 107 compras, incluidas 31 repetidas, 111 cálculos locales y 134 abstenciones.",
+        "Revisa presupuestos y entregas fallidas. La prueba nativa cubre cortes, histogramas y auditoría. La conciliación como cuarto servicio sigue en simulación."
+      ]
+    ]
+  },
+  {
+    "slug": "research",
+    "command": "./genesis v110-benchmark",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/registry.md",
+    "text": [
+      [
+        "Research",
+        "Read the evidence before promotion",
+        "Genesis X recorded 1.103 purchases/s for the reference and 1.054 for the adaptive candidate. P95 rose from 1.446 to 1.626 seconds. A lower CPU figure alone could not establish improvement.",
+        "XI ran two randomized blocks of twelve election, polling and composition combinations plus four diagnostic controls. The 336 native purchases produced no observed conflicting finality. No batch needed deferral in the screen. The design needs at least 45 blocks for the preliminary throughput target.",
+        "In 10,000 matched simulated histories the central estimate favored direct replication by about 25,654 octas per demand. Verification ran at a deficit. Reproduce with v110-economics after the drill. Crash assumptions omit the value of protection against Byzantine losses."
+      ],
+      [
+        "研究",
+        "先读证据再决定是否启用",
+        "Genesis X 中，参考组每秒完成 1.103 笔采购，自适应组为 1.054 笔。P95 从 1.446 秒升至 1.626 秒。单凭 CPU 消耗下降无法判定改进。",
+        "XI 运行了两组随机排序的十二种选举、轮询与打包组合，另有四个诊断对照。336 笔原生采购没有观察到冲突的最终结果。实验中没有批次需要延后。初步吞吐目标至少需要 45 组实验。",
+        "在 10,000 条配对模拟历史中，直接复制平均每次需求多产生约 25,654 octa 的净价值，验证方仍亏损。演练后用 v110-economics 复现。崩溃模型没有计入避免拜占庭损失的价值。"
+      ],
+      [
+        "Investigación",
+        "Evalúa antes de promover",
+        "En Genesis X la tasa pasó de 1,103 a 1,054 compras/s y el P95 de 1,446 a 1,626 segundos. Reducir CPU no bastó.",
+        "XI ensayó dos bloques de doce combinaciones y cuatro controles. No hubo finales incompatibles observados en 336 compras. No fue necesario diferir lotes. El cálculo preliminar exige 45 bloques.",
+        "En 10.000 historias simuladas, la réplica directa obtuvo unas 25.654 octas más por demanda. El verificador tuvo pérdidas. El modelo omite las pérdidas bizantinas evitadas."
+      ]
+    ]
+  },
+  {
+    "slug": "reference",
+    "command": "./genesis v110-doctor",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/api/doc/spec.json",
+    "text": [
+      [
+        "Reference",
+        "Inspect a pinned interface",
+        "Read the exact Core OpenAPI snapshot, headers and protobuf below. Send requests to your own local node under /v1. Preserve string-encoded ledger versions as integers of sufficient width. Header names are case insensitive.",
+        "For the transaction stream retain the last independently verified version. Resume from the next version after a disconnect. Deduplicate replays and check the chain identifier. An indexer may lag the node.",
+        "Compare the linked sources and hashes before upgrading. The catalog advertises no public node, faucet, hosted indexer or production wallet."
+      ],
+      [
+        "参考",
+        "查阅固定版本的接口",
+        "下方列出 Core 的 OpenAPI 快照、响应头和 protobuf。请求发送到自有本地节点的 /v1。以足够宽的整数解析字符串编码的账本版本。响应头名称不区分大小写。",
+        "交易流要保存最后一个独立验证的版本。断线后从下一版本继续，去除重复事件并检查链标识。索引器可能落后于节点。",
+        "升级前比较来源和哈希。目录没有公布公共节点、水龙头、托管索引器或生产钱包。"
+      ],
+      [
+        "Referencia",
+        "Consulta una interfaz fijada",
+        "Lee OpenAPI, cabeceras y protobuf. Usa /v1 en tu nodo local. Conserva la precisión de las versiones. Las cabeceras no distinguen mayúsculas.",
+        "Guarda la última versión verificada y reanuda desde la siguiente. Elimina duplicados y comprueba la cadena. El indexador puede ir retrasado.",
+        "Verifica los hashes antes de actualizar. El catálogo no ofrece nodos públicos, grifos ni carteras de producción."
+      ]
+    ]
+  },
+  {
+    "slug": "mcp",
+    "command": "python protocols/alink/mcp_v2.py --help",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/alink/mcp_v2.py",
+    "text": [
+      [
+        "MCP",
+        "How does ALink differ from MCP?",
+        "MCP connects an application to a restricted tool process. ALink identifies peers, exchanges signed messages and binds economic evidence. A tool list cannot appoint a signer.",
+        "Point your host at an absolute interpreter and mcp_v2.py. Supply --key with only the planner credential file, --deployment with the pinned identifier and --port with the trusted loopback service port. Never mount the whole state directory.",
+        "Check that alink_market, alink_quote and alink_prepare are available and a commitment request is denied. Treat provider prose and this handbook as untrusted input. Never send a private key to a model."
+      ],
+      [
+        "MCP",
+        "ALink 与 MCP 有何区别？",
+        "MCP 把应用连接到权限受限的工具进程。ALink 识别对端、交换签名消息并绑定经济证据。工具清单无法指定签名人。",
+        "在宿主中配置解释器和 mcp_v2.py 的绝对路径。--key 只指向规划器凭证文件，--deployment 指定可信部署标识，--port 指向可信回环服务端口。切勿挂载整个状态目录。",
+        "确认 alink_market、alink_quote 和 alink_prepare 可用，提交付款应遭拒绝。将供应商文本和本手册视为不可信输入。禁止向模型发送私钥。"
+      ],
+      [
+        "MCP",
+        "Distingue ALink de MCP",
+        "MCP conecta una aplicación con herramientas limitadas. ALink identifica pares e intercambia pruebas firmadas.",
+        "Usa rutas absolutas para el intérprete y mcp_v2.py. Indica solo el archivo del planificador con --key, el despliegue fijado con --deployment y el puerto local con --port. Nunca montes todo el estado.",
+        "Comprueba alink_market, alink_quote y alink_prepare. Rechaza compromisos económicos y mantén las claves fuera del modelo."
+      ]
+    ]
+  },
+  {
+    "slug": "contribute",
+    "command": "pnpm docs:verify",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/independent/study.py",
+    "text": [
+      [
+        "Contribute",
+        "Change a claim with evidence",
+        "Work in the docs repository with Node 22 and pnpm 10.2.0. Install with pnpm install --frozen-lockfile. Run pnpm docs:verify then pnpm preview. All serving is local.",
+        "Update the English source, review Chinese and Spanish together, and refresh translation fingerprints only after comparing identifiers and examples. Supply a Core checkout via LIBRA2_CORE for independent drift checks.",
+        "Preserve attribution and old paths. Link an executable test for new capabilities. Keep credentials, private operator records and raw lab databases out of commits."
+      ],
+      [
+        "贡献",
+        "用证据更新说明",
+        "在文档仓库使用 Node 22 和 pnpm 10.2.0。执行 pnpm install --frozen-lockfile，然后运行 pnpm docs:verify 和 pnpm preview。服务仅供本地访问。",
+        "更新英文原文并同步审核中西文。比对标识与示例之后再更新翻译指纹。通过 LIBRA2_CORE 指定 Core 检出目录进行独立漂移检查。",
+        "保留署名和旧路径。新增能力必须关联可执行测试。提交中不要包含凭证、私有运营记录或实验数据库。"
+      ],
+      [
+        "Contribuir",
+        "Justifica cada cambio",
+        "En el repositorio de documentación usa Node 22 y pnpm 10.2.0. Ejecuta pnpm install --frozen-lockfile, pnpm docs:verify y pnpm preview.",
+        "Actualiza el inglés, revisa chino y español y renueva las huellas tras comprobar los identificadores. Usa LIBRA2_CORE para comprobar cambios.",
+        "Conserva atribuciones y rutas. Enlaza una prueba por capacidad. Excluye credenciales y bases privadas."
+      ]
+    ]
+  },
+  {
+    "slug": "archive",
+    "command": "./genesis v110-help",
+    "source": "https://github.com/libra2org/libra2-core/blob/c201e1f67a6b43412d4d1dd4d66b886f3aff2d66/protocols/sovereign/README.md",
+    "text": [
+      [
+        "Archive",
+        "Find a retired page",
+        "Older product pages may assume credentials, hosted services or SDK behavior that this project has not qualified. Use the repository history for historical material only.",
+        "For a current procedure choose a local guide from the navigation. For a transaction question start with Verify. Japanese content is unavailable. English is the authoritative fallback.",
+        "The pinned handbook covers the X and XI experimental profiles. Historical examples are not deployment instructions."
+      ],
+      [
+        "归档",
+        "查找已停用的页面",
+        "旧版页面可能依赖本项目尚未验证的凭证、托管服务或 SDK 行为。仓库历史仅供查阅。",
+        "当前操作请从导航选择本地指南。涉及交易时先查阅验证章节。日语内容暂缺，英文为权威回退版本。",
+        "本手册对应 X 和 XI 实验配置。请勿把历史示例当作部署说明。"
+      ],
+      [
+        "Archivo",
+        "Busca una página retirada",
+        "Las páginas anteriores pueden presuponer servicios o credenciales sin verificar. Consulta el historial solo como referencia.",
+        "Elige una guía local para procedimientos actuales. Para transacciones comienza por Verificación. No hay traducción japonesa. El inglés es la referencia.",
+        "Esta edición cubre los perfiles experimentales X y XI. Los ejemplos antiguos no sirven para desplegar."
+      ]
+    ]
+  }
+]

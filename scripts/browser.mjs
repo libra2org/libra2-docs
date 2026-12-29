@@ -1,0 +1,117 @@
+import { createRequire } from "node:module";
+import { resolve } from "node:path";
+const tools = createRequire(resolve(process.env.DOCS_BROWSER_TOOLS || ".", "package.json"));
+const { chromium } = tools("playwright-core");
+import fs from "node:fs";
+import { pathToFileURL } from "node:url";
+import assert from "node:assert/strict";
+const d = process.env.DOCS_QA_OUTPUT;
+if (!d) throw Error("Set DOCS_QA_OUTPUT");
+fs.mkdirSync(d, { recursive: true });
+const { serve } = await import(pathToFileURL(process.cwd() + "/scripts/preview.mjs"));
+const srv = serve().listen(0, "127.0.0.1");
+await new Promise((r) => srv.on("listening", r));
+const origin = "http://127.0.0.1:" + srv.address().port;
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH,
+  headless: true,
+  args: [
+    "--disable-background-networking",
+    "--disable-sync",
+    "--no-first-run",
+    "--disable-component-update",
+    "--host-resolver-rules=MAP * ~NOTFOUND,EXCLUDE 127.0.0.1",
+  ],
+});
+const errors = [],
+  checks = [],
+  axe = [];
+try {
+  for (const [label, width, height] of [
+    ["desktop", 1440, 1024],
+    ["tablet", 820, 1180],
+    ["mobile", 390, 844],
+  ]) {
+    const p = await browser.newPage({ viewport: { width, height } });
+    p.setDefaultTimeout(5000);
+    p.on("pageerror", (e) => errors.push(e.message));
+    await p.route("**/*", (route) => {
+      const url = route.request().url();
+      if (url.startsWith(origin + "/") || url.startsWith("file:")) return route.continue();
+      errors.push(url);
+      return route.abort();
+    });
+    for (const mode of ["dark", "light"]) {
+      for (const page of [
+        "/",
+        "/zh/",
+        "/abft/",
+        "/wallet/",
+        "/alink/",
+        "/verify/",
+        "/es/move/",
+        "/reference/",
+        "/zh/start/",
+      ]) {
+        await p.goto(origin + page);
+        if (mode !== (await p.locator("html").getAttribute("data-theme")))
+          await p.locator("#theme").click();
+        if (page.includes("alink")) await p.waitForSelector("textarea");
+        if (page === "/" || page === "/zh/") await p.waitForSelector("#stage h3");
+        const excess = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        checks.push({ label, page, mode, excess });
+        if (excess > 0) errors.push({ page, width, excess });
+        if (page === "/" || page === "/zh/" || page === "/alink/")
+          await p.screenshot({
+            path: d + "/" + label + "-" + mode + "-" + (page.split("/")[1] || "home") + ".png",
+          });
+        if (label === "desktop") {
+          const js = fs.readFileSync(tools.resolve("axe-core/axe.min.js"), "utf8");
+          await p.evaluate(js);
+          const issues = await p.evaluate(async () =>
+            (
+              await window.axe.run(document, {
+                runOnly: {
+                  type: "tag",
+                  values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+                },
+              })
+            ).violations.map((x) => [x.id, x.nodes.length, x.nodes[0].target]),
+          );
+          axe.push({ page, mode, issues });
+        }
+        if (page === "/") {
+          await p.locator('[data-step="16"]').click();
+          assert.match(await p.innerText("#stage"), /1050000/);
+          await p.selectOption("#fault", "5");
+          assert.match(await p.innerText("#stage"), /Wait for quorum/);
+          await p.keyboard.press("/");
+          await p.fill("#query", "如何验证一笔原生交易？");
+          await p.waitForSelector("#results a");
+          assert.equal(await p.locator("#results a").first().getAttribute("href"), "/verify/");
+          await p.keyboard.press("Escape");
+        }
+        if (page === "/abft/") {
+          await p.locator("#experiment button").first().click();
+          assert.match(await p.innerText("#verdict"), /halted/);
+        }
+        if (page === "/wallet/") {
+          await p.locator("#experiment input").first().fill("1");
+          assert.match(await p.innerText("#verdict"), /REFUSE/);
+        }
+        if (page === "/alink/") {
+          assert.match(await p.innerText("#verdict"), /^VALID/);
+          await p.locator("#experiment button").first().click();
+          assert.match(await p.innerText("#verdict"), /^INVALID/);
+        }
+      }
+    }
+    await p.close();
+  }
+} finally {
+  fs.writeFileSync(d + "/qa.json", JSON.stringify({ checks, axe, errors }, null, 2));
+  console.log(checks.length, axe.filter((x) => x.issues.length).length, errors.length);
+  await browser.close();
+  srv.close();
+}
+assert(!errors.length && !axe.some((v) => v.issues.length));

@@ -1,0 +1,182 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { rank } from "../public/search.mjs";
+const sha = (x) => createHash("sha256").update(x).digest("hex");
+const read = (p) => readFileSync(p, "utf8"),
+  json = (p) => JSON.parse(read(p));
+const chapters = json("src/chapters.json"),
+  sync = json("metadata/translations.json");
+assert.equal(new Set(chapters.map((x) => x.slug)).size, 16);
+for (const c of chapters) {
+  assert.match(c.slug, /^[a-z]+$/);
+  assert.equal(c.text.length, 3);
+  assert.match(c.source, /^https:\/\/github.com\/libra2org\/libra2-core\/blob\/[0-9a-f]{40}\//);
+  assert.deepEqual(
+    c.text.map((v) => sha(v.join("|"))),
+    sync[c.slug],
+    c.slug + " translation review required",
+  );
+  for (const v of c.text) {
+    assert.equal(v.length, 5);
+    assert(v.every((x) => x.trim().length));
+  }
+}
+if (process.argv[2] === "navigation") {
+  console.log("Navigation, translation hashes and sources verified");
+  process.exit(0);
+}
+const { serve } = await import("./preview.mjs");
+const pages = json("dist/ref/pages.json"),
+  refs = json("dist/ref/sources.json"),
+  search = json("dist/ref/search.json");
+const catalog = json("dist/.well-known/libra2.json"),
+  v2 = json("dist/ref/0.2.0.json"),
+  v3 = json("dist/ref/0.3.0.json");
+const replay = json("dist/ref/replay.json"),
+  interfaces = json("dist/ref/interfaces.json");
+assert.equal(replay.amount + replay.verification + replay.coordination, replay.principal);
+assert.equal(catalog.source, refs.core);
+assert.equal(catalog.productionEndpoints.length, 0);
+assert.equal(v3.version, "0.3.0");
+assert.equal(Object.keys(v2).length, 46);
+for (const [op, method] of Object.entries(v2)) {
+  assert(
+    method.params &&
+      method.role &&
+      method.result &&
+      method.retry &&
+      method.example &&
+      method.negative,
+    op,
+  );
+}
+assert.equal(search.length, 48);
+assert.equal(pages.length, 48);
+for (const ex of json("dist/ref/examples.json")) {
+  assert.match(
+    ex.command,
+    /^(\.\/genesis v110-[a-z-]+( e2p1c1)?|python conformance.py --client typescript|python protocols\/alink\/mcp_v2.py --help|pnpm docs:verify)$/,
+  );
+}
+for (const dir of [
+  "llms.txt",
+  "llms-small.txt",
+  "llms-full.txt",
+  "sitemap.xml",
+  "ref/vector.json",
+  "ref/0.3.0.json",
+  "ref/txnstream.proto",
+])
+  assert(read("dist/" + dir).length > 80);
+const cases = {
+  start: ["How do I connect an AI agent?", "如何接入 Libra2 智能体？"],
+  wallet: ["How does AgentWallet recover a payment?", "How do I revoke an agent's authority?"],
+  abft: ["What happens when four validators remain?", "How does AgentBFT select a proposer?"],
+  verify: ["How do I verify a transaction?", "如何验证一笔原生交易？"],
+  mcp: ["How does ALink differ from MCP?"],
+  operate: ["How do I run the native economy?", "如何运行七节点验证网络？"],
+  reference: ["X-Libra2-Chain-Id", "StreamTransactions"],
+  move: ["agent_wallet::settle", "abort 13"],
+  alink: ["link.negotiate", "service.quote"],
+};
+let queries = 0;
+for (const [slug, terms] of Object.entries(cases))
+  for (const term of terms) {
+    assert.equal(rank(search, term, /\p{Script=Han}/u.test(term) ? 1 : 0)[0]?.slug, slug, term);
+    queries++;
+  }
+const remote = process.env.LIBRA2_CORE;
+if (remote) {
+  for (const [rel, hash] of Object.entries(refs.sha256))
+    assert.equal(sha(readFileSync(remote + "/" + rel)), hash, "drift in " + rel);
+  for (const [dest, src] of [
+    ["openapi", "api/doc/spec.json"],
+    ["vector", "protocols/alink/docs/v2-vector.json"],
+    ["0.3.0", "protocols/independent/spec.json"],
+  ])
+    assert.deepEqual(json("dist/ref/" + dest + ".json"), json(remote + "/" + src));
+  assert.equal(
+    read("dist/ref/txnstream.proto"),
+    read(remote + "/protos/proto/libra2/txnstream/v1/txnstream.proto"),
+  );
+  const module = read(remote + "/libra2-move/framework/libra2-framework/sources/agent_wallet.move");
+  for (const fn of interfaces.move) assert(module.includes(fn));
+  for (const header of interfaces.headers)
+    assert(read(remote + "/api/types/src/headers.rs").includes('"' + header + '"'));
+  console.log("Core source hashes verified", refs.core);
+} else if (process.argv[2] === "drift")
+  throw Error("Set LIBRA2_CORE to the pinned source checkout");
+const urls = ["/", "/zh/", "/es/", ...pages.map((x) => x.url)];
+for (const rel of readdirSync("dist", { recursive: true })) {
+  if (!/\.(?:css|js|mjs|md|html|txt|svg|json|xml|proto)$/.test(rel)) continue;
+  const raw = read("dist/" + rel);
+  assert(!/aptos|x-aptos|0x1::aptos|api[_-]?key=|BEGIN PRIVATE KEY/i.test(raw), rel);
+}
+for (const row of pages) {
+  const md = read("dist" + row.markdown);
+  assert.equal(sha(md), row.sha256);
+  assert.equal(md.split("```").length % 2, 1);
+  assert(md.includes(row.source));
+  assert(refs.sha256[row.source.split(refs.core + "/")[1]]);
+}
+const redirects = json("dist/ref/redirects.json");
+const srv = serve().listen(0, "127.0.0.1");
+await new Promise((r) => srv.once("listening", r));
+const origin = "http://127.0.0.1:" + srv.address().port;
+let links = 0;
+try {
+  for (const path of urls) {
+    const response = await fetch(origin + path, { redirect: "manual" });
+    assert.equal(response.status, 200, path);
+    const body = await response.text();
+    assert.match(body, /<html lang=/);
+    assert(body.includes('rel="canonical"'));
+    assert(body.includes('name="viewport"'));
+    assert(body.includes('id="content"'));
+    for (const [_, href] of body.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (
+        href.startsWith("https://github.com/libra2org/") ||
+        href.startsWith("http://127.0.0.1:4321") ||
+        (process.env.DOCS_ORIGIN && href.startsWith(process.env.DOCS_ORIGIN))
+      )
+        continue;
+      const u = new URL(href, origin + path);
+      assert.equal(u.origin, origin);
+      const target = "dist" + u.pathname + (u.pathname.endsWith("/") ? "index.html" : "");
+      assert(existsSync(target), target);
+      if (u.hash) assert(read(target).includes('id="' + u.hash.slice(1) + '"'));
+      links++;
+    }
+    for (const accept of [
+      "text/markdown",
+      "text/html;q=0.4, text/markdown;q=1",
+      "text/markdown;q=0, text/html",
+    ]) {
+      const res = await fetch(origin + path, { headers: { accept } });
+      assert.equal(res.headers.get("vary"), "Accept");
+      const md = !accept.includes("markdown;q=0");
+      assert(res.headers.get("content-type").startsWith(md ? "text/markdown" : "text/html"));
+      assert.equal(await res.text(), md ? read("dist" + path + "index.md") : body);
+    }
+  }
+  for (const [from, to] of Object.entries(redirects)) {
+    assert(urls.includes(to), from + " -> " + to);
+    const res = await fetch(origin + from, { redirect: "manual" });
+    assert.equal(res.status, 308, from);
+    assert.equal(res.headers.get("location"), to);
+  }
+  assert.equal((await fetch(origin + "/removed/")).status, 404);
+} finally {
+  srv.close();
+}
+console.log(
+  JSON.stringify({
+    pages: urls.length,
+    queries,
+    links,
+    redirects: Object.keys(redirects).length,
+    methods: Object.keys(v2).length,
+    sourceComparison: Boolean(remote),
+  }),
+);

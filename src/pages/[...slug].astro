@@ -1,0 +1,313 @@
+---
+import fs from "node:fs";
+import chapters from "../chapters.json";
+import "../style.css";
+
+export function getStaticPaths() {
+  return ["en", "zh", "es"].flatMap((lang, i) =>
+    ["", ...chapters.map((c) => c.slug)].map((slug) => ({
+      params: { slug: [lang === "en" ? "" : lang, slug].filter(Boolean).join("/") || undefined },
+      props: { i, slug, lang },
+    })),
+  );
+}
+const { i, slug, lang } = Astro.props;
+const tr = (en: string, zh: string, es: string) => [en, zh, es][i] ?? en;
+const url = (path: string, l = lang) =>
+  "/" + (l === "en" ? "" : l + "/") + (path ? path + "/" : "");
+const chapter = chapters.find((c) => c.slug === slug) ?? chapters[0];
+if (!chapter) throw Error("Empty handbook");
+const next = chapters[(chapters.indexOf(chapter) + 1) % chapters.length] ?? chapter;
+const [label, title, lead, run, verify] = chapter.text[i] ?? [];
+const t = slug
+  ? title
+  : tr("Build the Agent Economy.", "构建智能体经济。", "Construye la economía de agentes.");
+const intro = slug
+  ? lead
+  : tr(
+      "Give agents a verifiable identity, a spending limit and a way to settle payments together.",
+      "为智能体建立可验证的身份，设定支出上限，让协作与结算有据可查。",
+      "Da a los agentes una identidad verificable, límites de gasto y una forma de liquidar pagos.",
+    );
+const data = JSON.parse(fs.readFileSync("public/ref/interfaces.json", "utf8")) as Record<
+  string,
+  string[]
+>;
+const lab = tr("Local experiment", "本地实验", "Prueba local");
+const source = tr("Source", "来源", "Fuente");
+const stages = tr(
+  "Identity|Discovery|Quotation|Selection|Mandate|Reservation|Delivery|Verification|Authorization|Submission|Proposer|Ordering|Move execution|Commit|Receipt|Consumption|Reconciliation",
+  "身份|发现|询价|选择|授权检查|预留|交付|验证|签名|提交|提议者|排序|Move 执行|提交账本|收据|消费|对账",
+  "Identidad|Descubrimiento|Oferta|Selección|Mandato|Reserva|Entrega|Verificación|Autorización|Envío|Proponente|Orden|Ejecución Move|Confirmación|Recibo|Consumo|Conciliación",
+).split("|");
+---
+
+<!doctype html>
+<html lang={lang === "zh" ? "zh-Hans" : lang}>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t} · Libra2 Docs</title><meta name="description" content={intro} /><meta
+      property="og:image"
+      content="/cover.svg"
+    /><meta property="og:title" content={t} />
+    <link rel="icon" href="/mark.svg" /><link
+      rel="alternate"
+      type="text/markdown"
+      href={url(slug) + "index.md"}
+    />
+    <script is:inline src="/theme.js"></script><script type="module" is:inline src="/app.mjs"
+    ></script>
+  </head>
+  <body data-locale={i} data-route={slug}>
+    <a class="skip" href="#content">{tr("Skip to content", "跳至正文", "Ir al contenido")}</a>
+    <header>
+      <div class="bar">
+        <a class="brand" href={url("")}
+          ><img width="34" height="34" src="/mark.svg" alt="" />Libra2 <small>Docs</small></a
+        >
+        <button id="search">{tr("Search", "搜索", "Buscar")} <kbd>/</kbd></button>
+        <a href={url("reference")} class="ref">API</a>
+        <button id="theme" aria-label={tr("Change theme", "切换主题", "Cambiar tema")}>◐</button>
+        <select id="locale" aria-label="Language / 语言 / Idioma"
+          >{
+            ["English", "简体中文", "Español"].map((n, j) => (
+              <option selected={i === j} value={url(slug, ["en", "zh", "es"][j])}>
+                {n}
+              </option>
+            ))
+          }</select
+        >
+      </div>
+    </header>
+    <dialog aria-label={tr("Documentation search", "搜索文档", "Buscar documentación")}>
+      <form method="dialog">
+        <input
+          id="query"
+          type="search"
+          aria-label={tr("Search text", "查找文本", "Texto")}
+          placeholder={tr("Search the handbook", "搜索手册", "Buscar en la guía")}
+        /><button>Esc</button>
+      </form>
+      <select id="filter" aria-label="Component"
+        ><option value="">{tr("All components", "全部组件", "Componentes")}</option>{
+          chapters.map((c) => <option value={c.slug}>{c.text[i]?.[0]}</option>)
+        }</select
+      >
+      <select id="version" aria-label="Version"
+        ><option value="">{tr("All versions", "所有版本", "Versiones")}</option><option>X</option
+        ><option>XI</option></select
+      ><div id="results"></div>
+    </dialog>
+    <div class="frame">
+      <aside>
+        <details open>
+          <summary>{tr("Handbook", "手册", "Manual")} <span>1.0</span></summary>
+          <nav>
+            {
+              chapters.map((c, j) => (
+                <a href={url(c.slug)} aria-current={slug === c.slug ? "page" : undefined}>
+                  <small>{String(j + 1).padStart(2, "0")}</small>
+                  {c.text[i]?.[0]}
+                </a>
+              ))
+            }
+          </nav>
+        </details>
+      </aside>
+      <main id="content">
+        {
+          !slug ? (
+            <section class="hero">
+              <div>
+                <>
+                  <b class="tag">GENESIS XI / {lab}</b>
+                  <h1>{t}</h1>
+                  <p>{intro}</p>
+                </>
+                <a class="action" href={url("start")}>
+                  {tr("Connect an agent", "接入智能体", "Conecta un agente")} ↗
+                </a>
+                <a class="quiet" href="#intent">
+                  {tr("Follow an intent", "追踪意图", "Sigue una intención")} ↓
+                </a>
+              </div>
+              <svg
+                class="diagram"
+                viewBox="0 0 300 300"
+                role="img"
+                aria-label={tr(
+                  "Five of seven seats form a quorum",
+                  "七个席位中五个达到法定人数",
+                  "Cinco de siete forman quórum",
+                )}
+              >
+                <>
+                  <g stroke="currentColor" fill="none">
+                    <>
+                      <circle cx="150" cy="150" r="117" opacity=".55" />
+                      <circle cx="150" cy="150" r="83" stroke-dasharray="2 5" />
+                      <circle cx="150" cy="150" r="62" opacity=".65" />
+                    </>
+                    {Array.from({ length: 7 }, (_, j) => (
+                      <g transform={"rotate(" + (360 * j) / 7 + " 150 150)"}>
+                        <path d="M150 33L241 77L150 88Z" opacity=".38" />
+                        <circle
+                          cx="150"
+                          cy="33"
+                          r="10"
+                          fill={j < 5 ? "currentColor" : "var(--panel)"}
+                        />
+                      </g>
+                    ))}
+                  </g>
+                  <text x="150" y="150" fill="currentColor" font-size="32" text-anchor="middle">
+                    5 / 7
+                  </text>
+                  <text
+                    x="150"
+                    y="172"
+                    fill="currentColor"
+                    font-size="13"
+                    letter-spacing="3"
+                    text-anchor="middle"
+                  >
+                    ABFT
+                  </text>
+                </>
+              </svg>
+            </section>
+          ) : (
+            <article>
+              <div class="trail">
+                <b>{label}</b> / {lab} / <a href={url(slug) + "index.md"}>Markdown</a>
+              </div>
+              <>
+                <h1>{title}</h1>
+                <p class="lead">{lead}</p>
+              </>
+              <>
+                <h2 id="run">{tr("Run", "运行", "Ejecuta")}</h2>
+                <p>{run}</p>
+              </>
+              <pre>
+                <code>{chapter.command}</code>
+              </pre>
+              <>
+                <h2 id="verify">{tr("Verify", "验证", "Verifica")}</h2>
+                <p>{verify}</p>
+              </>
+              <a href={chapter.source}>{source} ↗</a>
+            </article>
+          )
+        }
+        {
+          !slug && (
+            <div class="links">
+              {["alink", "operate", "abft", "verify"].map((k, j) => (
+                <a href={url(k)}>
+                  <small>0{j + 1} ↗</small>
+                  {
+                    [
+                      tr("Build with ALink", "使用 ALink", "Usa ALink"),
+                      tr("Run a local economy", "运行本地经济", "Ejecuta una economía"),
+                      tr("Operate a validator", "运营验证节点", "Opera un validador"),
+                      tr("Verify a payment", "验证付款", "Verifica un pago"),
+                    ][j]
+                  }
+                </a>
+              ))}
+            </div>
+          )
+        }
+        {
+          (!slug || slug === "verify") && (
+            <section id="intent" class="panel">
+              <b class="tag">
+                GENESIS X / {tr("Sanitized replay", "脱敏回放", "Reproducción anonimizada")}
+              </b>
+              <h2>{tr("Follow an intent", "追踪一笔经济意图", "Sigue una intención")}</h2>
+              <p>
+                {tr(
+                  "The payment nobody saw. Explore a verified layout purchase. Failure branches are simulations. The stages explain dependencies, not literal event timestamps.",
+                  "无人见证的付款。查看经过验证的布局采购。故障分支为模拟，步骤说明依赖关系，不代表实际事件时序。",
+                  "El pago que nadie vio. Explora una compra verificada. Los fallos son simulados y las etapas describen dependencias.",
+                )}
+              </p>
+              <div class="steps">
+                {stages.map((x, j) => (
+                  <button data-step={j}>
+                    {j + 1} · {x}
+                  </button>
+                ))}
+              </div>
+              <select id="fault" aria-label={tr("Failure", "故障", "Fallo")}>
+                {tr(
+                  "Normal|Lost acknowledgement|Planner offline|Wallet restart|Gateway failure|Four validators|Five return|Duplicate|Expiry|Unknown|Independent recovery",
+                  "正常|确认丢失|规划器离线|钱包重启|网关故障|四个节点|恢复五个|重复提交|到期|未知状态|独立恢复",
+                  "Normal|Sin respuesta|Sin planificador|Reinicio|Fallo de acceso|Cuatro nodos|Vuelven cinco|Duplicación|Caducidad|Desconocido|Recuperación",
+                )
+                  .split("|")
+                  .map((x, j) => (
+                    <option value={j}>{x}</option>
+                  ))}
+              </select>
+              <div id="stage" aria-live="polite" />
+            </section>
+          )
+        }
+        {
+          ["alink", "wallet", "abft"].includes(slug) && (
+            <section class="panel" id="lab">
+              <>
+                <b class="tag">
+                  {tr(
+                    "Interactive model · no network calls",
+                    "交互模型 · 不发送交易",
+                    "Modelo sin transacciones",
+                  )}
+                </b>
+                <div id="experiment" />
+                <pre id="verdict" aria-live="polite" />
+              </>
+            </section>
+          )
+        }
+        {
+          (slug === "move" || slug === "reference") &&
+            Object.entries(data)
+              .filter(([k]) => slug === "reference" || k === "move")
+              .map(([k, v]) => (
+                <section>
+                  <>
+                    <h2 id={k}>{k.toUpperCase()}</h2>
+                    <pre>{v.join("\n")}</pre>
+                  </>
+                </section>
+              ))
+        }
+        {
+          slug === "archive" && (
+            <p>
+              <a href="https://github.com/libra2org/libra2-docs/tree/4fa236b8b34af8c8acb35eb27da5f8b225aa16ef">
+                {tr("Historical source", "历史来源", "Fuente histórica")} ↗
+              </a>
+            </p>
+          )
+        }
+        {
+          slug && (
+            <a class="next" href={url(next.slug)}>
+              {next.text[i]?.[1]} →
+            </a>
+          )
+        }
+        <footer>
+          <a href="/.well-known/libra2.json">libra2.json</a><a href="/ref/sources.json">{source}</a
+          ><a href="/llms.txt">llms.txt</a><a href="/ref/openapi.json">OpenAPI</a><a
+            href="/ref/txnstream.proto">gRPC</a
+          ><a href="/ref/0.2.0.json">ALink 0.2</a><a href="/ref/0.3.0.json">0.3</a>
+        </footer>
+      </main>
+    </div></body
+  >
+</html>

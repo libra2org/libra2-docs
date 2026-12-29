@@ -1,0 +1,18 @@
+{
+  "preserve": [
+    "Libra2",
+    "AgentBFT",
+    "ABFT",
+    "AgentWallet",
+    "ALink",
+    "AgentLink",
+    "AssetLink",
+    "LBT",
+    "Move"
+  ],
+  "intent": ["意图", "intención"],
+  "quorum": ["法定人数", "quórum"],
+  "mandate": ["授权", "mandato"],
+  "receipt": ["收据", "recibo"],
+  "finality": ["最终性", "finalidad"]
+}
