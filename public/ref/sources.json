@@ -1,5 +1,5 @@
 {
-  "core": "20660747670dbe35ec523284ff0bef371c82c89b",
+  "core": "2306e8e80ef7fc2bdf74025008d6b77a6708962d",
   "sha256": {
     "genesis": "67c9dcdf688911dcfac8f4f60ef19735828a90fad88106b4bedfe62cae3f6be4",
     "protocols/independent/README.md": "2d71da730dcbd5cd079bf3f05e51a1e3fd8ed94c3e15bcc464c9e35fd9875893",
@@ -34,9 +34,9 @@
     "protocols/institution/coop/sources/agent_org.move": "8086f18c37e60585410dd8bfb4e65ab128d68e4ae6d45042dea7ad9e338abcc1",
     "protocols/institution/spec.json": "8727614b6cc1ffa62540a2afbcde609370663f9784ea303595698d27fc28fbb0",
     "protocols/institution/commands.sh": "518a1c6b0264df505449b087ae176e3ffd5700d1ca4d3d8a17c058d7f2114163",
-    "protocols/institution/cooperative.py": "b59259a88b7475b481d5ad9bf434850dd74c2ed06ba6e212b7b0f41de041e648",
+    "protocols/institution/cooperative.py": "8025e2c5502cc5dbc6746902098acb82e713a9bb9f64082b6bb1d31104028cbb",
     "protocols/institution/replay.py": "85559fee39cc335d428ea91255f2cb19c5366f3af6e00f9b940f5feaa5d441ed",
-    "protocols/institution/report.py": "b166026f8f8da5e4cddbf805137c2dfcf22ffdf3ae8f0e0629ca621429122253",
+    "protocols/institution/report.py": "eeaa91c664604b22f0a622ad7de3bc58b5e0500364ccb0fa6eba0a48b209b430",
     "protocols/institution/planner.py": "4c1ff53063825217a1d455c94316c75ec01238cf2c9e7f4cab2e4f1c4699be0b",
     "protocols/institution/operators_xii.py": "e2bec5803ba8fb5e07cccc18a78a4125fd27f380e13c736b16ce3df267925574",
     "protocols/institution/research.py": "8bad93083a5e6ab48faf37bf99c293d0c75d358f087e4fcf5c14f0f658a19a97",
