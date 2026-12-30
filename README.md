@@ -1,6 +1,6 @@
-# Libra2 Docs 1.5
+# Libra2 Docs 1.6
 
-Build, run and independently verify an agent purchase. This is a local reference for the experimental X, XI, XII, XIII, XIV, XV and XVI profiles. No hosted node, faucet, public wallet or deployment is required.
+Build, run and independently verify an agent purchase. This is a local reference for the experimental X, XI, XII, XIII, XIV, XV, XVI and XVII profiles. No hosted node, faucet, public wallet or deployment is required.
 
 ## Read the handbook
 
@@ -17,7 +17,7 @@ Open [the local handbook](http://127.0.0.1:4321/). Press / for search. Choose ç®
 - [Connect an agent](http://127.0.0.1:4321/start/) and [request a quote](http://127.0.0.1:4321/alink/)
 - [Exercise a spending limit](http://127.0.0.1:4321/wallet/) and [test quorum loss](http://127.0.0.1:4321/abft/)
 - [Run a local economy](http://127.0.0.1:4321/operate/) and [follow the payment](http://127.0.0.1:4321/verify/)
-- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/institution)
+- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/institution)
 
 The [0.4.0 local order profile](public/ref/0.4.0.json) binds eight signed steps to a private grant. Follow AgentOrg through formation, role changes, a new customer and dissolution. Check settlement against stopped replicas.
 
@@ -75,3 +75,7 @@ Start at /unwritten/ for the seven-seat private lab. Inspect /mandate/ and /memo
 ## Genesis XVI
 
 [Build an independent agent](http://127.0.0.1:4321/autonomy/) and [operate a service](http://127.0.0.1:4321/operator/). Read the [ALink 0.8 contract](public/ref/0.8.0.json). Only the local chain-4 trial is exercised. The same translated journeys are available under /zh/ and /es/. No network endpoints or operator credentials are distributed.
+
+## Genesis XVII
+
+Start at /capability/ for the eight-part economic capability guide. Test the local ALink 0.9.0 quote examples, compare split and aggregate payment masks, then reconcile costs before renewing. The catalog exposes the contract, registry and vectors for independent clients. Native experiments require an isolated private study root and matched SDKs. The site holds no keys.
