@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: libra2org/libra2-core
-          ref: b918db621391e002619b82e49f3d438645ff076b
+          ref: df77a5d4008235e7c726c609ede4b0a4b8618094
           path: .reference
           persist-credentials: false
           sparse-checkout: |

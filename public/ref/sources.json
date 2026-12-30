@@ -1,5 +1,5 @@
 {
-  "core": "b918db621391e002619b82e49f3d438645ff076b",
+  "core": "df77a5d4008235e7c726c609ede4b0a4b8618094",
   "sha256": {
     "genesis": "69836f56abd9b35994db89db151ad01a29968bbbb7939481e691c00333481e84",
     "protocols/independent/README.md": "2d71da730dcbd5cd079bf3f05e51a1e3fd8ed94c3e15bcc464c9e35fd9875893",
@@ -90,7 +90,7 @@
     "protocols/unwritten/audit15.py": "9d1bb419472b24cf10a2f883907d80ae199e1e145640ab6e8de893ff2e801676",
     "protocols/unwritten/campaign.py": "6d4dffaa2bd78aed8a3d3cee053b2d9ed1cfa932c0cc4e769a4604a84ac5ee90",
     "protocols/unwritten/evidence.py": "42d2940c28c1b5f096ec9077108c5f69649901dda7481d694cb0ac0a8d502b68",
-    "protocols/unwritten/histories.rs": "566a0269c766fd739271a3142e04e64b460db0246ad22745e25d213b63d4488d",
+    "protocols/unwritten/histories.rs": "d1ea1f3a5d99d1572730dfb0b2e5e4ff9c1222b78bce98206da84b47ecef331e",
     "protocols/unwritten/intelligence.py": "a1e979720b240c8f735226a6c3167d86f89e58b5ea8742bc8016436c5afa029d",
     "protocols/unwritten/market/Move.toml": "675a696720ad9488af551bfc40daaa544e368ce3e3e50f9522b9f1b50d97f9e3",
     "protocols/unwritten/market/sources/lot.move": "ffc2423d711e24b2ed51563085836285053fedbd3b63c88a624be560fa8f0da3",
@@ -100,7 +100,7 @@
     "protocols/unwritten/role.py": "6aaba884e0307f3294762f121698c554abd2f2e8bfdba43f4131de27455acaca",
     "protocols/unwritten/spec.json": "595e910f9ad7bde13e0303321ac8bbb95e436b50462e017b355d7a374e3805cd",
     "protocols/unwritten/tests.py": "4db257174d44ba2a541586fcd9d676db75df864d3991997e1b52e2b0f70bceb4",
-    "protocols/independent/rust/src/bin/institution.rs": "2d6861d5978d790f5e423361b861e20d34928c0eab3854ee6c40e1f392a4cb54",
+    "protocols/independent/rust/src/bin/institution.rs": "d7c57ca9cdadec049606a3bc6b4c27123fba19cf1ad7a019b9b8c8ceed8384e1",
     "protocols/unwritten/README.md": "cda87edc6c9e6a0d8c699114c29025428a7ee1856c86fc504b7bfc4a68fca7f0",
     "protocols/unwritten/commands.sh": "512ccdc488c788c69defdce86fee4932527882581682a2b4e917662a965841bd",
     "protocols/unwritten/index.html": "03970fe89e38552a10a739b0842d22ad23060852d1509156e7aebb0ee17ea513",
