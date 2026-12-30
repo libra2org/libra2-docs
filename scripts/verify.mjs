@@ -7,7 +7,7 @@ const read = (p) => readFileSync(p, "utf8"),
   json = (p) => JSON.parse(read(p));
 const chapters = json("src/chapters.json"),
   sync = json("metadata/translations.json");
-assert.equal(new Set(chapters.map((x) => x.slug)).size, 76);
+assert.equal(new Set(chapters.map((x) => x.slug)).size, 80);
 for (const c of chapters) {
   assert.match(c.slug, /^[a-z]+$/);
   assert.equal(c.text.length, 3);
@@ -51,12 +51,12 @@ for (const [op, method] of Object.entries(v2)) {
     op,
   );
 }
-assert.equal(search.length, 228);
-assert.equal(pages.length, 228);
+assert.equal(search.length, 240);
+assert.equal(pages.length, 240);
 for (const ex of json("dist/ref/examples.json")) {
   assert.match(
     ex.command,
-    /^(\.\/genesis v1[12345678]0-[a-z-]+( e2p1c1)?|python conformance.py --client typescript|python protocols\/alink\/mcp_v2.py --help|pnpm docs:verify)$/,
+    /^(\.\/genesis v1[123456789]0-[a-z-]+( e2p1c1)?|python conformance.py --client typescript|python protocols\/alink\/mcp_v2.py --help|pnpm docs:verify)$/,
   );
 }
 for (const dir of [
@@ -86,6 +86,13 @@ assert.equal(orderProfile.semantics.length, orderProfile.methods.length);
 assert.deepEqual(catalog.profiles.find((p) => p.version === "0.4.0").methods, orderProfile.methods);
 assert.equal(search.filter((x) => x.versions.includes("XII")).length, 27);
 const rc = json("dist/ref/1.0.0-rc.1.json");
+const workshop = json("dist/ref/1.0.0-rc.2.json");
+assert.equal(workshop.stable, false);
+assert.equal(search.filter((x) => x.versions.includes("XIX")).length, 12);
+assert.deepEqual(
+  catalog.profiles.find((p) => p.version === workshop.version).native,
+  Object.keys(workshop.AssetLink),
+);
 const marketRC = catalog.profiles.find((p) => p.version === "1.0.0-rc.1");
 assert.deepEqual(marketRC.methods, Object.keys(rc.AgentLink));
 assert.deepEqual(marketRC.native, Object.keys(rc.AssetLink));
@@ -120,7 +127,7 @@ const profile = catalog.profiles.find((p) => p.version === lot.version);
 assert.deepEqual(profile.methods, Object.keys(lot.methods));
 assert.deepEqual(profile.native, Object.keys(lot.native));
 assert.equal(search.filter((x) => x.versions.includes("XIV")).length, 24);
-assert.equal(catalog.version, "1.7.0");
+assert.equal(catalog.version, "1.8.0");
 const market = json("dist/ref/0.5.0.json");
 assert.equal(market.version, "0.5.0");
 assert.deepEqual(
@@ -176,6 +183,8 @@ if (remote) {
     ["vector", "protocols/alink/docs/v2-vector.json"],
     ["0.3.0", "protocols/independent/spec.json"],
     ["0.8.0", "protocols/agentops/spec.json"],
+    ["1.0.0-rc.2", "protocols/stranger/packet/spec.json"],
+    ["vector-1.0.0-rc.2", "protocols/stranger/packet/vectors.json"],
     ["1.0.0-rc.1", "protocols/market/spec.json"],
     ["vector-1.0.0-rc.1", "protocols/market/vectors.json"],
     ["0.9.0", "protocols/mesh/spec.json"],
@@ -194,6 +203,11 @@ if (remote) {
   for (const fn of interfaces.move) assert(module.includes(fn));
   for (const header of interfaces.headers)
     assert(read(remote + "/api/types/src/headers.rs").includes('"' + header + '"'));
+  for (const file of ["BRIEF", "PROTOCOL", "ERRATA", "LIFECYCLE", "PROOFS"])
+    assert.equal(
+      read("dist/ref/stranger/" + file + ".md.txt"),
+      read(remote + "/protocols/stranger/packet/" + file + ".md"),
+    );
   console.log("Core source hashes verified", refs.core);
 } else if (process.argv[2] === "drift")
   throw Error("Set LIBRA2_CORE to the pinned source checkout");
