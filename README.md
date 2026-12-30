@@ -1,6 +1,6 @@
-# Libra2 Docs 1.6
+# Libra2 Docs 1.7
 
-Build, run and independently verify an agent purchase. This is a local reference for the experimental X, XI, XII, XIII, XIV, XV, XVI and XVII profiles. No hosted node, faucet, public wallet or deployment is required.
+Build, run and independently verify an agent purchase. This is a local reference for the experimental X, XI, XII, XIII, XIV, XV, XVI, XVII and XVIII profiles. No hosted node, faucet, public wallet or deployment is required.
 
 ## Read the handbook
 
@@ -17,7 +17,7 @@ Open [the local handbook](http://127.0.0.1:4321/). Press / for search. Choose ç®
 - [Connect an agent](http://127.0.0.1:4321/start/) and [request a quote](http://127.0.0.1:4321/alink/)
 - [Exercise a spending limit](http://127.0.0.1:4321/wallet/) and [test quorum loss](http://127.0.0.1:4321/abft/)
 - [Run a local economy](http://127.0.0.1:4321/operate/) and [follow the payment](http://127.0.0.1:4321/verify/)
-- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/institution)
+- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/9eda34be58f5b481dc6fc419bfc6ca18fddb0ab9/protocols/institution)
 
 The [0.4.0 local order profile](public/ref/0.4.0.json) binds eight signed steps to a private grant. Follow AgentOrg through formation, role changes, a new customer and dissolution. Check settlement against stopped replicas.
 
@@ -79,3 +79,7 @@ Start at /unwritten/ for the seven-seat private lab. Inspect /mandate/ and /memo
 ## Genesis XVII
 
 Start at /capability/ for the eight-part economic capability guide. Test the local ALink 0.9.0 quote examples, compare split and aggregate payment masks, then reconcile costs before renewing. The catalog exposes the contract, registry and vectors for independent clients. Native experiments require an isolated private study root and matched SDKs. The site holds no keys.
+
+## Genesis XVIII
+
+Start with [the market participant guide](/participant/), [buying](/procure/) or [selling](/supply/). The [ALink 1.0 release candidate](public/ref/1.0.0-rc.1.json) and [decision vectors](public/ref/vector-1.0.0-rc.1.json) are separate from earlier profiles. Use the pinned core and adjacent Python and TypeScript SDKs. Set the private study environment described in protocols/market/README.md and run ./genesis v180-build. The conformance suite compares all three local decision clients, signed BCS transactions and rejection paths.

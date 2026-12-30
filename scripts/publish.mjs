@@ -11,6 +11,7 @@ const chapters = json("src/chapters.json"),
   methods = Object.keys(json("public/ref/0.2.0.json"));
 const save = (p, x) =>
   writeFileSync("dist/" + p, typeof x === "string" ? x : JSON.stringify(x, null, 2) + "\n");
+const marketRC = json("public/ref/1.0.0-rc.1.json");
 const mesh = json("public/ref/0.9.0.json");
 const ops = json("public/ref/0.8.0.json");
 const institution = json("public/ref/0.7.0.json");
@@ -73,19 +74,21 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
     save(path + "index.md", md);
     const hash = createHash("sha256").update(md).digest("hex");
     pages.push({ lang, title, url, source: c.source, markdown: url + "index.md", sha256: hash });
-    const versions = c.command.startsWith("./genesis v170-")
-      ? ["XVII"]
-      : c.command.startsWith("./genesis v160-")
-        ? ["XVI"]
-        : c.command.startsWith("./genesis v150-")
-          ? ["XV"]
-          : c.command.startsWith("./genesis v140-")
-            ? ["XIV"]
-            : c.command.startsWith("./genesis v130-")
-              ? ["XIII"]
-              : c.command.startsWith("./genesis v120-")
-                ? ["XII"]
-                : ["X", "XI"];
+    const versions = c.command.startsWith("./genesis v180-")
+      ? ["XVIII"]
+      : c.command.startsWith("./genesis v170-")
+        ? ["XVII"]
+        : c.command.startsWith("./genesis v160-")
+          ? ["XVI"]
+          : c.command.startsWith("./genesis v150-")
+            ? ["XV"]
+            : c.command.startsWith("./genesis v140-")
+              ? ["XIV"]
+              : c.command.startsWith("./genesis v130-")
+                ? ["XIII"]
+                : c.command.startsWith("./genesis v120-")
+                  ? ["XII"]
+                  : ["X", "XI"];
     if (["research", "agents", "operate", "start", "economy"].includes(c.slug)) versions.shift();
     search.push({
       url,
@@ -104,6 +107,7 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
         command: c.command,
         source: c.source,
         classification:
+          c.command.startsWith("./genesis v180-") ||
           c.command.startsWith("./genesis v170-") ||
           c.command.startsWith("./genesis v160-") ||
           c.command.startsWith("./genesis v150-") ||
@@ -134,7 +138,7 @@ save("ref/examples.json", examples);
 mkdirSync("dist/.well-known", { recursive: true });
 save(".well-known/libra2.json", {
   specification: "Libra2 project discovery",
-  version: "1.6.0",
+  version: "1.7.0",
   status: "experimental",
   productionEndpoints: [],
   source: refs.core,
@@ -163,6 +167,16 @@ save(".well-known/libra2.json", {
       auth: "mTLS 1.3 + Ed25519",
       scope: "negotiation and layout quotes",
       extensions: ["Python events.read", "Python facts.append"],
+    },
+    {
+      version: marketRC.version,
+      contract: "/ref/1.0.0-rc.1.json",
+      vector: "/ref/vector-1.0.0-rc.1.json",
+      auth: marketRC.transport,
+      scope: "private commercial agreements and future capacity",
+      methods: Object.keys(marketRC.AgentLink),
+      native: Object.keys(marketRC.AssetLink),
+      lifecycle: marketRC.lifecycle,
     },
     {
       version: mesh.version,

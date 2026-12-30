@@ -110,7 +110,7 @@ const stages = tr(
         ><option value="">{tr("All versions", "所有版本", "Versiones")}</option><option>X</option
         ><option>XI</option><option>XII</option><option>XIII</option><option>XIV</option><option
           >XV</option
-        ><option>XVI</option><option>XVII</option></select
+        ><option>XVI</option><option>XVII</option><option>XVIII</option></select
       ><div id="results"></div>
     </dialog>
     <div class="frame">
@@ -135,17 +135,20 @@ const stages = tr(
             <section class="hero">
               <div>
                 <>
-                  <b class="tag">GENESIS XVII / {lab}</b>
+                  <b class="tag">GENESIS XVIII / {lab}</b>
                   <h1>{t}</h1>
                   <p>{intro}</p>
                 </>
-                <a class="action" href={url("capability")}>
+                <a class="action" href={url("participant")}>
                   {tr(
-                    "Build an economic capability for an AI agent",
-                    "为 AI 智能体构建经济能力",
-                    "Crea una capacidad económica para un agente de IA",
+                    "Build an autonomous market participant",
+                    "构建自主市场参与者",
+                    "Crea un participante autónomo del mercado",
                   )}{" "}
                   ↗
+                </a>
+                <a class="quiet" href={url("capability")}>
+                  {tr("Develop a capability", "构建经济能力", "Desarrolla una capacidad")} ↗
                 </a>
                 <a class="quiet" href={url("autonomy")}>
                   {tr(
@@ -236,6 +239,30 @@ const stages = tr(
                 <h2 id="verify">{tr("Verify", "验证", "Verifica")}</h2>
                 <p>{verify}</p>
               </>
+              {chapter.command.startsWith("./genesis v180-") && (
+                <section class="purchase">
+                  <h2>
+                    {tr(
+                      "Build an autonomous market participant",
+                      "构建自主市场参与者",
+                      "Crea un participante autónomo del mercado",
+                    )}
+                  </h2>
+                  <ol>
+                    {chapters
+                      .filter((c) => c.command.startsWith("./genesis v180-"))
+                      .map((c) => (
+                        <li>
+                          <a href={url(c.slug)}>{c.text[i]?.[1]}</a>
+                        </li>
+                      ))}
+                  </ol>
+                  <a href="/ref/1.0.0-rc.1.json">ALink 1.0.0-rc.1 · JSON</a>
+                  <a href="/ref/vector-1.0.0-rc.1.json">
+                    {tr("Quote vectors", "报价向量", "Vectores de precios")}
+                  </a>
+                </section>
+              )}
               {chapter.command.startsWith("./genesis v170-") && (
                 <section class="purchase">
                   <h2>
@@ -687,7 +714,9 @@ const stages = tr(
             href="/ref/0.4.0.json">0.4</a
           ><a href="/ref/0.5.0.json">0.5</a><a href="/ref/0.6.0.json">0.6</a><a
             href="/ref/0.8.0.json">0.8</a
-          ><a href="/ref/0.7.0.json">0.7</a><a href="/ref/0.9.0.json">0.9</a>
+          ><a href="/ref/0.7.0.json">0.7</a><a href="/ref/0.9.0.json">0.9</a><a
+            href="/ref/1.0.0-rc.1.json">1 RC</a
+          >
         </footer>
       </main>
     </div></body
