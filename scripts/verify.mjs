@@ -7,7 +7,7 @@ const read = (p) => readFileSync(p, "utf8"),
   json = (p) => JSON.parse(read(p));
 const chapters = json("src/chapters.json"),
   sync = json("metadata/translations.json");
-assert.equal(new Set(chapters.map((x) => x.slug)).size, 52);
+assert.equal(new Set(chapters.map((x) => x.slug)).size, 60);
 for (const c of chapters) {
   assert.match(c.slug, /^[a-z]+$/);
   assert.equal(c.text.length, 3);
@@ -51,12 +51,12 @@ for (const [op, method] of Object.entries(v2)) {
     op,
   );
 }
-assert.equal(search.length, 156);
-assert.equal(pages.length, 156);
+assert.equal(search.length, 180);
+assert.equal(pages.length, 180);
 for (const ex of json("dist/ref/examples.json")) {
   assert.match(
     ex.command,
-    /^(\.\/genesis v1[12345]0-[a-z-]+( e2p1c1)?|python conformance.py --client typescript|python protocols\/alink\/mcp_v2.py --help|pnpm docs:verify)$/,
+    /^(\.\/genesis v1[123456]0-[a-z-]+( e2p1c1)?|python conformance.py --client typescript|python protocols\/alink\/mcp_v2.py --help|pnpm docs:verify)$/,
   );
 }
 for (const dir of [
@@ -68,6 +68,7 @@ for (const dir of [
   "ref/0.3.0.json",
   "ref/0.4.0.json",
   "ref/0.5.0.json",
+  "ref/0.8.0.json",
   "ref/0.7.0.json",
   "ref/0.6.0.json",
   "ref/txnstream.proto",
@@ -80,6 +81,12 @@ assert.equal(orderProfile.statuses.length, orderProfile.methods.length);
 assert.equal(orderProfile.semantics.length, orderProfile.methods.length);
 assert.deepEqual(catalog.profiles.find((p) => p.version === "0.4.0").methods, orderProfile.methods);
 assert.equal(search.filter((x) => x.versions.includes("XII")).length, 27);
+const ops = json("dist/ref/0.8.0.json");
+const opsProfile = catalog.profiles.find((p) => p.version === ops.version);
+assert.deepEqual(opsProfile.methods, Object.keys(ops.AgentLink));
+assert.deepEqual(opsProfile.native, Object.keys(ops.AssetLink));
+assert.equal(search.filter((x) => x.versions.includes("XVI")).length, 24);
+assert.equal(ops.lifecycle.length, 13);
 const institution = json("dist/ref/0.7.0.json");
 assert.equal(institution.version, "0.7.0");
 const current = catalog.profiles.find((p) => p.version === institution.version);
@@ -93,7 +100,7 @@ const profile = catalog.profiles.find((p) => p.version === lot.version);
 assert.deepEqual(profile.methods, Object.keys(lot.methods));
 assert.deepEqual(profile.native, Object.keys(lot.native));
 assert.equal(search.filter((x) => x.versions.includes("XIV")).length, 24);
-assert.equal(catalog.version, "1.4.0");
+assert.equal(catalog.version, "1.5.0");
 const market = json("dist/ref/0.5.0.json");
 assert.equal(market.version, "0.5.0");
 assert.deepEqual(
@@ -148,6 +155,7 @@ if (remote) {
     ["openapi", "api/doc/spec.json"],
     ["vector", "protocols/alink/docs/v2-vector.json"],
     ["0.3.0", "protocols/independent/spec.json"],
+    ["0.8.0", "protocols/agentops/spec.json"],
     ["0.7.0", "protocols/unwritten/spec.json"],
     ["0.6.0", "protocols/lot/spec.json"],
     ["0.5.0", "protocols/exchange/spec.json"],

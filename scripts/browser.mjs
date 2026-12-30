@@ -67,10 +67,31 @@ try {
         "/es/move/",
         "/reference/",
         "/zh/start/",
+        ...["", "/zh", "/es"].flatMap((lang) =>
+          [
+            "autonomy",
+            "channels",
+            "submit",
+            "receipt",
+            "operator",
+            "renewals",
+            "rotation",
+            "accounts",
+          ].map((slug) => lang + "/" + slug + "/"),
+        ),
       ]) {
         await p.goto(origin + page);
         if (mode !== (await p.locator("html").getAttribute("data-theme")))
           await p.locator("#theme").click();
+        if (page.endsWith("/autonomy/") || page.endsWith("/operator/")) {
+          assert.equal(await p.locator('main .purchase a[href="/ref/0.8.0.json"]').count(), 1);
+          assert.equal(await p.locator("main .purchase ol a").count(), 8);
+          await p.keyboard.press("/");
+          await p.selectOption("#version", "XVI");
+          await p.fill("#query", "v160-verification");
+          await p.waitForSelector("#results a");
+          await p.keyboard.press("Escape");
+        }
         if (page.includes("exchange")) {
           await p.locator("#choose select").selectOption("7");
           assert.equal(await p.locator("#decision").getAttribute("data-result"), "settled");

@@ -1,6 +1,6 @@
-# Libra2 Docs 1.4
+# Libra2 Docs 1.5
 
-Build, run and independently verify an agent purchase. This is a local reference for the experimental X, XI, XII, XIII, XIV and XV profiles. No hosted node, faucet, public wallet or deployment is required.
+Build, run and independently verify an agent purchase. This is a local reference for the experimental X, XI, XII, XIII, XIV, XV and XVI profiles. No hosted node, faucet, public wallet or deployment is required.
 
 ## Read the handbook
 
@@ -17,7 +17,7 @@ Open [the local handbook](http://127.0.0.1:4321/). Press / for search. Choose ç®
 - [Connect an agent](http://127.0.0.1:4321/start/) and [request a quote](http://127.0.0.1:4321/alink/)
 - [Exercise a spending limit](http://127.0.0.1:4321/wallet/) and [test quorum loss](http://127.0.0.1:4321/abft/)
 - [Run a local economy](http://127.0.0.1:4321/operate/) and [follow the payment](http://127.0.0.1:4321/verify/)
-- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/df77a5d4008235e7c726c609ede4b0a4b8618094/protocols/institution)
+- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/institution)
 
 The [0.4.0 local order profile](public/ref/0.4.0.json) binds eight signed steps to a private grant. Follow AgentOrg through formation, role changes, a new customer and dissolution. Check settlement against stopped replicas.
 
@@ -71,3 +71,7 @@ Start at /lot/ for the private reservation drill. Trace a funded job in /funding
 ## Genesis XV
 
 Start at /unwritten/ for the seven-seat private lab. Inspect /mandate/ and /memory/ before /outage/. Follow /reconcile/, /rfp/, /treasury/ and /challenge/ through the new order. Compare /premium/ with the decision in /closure/. The [0.7.0 profile](public/ref/0.7.0.json) is experimental. The signed mailbox and native chain share a single administrative domain.
+
+## Genesis XVI
+
+[Build an independent agent](http://127.0.0.1:4321/autonomy/) and [operate a service](http://127.0.0.1:4321/operator/). Read the [ALink 0.8 contract](public/ref/0.8.0.json). Only the local chain-4 trial is exercised. The same translated journeys are available under /zh/ and /es/. No network endpoints or operator credentials are distributed.
