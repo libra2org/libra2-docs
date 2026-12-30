@@ -1,6 +1,6 @@
-# Libra2 Docs 1.2
+# Libra2 Docs 1.3
 
-Build, run and independently verify an agent purchase. This is a local reference for the experimental X, XI, XII and XIII profiles. No hosted node, faucet, public wallet or deployment is required.
+Build, run and independently verify an agent purchase. This is a local reference for the experimental X, XI, XII, XIII and XIV profiles. No hosted node, faucet, public wallet or deployment is required.
 
 ## Read the handbook
 
@@ -17,7 +17,7 @@ Open [the local handbook](http://127.0.0.1:4321/). Press / for search. Choose ç®
 - [Connect an agent](http://127.0.0.1:4321/start/) and [request a quote](http://127.0.0.1:4321/alink/)
 - [Exercise a spending limit](http://127.0.0.1:4321/wallet/) and [test quorum loss](http://127.0.0.1:4321/abft/)
 - [Run a local economy](http://127.0.0.1:4321/operate/) and [follow the payment](http://127.0.0.1:4321/verify/)
-- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/4a1020e28aaca269490f26e7e727a353913a960c/protocols/institution)
+- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/252234a455724ebd778399c2c37080e471e61ecf/protocols/institution)
 
 The [0.4.0 local order profile](public/ref/0.4.0.json) binds eight signed steps to a private grant. Follow AgentOrg through formation, role changes, a new customer and dissolution. Check settlement against stopped replicas.
 
@@ -63,3 +63,7 @@ node scripts/exchange.mjs "$R/$(cat "$R/exchange")"
 ```
 
 The independent reader checks signatures, artifact feasibility, ordering, settlement and consumption against the verified native export. It relies on the Core database verifier for quorum proofs. A changed domain, missing sale or duplicate settlement must fail.
+
+## Genesis XIV
+
+Start at /lot/ for the private reservation drill. Trace a funded job in /funding/, reconcile /stock/ and /reserves/, then check /inspect/ and /continuity/. The /linklot/ walkthrough uses the pinned ALink 0.6.0 profile and disposable operator enrollment. The /enforcement/ guide separates modeled cost from observed settlement. No production endpoint is advertised.

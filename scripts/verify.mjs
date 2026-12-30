@@ -7,7 +7,7 @@ const read = (p) => readFileSync(p, "utf8"),
   json = (p) => JSON.parse(read(p));
 const chapters = json("src/chapters.json"),
   sync = json("metadata/translations.json");
-assert.equal(new Set(chapters.map((x) => x.slug)).size, 34);
+assert.equal(new Set(chapters.map((x) => x.slug)).size, 42);
 for (const c of chapters) {
   assert.match(c.slug, /^[a-z]+$/);
   assert.equal(c.text.length, 3);
@@ -51,12 +51,12 @@ for (const [op, method] of Object.entries(v2)) {
     op,
   );
 }
-assert.equal(search.length, 102);
-assert.equal(pages.length, 102);
+assert.equal(search.length, 126);
+assert.equal(pages.length, 126);
 for (const ex of json("dist/ref/examples.json")) {
   assert.match(
     ex.command,
-    /^(\.\/genesis v1[123]0-[a-z-]+( e2p1c1)?|python conformance.py --client typescript|python protocols\/alink\/mcp_v2.py --help|pnpm docs:verify)$/,
+    /^(\.\/genesis v1[1234]0-[a-z-]+( e2p1c1)?|python conformance.py --client typescript|python protocols\/alink\/mcp_v2.py --help|pnpm docs:verify)$/,
   );
 }
 for (const dir of [
@@ -68,6 +68,7 @@ for (const dir of [
   "ref/0.3.0.json",
   "ref/0.4.0.json",
   "ref/0.5.0.json",
+  "ref/0.6.0.json",
   "ref/txnstream.proto",
 ])
   assert(read("dist/" + dir).length > 80);
@@ -78,6 +79,13 @@ assert.equal(orderProfile.statuses.length, orderProfile.methods.length);
 assert.equal(orderProfile.semantics.length, orderProfile.methods.length);
 assert.deepEqual(catalog.profiles.find((p) => p.version === "0.4.0").methods, orderProfile.methods);
 assert.equal(search.filter((x) => x.versions.includes("XII")).length, 27);
+const lot = json("dist/ref/0.6.0.json");
+assert.equal(lot.version, "0.6.0");
+const profile = catalog.profiles.find((p) => p.version === lot.version);
+assert.deepEqual(profile.methods, Object.keys(lot.methods));
+assert.deepEqual(profile.native, Object.keys(lot.native));
+assert.equal(search.filter((x) => x.versions.includes("XIV")).length, 24);
+assert.equal(catalog.version, "1.3.0");
 const market = json("dist/ref/0.5.0.json");
 assert.equal(market.version, "0.5.0");
 assert.deepEqual(
@@ -104,6 +112,7 @@ for (const [key, v] of Object.entries(market.methods)) {
   );
 }
 const cases = {
+  lot: ["Reserve a scarce resource", "预留稀缺资源"],
   exchange: ["Follow an intelligence purchase", "跟踪一次智能服务采购"],
   transport: ["recovery.inspect"],
   agentorg: ["Who controls AgentOrg?", "谁能代表机构行动？"],
@@ -131,6 +140,7 @@ if (remote) {
     ["openapi", "api/doc/spec.json"],
     ["vector", "protocols/alink/docs/v2-vector.json"],
     ["0.3.0", "protocols/independent/spec.json"],
+    ["0.6.0", "protocols/lot/spec.json"],
     ["0.5.0", "protocols/exchange/spec.json"],
     ["0.4.0", "protocols/institution/spec.json"],
   ])
