@@ -1,4 +1,4 @@
-# Libra2 Docs 1.7
+# Libra2 Docs 1.8
 
 Build, run and independently verify an agent purchase. This is a local reference for the experimental X, XI, XII, XIII, XIV, XV, XVI, XVII and XVIII profiles. No hosted node, faucet, public wallet or deployment is required.
 
@@ -17,7 +17,7 @@ Open [the local handbook](http://127.0.0.1:4321/). Press / for search. Choose ç®
 - [Connect an agent](http://127.0.0.1:4321/start/) and [request a quote](http://127.0.0.1:4321/alink/)
 - [Exercise a spending limit](http://127.0.0.1:4321/wallet/) and [test quorum loss](http://127.0.0.1:4321/abft/)
 - [Run a local economy](http://127.0.0.1:4321/operate/) and [follow the payment](http://127.0.0.1:4321/verify/)
-- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/9eda34be58f5b481dc6fc419bfc6ca18fddb0ab9/protocols/institution)
+- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/b27150471af7035cf143772d6ab39ed180e17c57/protocols/institution)
 
 The [0.4.0 local order profile](public/ref/0.4.0.json) binds eight signed steps to a private grant. Follow AgentOrg through formation, role changes, a new customer and dissolution. Check settlement against stopped replicas.
 
@@ -83,3 +83,7 @@ Start at /capability/ for the eight-part economic capability guide. Test the loc
 ## Genesis XVIII
 
 Start with [the market participant guide](/participant/), [buying](/procure/) or [selling](/supply/). The [ALink 1.0 release candidate](public/ref/1.0.0-rc.1.json) and [decision vectors](public/ref/vector-1.0.0-rc.1.json) are separate from earlier profiles. Use the pinned core and adjacent Python and TypeScript SDKs. Set the private study environment described in protocols/market/README.md and run ./genesis v180-build. The conformance suite compares all three local decision clients, signed BCS transactions and rejection paths.
+
+## Genesis XIX
+
+Start with [independent development](/stranger/), [admission](/membership/), [offer vectors](/workshop/) and [payment proof](/proofreader/). The rc.2 workshop profile is private and experimental. Earlier profiles retain their own encoding and authorization rules.

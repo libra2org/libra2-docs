@@ -110,7 +110,7 @@ const stages = tr(
         ><option value="">{tr("All versions", "所有版本", "Versiones")}</option><option>X</option
         ><option>XI</option><option>XII</option><option>XIII</option><option>XIV</option><option
           >XV</option
-        ><option>XVI</option><option>XVII</option><option>XVIII</option></select
+        ><option>XVI</option><option>XVII</option><option>XVIII</option><option>XIX</option></select
       ><div id="results"></div>
     </dialog>
     <div class="frame">
@@ -135,7 +135,7 @@ const stages = tr(
             <section class="hero">
               <div>
                 <>
-                  <b class="tag">GENESIS XVIII / {lab}</b>
+                  <b class="tag">GENESIS XIX / {lab}</b>
                   <h1>{t}</h1>
                   <p>{intro}</p>
                 </>
@@ -239,6 +239,37 @@ const stages = tr(
                 <h2 id="verify">{tr("Verify", "验证", "Verifica")}</h2>
                 <p>{verify}</p>
               </>
+              {chapter.command.startsWith("./genesis v190-") && (
+                <section class="purchase">
+                  <h2>
+                    {tr(
+                      "Build an agent without the Libra2 SDK",
+                      "不依赖 Libra2 SDK 构建智能体",
+                      "Crea un agente sin el SDK de Libra2",
+                    )}
+                  </h2>
+                  <ol>
+                    {chapters
+                      .filter((c) => c.command.startsWith("./genesis v190-"))
+                      .map((c) => (
+                        <li>
+                          <a href={url(c.slug)}>{c.text[i]?.[1]}</a>
+                        </li>
+                      ))}
+                  </ol>
+                  <ul>
+                    {["BRIEF", "PROTOCOL", "ERRATA", "LIFECYCLE", "PROOFS"].map((doc) => (
+                      <li>
+                        <a href={`/ref/stranger/${doc}.md.txt`}>{doc}</a>
+                      </li>
+                    ))}
+                  </ul>
+                  <a href="/ref/1.0.0-rc.2.json">ALink 1.0.0-rc.2 · JSON</a>
+                  <a href="/ref/vector-1.0.0-rc.2.json">
+                    {tr("Quote vectors", "报价向量", "Vectores de precios")}
+                  </a>
+                </section>
+              )}
               {chapter.command.startsWith("./genesis v180-") && (
                 <section class="purchase">
                   <h2>
