@@ -1,7 +1,7 @@
 {
-  "core": "252234a455724ebd778399c2c37080e471e61ecf",
+  "core": "b918db621391e002619b82e49f3d438645ff076b",
   "sha256": {
-    "genesis": "8659c7467182b623af429167a7ba489c9616f7e1e412d5d5c3d9f39bf1e1d21e",
+    "genesis": "69836f56abd9b35994db89db151ad01a29968bbbb7939481e691c00333481e84",
     "protocols/independent/README.md": "2d71da730dcbd5cd079bf3f05e51a1e3fd8ed94c3e15bcc464c9e35fd9875893",
     "protocols/independent/operators.py": "5f797ccfe2fb820ad501383f4dcd45218220e95728a10275095a2a716682c2b2",
     "protocols/independent/spec.json": "52fed32d070874cb881e1ce1aa5277acd7472621cde52df7115884280f5e9f60",
@@ -86,6 +86,26 @@
     "protocols/lot/test_lot.py": "c36a3693a58607c4815cd718e95d19f004c9a09fb46291b4d4bf262b9c41fc9b",
     "protocols/lot/views.py": "e1436d323b77476d100f02e12f5f219b5d8dfd3489168ad490cc31a42bbbaf17",
     "crates/libra2-genesis/src/bin/support/wallet_proof.rs": "077a09ce48739fcd095ff9a7491f5e7c273e25c84361410df573790eac72c4b4",
-    "protocols/independent/rust/src/bin/exchange-link.rs": "b75940e754c25d391772058fe512824b344d1055e18ffeb9263fa23022ae240e"
+    "protocols/independent/rust/src/bin/exchange-link.rs": "f87f85db039dc90423447cb9b29e8b95a24b233b1005936152c6cf2414662b23",
+    "protocols/unwritten/audit15.py": "9d1bb419472b24cf10a2f883907d80ae199e1e145640ab6e8de893ff2e801676",
+    "protocols/unwritten/campaign.py": "6d4dffaa2bd78aed8a3d3cee053b2d9ed1cfa932c0cc4e769a4604a84ac5ee90",
+    "protocols/unwritten/evidence.py": "42d2940c28c1b5f096ec9077108c5f69649901dda7481d694cb0ac0a8d502b68",
+    "protocols/unwritten/histories.rs": "566a0269c766fd739271a3142e04e64b460db0246ad22745e25d213b63d4488d",
+    "protocols/unwritten/intelligence.py": "a1e979720b240c8f735226a6c3167d86f89e58b5ea8742bc8016436c5afa029d",
+    "protocols/unwritten/market/Move.toml": "675a696720ad9488af551bfc40daaa544e368ce3e3e50f9522b9f1b50d97f9e3",
+    "protocols/unwritten/market/sources/lot.move": "ffc2423d711e24b2ed51563085836285053fedbd3b63c88a624be560fa8f0da3",
+    "protocols/unwritten/packets.py": "27a571efb4cd10a82a423909d7c21ddf76fec934fbd4d63200a40651f26ddb46",
+    "protocols/unwritten/register.md": "1d18969a67479db689b9de9639c87b3a057044219e01ba1bdace38955b0d54a0",
+    "protocols/unwritten/research.py": "90ceab56fe7940a9a6bcc552b27abc12cbb83eb0df6910a4ff018a099db3a78e",
+    "protocols/unwritten/role.py": "6aaba884e0307f3294762f121698c554abd2f2e8bfdba43f4131de27455acaca",
+    "protocols/unwritten/spec.json": "595e910f9ad7bde13e0303321ac8bbb95e436b50462e017b355d7a374e3805cd",
+    "protocols/unwritten/tests.py": "4db257174d44ba2a541586fcd9d676db75df864d3991997e1b52e2b0f70bceb4",
+    "protocols/independent/rust/src/bin/institution.rs": "2d6861d5978d790f5e423361b861e20d34928c0eab3854ee6c40e1f392a4cb54",
+    "protocols/unwritten/README.md": "cda87edc6c9e6a0d8c699114c29025428a7ee1856c86fc504b7bfc4a68fca7f0",
+    "protocols/unwritten/commands.sh": "512ccdc488c788c69defdce86fee4932527882581682a2b4e917662a965841bd",
+    "protocols/unwritten/index.html": "03970fe89e38552a10a739b0842d22ad23060852d1509156e7aebb0ee17ea513",
+    "protocols/unwritten/observatory.py": "78e16279b88c3fd0ba93007711c477403b51f3218c9f7dd52d8c1d6471de1bd8",
+    "protocols/unwritten/topology.py": "6ebc7b04a28bef41a1ef00ebace60a8ebf5c1424b7cb06d0f69511b8aa652b67",
+    "protocols/unwritten/views.py": "0742677a56e73893afd5977e092b94a61a18374e6d699dba1c182eb86eff7bad"
   }
 }
