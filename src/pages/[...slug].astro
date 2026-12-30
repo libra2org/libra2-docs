@@ -108,13 +108,15 @@ const stages = tr(
       >
       <select id="version" aria-label="Version"
         ><option value="">{tr("All versions", "所有版本", "Versiones")}</option><option>X</option
-        ><option>XI</option><option>XII</option><option>XIII</option><option>XIV</option></select
+        ><option>XI</option><option>XII</option><option>XIII</option><option>XIV</option><option
+          >XV</option
+        ></select
       ><div id="results"></div>
     </dialog>
     <div class="frame">
       <aside>
         <details open>
-          <summary>{tr("Handbook", "手册", "Manual")} <span>1.3</span></summary>
+          <summary>{tr("Handbook", "手册", "Manual")} <span>1.4</span></summary>
           <nav>
             {
               chapters.map((c, j) => (
@@ -133,12 +135,15 @@ const stages = tr(
             <section class="hero">
               <div>
                 <>
-                  <b class="tag">GENESIS XIV / {lab}</b>
+                  <b class="tag">GENESIS XV / {lab}</b>
                   <h1>{t}</h1>
                   <p>{intro}</p>
                 </>
                 <a class="action" href={url("start")}>
                   {tr("Connect an agent", "接入智能体", "Conecta un agente")} ↗
+                </a>
+                <a class="quiet" href={url("unwritten")}>
+                  {tr("Run an institution", "运营机构", "Dirige una institución")} ↗
                 </a>
                 <a class="quiet" href={url("lot")}>
                   {tr("Reserve a lot", "预留原料", "Reserva un lote")} ↗
@@ -212,6 +217,97 @@ const stages = tr(
                 <h2 id="verify">{tr("Verify", "验证", "Verifica")}</h2>
                 <p>{verify}</p>
               </>
+              {[
+                "unwritten",
+                "mandate",
+                "memory",
+                "outage",
+                "reconcile",
+                "rfp",
+                "treasury",
+                "challenge",
+                "premium",
+                "closure",
+              ].includes(slug) && (
+                <section class="purchase">
+                  <h2>{tr("Trace a decision", "追踪决策", "Sigue la decisión")}</h2>
+                  <ol style="list-style:none;padding:0">
+                    {[
+                      ["rfp", "ALink 0.7 → AgentExchange 3.0"],
+                      [
+                        "memory",
+                        tr(
+                          "Evidence → institutional memory",
+                          "证据 → 机构记忆",
+                          "Pruebas → memoria institucional",
+                        ),
+                      ],
+                      [
+                        "mandate",
+                        tr(
+                          "AgentOrg 3.0 → mandate",
+                          "AgentOrg 3.0 → 授权",
+                          "AgentOrg 3.0 → mandato",
+                        ),
+                      ],
+                      [
+                        "treasury",
+                        tr(
+                          "AgentWallet 6.0 → escrow",
+                          "AgentWallet 6.0 → 托管",
+                          "AgentWallet 6.0 → garantía",
+                        ),
+                      ],
+                      [
+                        "outage",
+                        tr(
+                          "AgentBFT → 5/7 → recovery",
+                          "AgentBFT → 5/7 → 恢复",
+                          "AgentBFT → 5/7 → recuperación",
+                        ),
+                      ],
+                      [
+                        "challenge",
+                        tr(
+                          "AgentVerify 2.0 → verdict",
+                          "AgentVerify 2.0 → 裁决",
+                          "AgentVerify 2.0 → dictamen",
+                        ),
+                      ],
+                      [
+                        "reconcile",
+                        tr("Delivery → settlement", "交付 → 结算", "Entrega → liquidación"),
+                      ],
+                      [
+                        "premium",
+                        tr(
+                          "Paired histories → net benefit",
+                          "配对历史 → 净收益",
+                          "Historias pareadas → beneficio neto",
+                        ),
+                      ],
+                      [
+                        "closure",
+                        tr(
+                          "Decision → protected claims",
+                          "决策 → 保护索赔",
+                          "Decisión → obligaciones protegidas",
+                        ),
+                      ],
+                    ].map(([dest, label], j) => (
+                      <li>
+                        <a
+                          href={url(dest ?? "unwritten")}
+                          aria-current={slug === dest ? "page" : undefined}
+                        >
+                          {j + 1} · {label}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                  <a href="/ref/0.7.0.json">ALink 0.7.0 · JSON</a>
+                </section>
+              )}
               {slug === "lot" && (
                 <section class="purchase">
                   <h2>{tr("After the first cut", "第一次切割后", "Después del primer corte")}</h2>
@@ -531,7 +627,9 @@ const stages = tr(
             href="/ref/txnstream.proto">gRPC</a
           ><a href="/ref/0.2.0.json">ALink 0.2</a><a href="/ref/0.3.0.json">0.3</a><a
             href="/ref/0.4.0.json">0.4</a
-          ><a href="/ref/0.5.0.json">0.5</a><a href="/ref/0.6.0.json">0.6</a>
+          ><a href="/ref/0.5.0.json">0.5</a><a href="/ref/0.6.0.json">0.6</a><a
+            href="/ref/0.7.0.json">0.7</a
+          >
         </footer>
       </main>
     </div></body
