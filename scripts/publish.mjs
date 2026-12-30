@@ -11,6 +11,7 @@ const chapters = json("src/chapters.json"),
   methods = Object.keys(json("public/ref/0.2.0.json"));
 const save = (p, x) =>
   writeFileSync("dist/" + p, typeof x === "string" ? x : JSON.stringify(x, null, 2) + "\n");
+const ops = json("public/ref/0.8.0.json");
 const institution = json("public/ref/0.7.0.json");
 const lot = json("public/ref/0.6.0.json");
 const market = json("public/ref/0.5.0.json");
@@ -71,15 +72,17 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
     save(path + "index.md", md);
     const hash = createHash("sha256").update(md).digest("hex");
     pages.push({ lang, title, url, source: c.source, markdown: url + "index.md", sha256: hash });
-    const versions = c.command.startsWith("./genesis v150-")
-      ? ["XV"]
-      : c.command.startsWith("./genesis v140-")
-        ? ["XIV"]
-        : c.command.startsWith("./genesis v130-")
-          ? ["XIII"]
-          : c.command.startsWith("./genesis v120-")
-            ? ["XII"]
-            : ["X", "XI"];
+    const versions = c.command.startsWith("./genesis v160-")
+      ? ["XVI"]
+      : c.command.startsWith("./genesis v150-")
+        ? ["XV"]
+        : c.command.startsWith("./genesis v140-")
+          ? ["XIV"]
+          : c.command.startsWith("./genesis v130-")
+            ? ["XIII"]
+            : c.command.startsWith("./genesis v120-")
+              ? ["XII"]
+              : ["X", "XI"];
     if (["research", "agents", "operate", "start", "economy"].includes(c.slug)) versions.shift();
     search.push({
       url,
@@ -98,6 +101,7 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
         command: c.command,
         source: c.source,
         classification:
+          c.command.startsWith("./genesis v160-") ||
           c.command.startsWith("./genesis v150-") ||
           c.command.startsWith("./genesis v140-") ||
           c.command.startsWith("./genesis v130-") ||
@@ -126,7 +130,7 @@ save("ref/examples.json", examples);
 mkdirSync("dist/.well-known", { recursive: true });
 save(".well-known/libra2.json", {
   specification: "Libra2 project discovery",
-  version: "1.4.0",
+  version: "1.5.0",
   status: "experimental",
   productionEndpoints: [],
   source: refs.core,
@@ -155,6 +159,15 @@ save(".well-known/libra2.json", {
       auth: "mTLS 1.3 + Ed25519",
       scope: "negotiation and layout quotes",
       extensions: ["Python events.read", "Python facts.append"],
+    },
+    {
+      version: ops.version,
+      contract: "/ref/0.8.0.json",
+      auth: "Mutual TLS 1.3, pinned Ed25519 and independent Move authority",
+      scope: "private operator recovery and bounded renewals",
+      methods: Object.keys(ops.AgentLink),
+      native: Object.keys(ops.AssetLink),
+      lifecycle: ops.lifecycle,
     },
     {
       version: institution.version,
@@ -190,6 +203,8 @@ save(".well-known/libra2.json", {
     },
   ],
   capabilities: {
+    AgentOps: "experimental service contracts",
+    AgentVerify: "bounded reviewer rotation",
     AgentExchange: "private chain 4",
     AgentOrg: "experimental lab",
     ALink: "lab",
