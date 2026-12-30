@@ -69,6 +69,14 @@ try {
         "/zh/start/",
         ...["", "/zh", "/es"].flatMap((lang) =>
           [
+            "participant",
+            "procure",
+            "supply",
+            "window",
+            "portfolio",
+            "protection",
+            "consume",
+            "reentry",
             "capability",
             "registry",
             "quotation",
@@ -91,6 +99,15 @@ try {
         await p.goto(origin + page);
         if (mode !== (await p.locator("html").getAttribute("data-theme")))
           await p.locator("#theme").click();
+        if (page.endsWith("/participant/") || page.endsWith("/reentry/")) {
+          assert.equal(await p.locator('main .purchase a[href="/ref/1.0.0-rc.1.json"]').count(), 1);
+          assert.equal(await p.locator("main .purchase ol a").count(), 8);
+          await p.keyboard.press("/");
+          await p.selectOption("#version", "XVIII");
+          await p.fill("#query", "v180-concurrency");
+          await p.waitForSelector("#results a");
+          await p.keyboard.press("Escape");
+        }
         if (page.endsWith("/capability/") || page.endsWith("/renew/")) {
           assert.equal(await p.locator('main .purchase a[href="/ref/0.9.0.json"]').count(), 1);
           assert.equal(await p.locator("main .purchase ol a").count(), 8);
