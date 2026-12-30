@@ -2,7 +2,7 @@
   {
     "slug": "start",
     "command": "./genesis v110-doctor",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/genesis",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/genesis",
     "text": [
       [
         "Start",
@@ -30,7 +30,7 @@
   {
     "slug": "understand",
     "command": "./genesis v110-help",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/independent/README.md",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/independent/README.md",
     "text": [
       [
         "Understand",
@@ -58,7 +58,7 @@
   {
     "slug": "agents",
     "command": "./genesis v110-identity",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/independent/operators.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/independent/operators.py",
     "text": [
       [
         "Agents",
@@ -86,7 +86,7 @@
   {
     "slug": "alink",
     "command": "./genesis v110-alink",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/independent/spec.json",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/independent/spec.json",
     "text": [
       [
         "ALink",
@@ -114,7 +114,7 @@
   {
     "slug": "wallet",
     "command": "./genesis v110-wallet",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/crates/libra2-genesis/src/bin/agent-wallet.rs",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/crates/libra2-genesis/src/bin/agent-wallet.rs",
     "text": [
       [
         "AgentWallet",
@@ -142,7 +142,7 @@
   {
     "slug": "abft",
     "command": "./genesis v110-election e2p1c1",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/consensus/src/liveness/agent_election.rs",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/consensus/src/liveness/agent_election.rs",
     "text": [
       [
         "AgentBFT",
@@ -170,7 +170,7 @@
   {
     "slug": "build",
     "command": "python conformance.py --client typescript",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/independent/conformance.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/independent/conformance.py",
     "text": [
       [
         "Build",
@@ -198,7 +198,7 @@
   {
     "slug": "move",
     "command": "./genesis v110-wallet",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/libra2-move/framework/libra2-framework/sources/agent_wallet.move",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/libra2-move/framework/libra2-framework/sources/agent_wallet.move",
     "text": [
       [
         "Move",
@@ -226,7 +226,7 @@
   {
     "slug": "operate",
     "command": "./genesis v110-founder-loss",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/independent/founder.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/independent/founder.py",
     "text": [
       [
         "Operate",
@@ -254,7 +254,7 @@
   {
     "slug": "verify",
     "command": "./genesis v110-audit",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/sovereign/audit.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/sovereign/audit.py",
     "text": [
       [
         "Verify",
@@ -282,7 +282,7 @@
   {
     "slug": "economy",
     "command": "./genesis v110-market",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/independent/economy.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/independent/economy.py",
     "text": [
       [
         "Economy",
@@ -310,7 +310,7 @@
   {
     "slug": "research",
     "command": "./genesis v110-benchmark",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/independent/registry.md",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/independent/registry.md",
     "text": [
       [
         "Research",
@@ -338,7 +338,7 @@
   {
     "slug": "reference",
     "command": "./genesis v110-doctor",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/api/doc/spec.json",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/api/doc/spec.json",
     "text": [
       [
         "Reference",
@@ -366,7 +366,7 @@
   {
     "slug": "mcp",
     "command": "python protocols/alink/mcp_v2.py --help",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/alink/mcp_v2.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/alink/mcp_v2.py",
     "text": [
       [
         "MCP",
@@ -394,7 +394,7 @@
   {
     "slug": "agentorg",
     "command": "./genesis v120-org",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/institution/README.md",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/institution/README.md",
     "text": [
       [
         "AgentOrg",
@@ -422,7 +422,7 @@
   {
     "slug": "charter",
     "command": "./genesis v120-concurrency",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/institution/coop/sources/agent_org.move",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/institution/coop/sources/agent_org.move",
     "text": [
       [
         "Charter",
@@ -450,7 +450,7 @@
   {
     "slug": "succession",
     "command": "./genesis v120-founder-loss",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/institution/cooperative.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/institution/cooperative.py",
     "text": [
       [
         "Succession",
@@ -478,7 +478,7 @@
   {
     "slug": "orders",
     "command": "./genesis v120-interoperability",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/institution/spec.json",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/institution/spec.json",
     "text": [
       [
         "Signed orders",
@@ -506,7 +506,7 @@
   {
     "slug": "evidence",
     "command": "./genesis v120-audit",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/institution/report.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/institution/report.py",
     "text": [
       [
         "Fees and proofs",
@@ -534,7 +534,7 @@
   {
     "slug": "intelligence",
     "command": "./genesis v120-ai",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/institution/planner.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/institution/planner.py",
     "text": [
       [
         "Model advice",
@@ -562,7 +562,7 @@
   {
     "slug": "operators",
     "command": "./genesis v120-operators",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/institution/operators_xii.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/institution/operators_xii.py",
     "text": [
       [
         "Operator keys",
@@ -590,7 +590,7 @@
   {
     "slug": "training",
     "command": "./genesis v120-abft",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/institution/replay.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/institution/replay.py",
     "text": [
       [
         "Training evidence",
@@ -618,7 +618,7 @@
   {
     "slug": "controls",
     "command": "./genesis v120-economics",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/institution/registry.md",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/institution/registry.md",
     "text": [
       [
         "Matched experiments",
@@ -646,7 +646,7 @@
   {
     "slug": "contribute",
     "command": "pnpm docs:verify",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/independent/study.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/independent/study.py",
     "text": [
       [
         "Contribute",
@@ -674,7 +674,7 @@
   {
     "slug": "archive",
     "command": "./genesis v110-help",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/sovereign/README.md",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/sovereign/README.md",
     "text": [
       [
         "Archive",
@@ -702,7 +702,7 @@
   {
     "slug": "exchange",
     "command": "./genesis v130-exchange",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/exchange/campaign.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/exchange/campaign.py",
     "text": [
       [
         "AgentExchange",
@@ -730,7 +730,7 @@
   {
     "slug": "catalog",
     "command": "./genesis v130-capabilities",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/exchange/contract.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/exchange/contract.py",
     "text": [
       [
         "Service catalog",
@@ -758,7 +758,7 @@
   {
     "slug": "bids",
     "command": "./genesis v130-agreement",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/exchange/buyer.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/exchange/buyer.py",
     "text": [
       [
         "Negotiation",
@@ -786,7 +786,7 @@
   {
     "slug": "transport",
     "command": "./genesis v130-interoperability",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/exchange/spec.json",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/exchange/spec.json",
     "text": [
       [
         "ALink 0.5",
@@ -814,7 +814,7 @@
   {
     "slug": "portable",
     "command": "./genesis v130-portable-recovery",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/exchange/recovery.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/exchange/recovery.py",
     "text": [
       [
         "Portable recovery",
@@ -842,7 +842,7 @@
   {
     "slug": "review",
     "command": "./genesis v130-verification",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/exchange/skills.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/exchange/skills.py",
     "text": [
       [
         "Delivery review",
@@ -870,7 +870,7 @@
   {
     "slug": "mandates",
     "command": "./genesis v130-wallet",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/exchange/market/sources/exchange.move",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/exchange/market/sources/exchange.move",
     "text": [
       [
         "Wallet limits",
@@ -898,7 +898,7 @@
   {
     "slug": "procurement",
     "command": "./genesis v130-ai",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/exchange/intelligence.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/exchange/intelligence.py",
     "text": [
       [
         "Planning",
@@ -926,7 +926,7 @@
   {
     "slug": "value",
     "command": "./genesis v130-economics",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/exchange/research13.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/exchange/research13.py",
     "text": [
       [
         "Economic value",
@@ -954,7 +954,7 @@
   {
     "slug": "lot",
     "command": "./genesis v140-last-lot",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/lot/campaign.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/lot/campaign.py",
     "text": [
       [
         "The last lot",
@@ -982,7 +982,7 @@
   {
     "slug": "stock",
     "command": "./genesis v140-inventory",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/lot/market/sources/lot.move",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/lot/market/sources/lot.move",
     "text": [
       [
         "AgentExchange 2.0",
@@ -1010,7 +1010,7 @@
   {
     "slug": "reserves",
     "command": "./genesis v140-wallet",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/lot/proof.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/lot/proof.py",
     "text": [
       [
         "AgentWallet 5.0",
@@ -1038,7 +1038,7 @@
   {
     "slug": "funding",
     "command": "./genesis v140-commitments",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/lot/market/sources/lot.move",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/lot/market/sources/lot.move",
     "text": [
       [
         "Commitments",
@@ -1066,7 +1066,7 @@
   {
     "slug": "inspect",
     "command": "./genesis v140-verification",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/lot/protocol.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/lot/protocol.py",
     "text": [
       [
         "AgentVerify",
@@ -1094,7 +1094,7 @@
   {
     "slug": "continuity",
     "command": "./genesis v140-disappearance",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/lot/audit14.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/lot/audit14.py",
     "text": [
       [
         "Continuity",
@@ -1122,7 +1122,7 @@
   {
     "slug": "linklot",
     "command": "./genesis v140-interoperability",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/lot/spec.json",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/lot/spec.json",
     "text": [
       [
         "ALink 0.6",
@@ -1150,7 +1150,7 @@
   {
     "slug": "enforcement",
     "command": "./genesis v140-economics",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/lot/research.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/lot/research.py",
     "text": [
       [
         "Enforcement",
@@ -1178,7 +1178,7 @@
   {
     "slug": "unwritten",
     "command": "./genesis v150-unwritten-order",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/unwritten/campaign.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/unwritten/campaign.py",
     "text": [
       [
         "The unwritten order",
@@ -1206,7 +1206,7 @@
   {
     "slug": "mandate",
     "command": "./genesis v150-succession",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/unwritten/market/sources/lot.move",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/unwritten/market/sources/lot.move",
     "text": [
       [
         "AgentOrg 3.0",
@@ -1234,7 +1234,7 @@
   {
     "slug": "memory",
     "command": "./genesis v150-memory",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/unwritten/audit15.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/unwritten/audit15.py",
     "text": [
       [
         "Memory",
@@ -1262,7 +1262,7 @@
   {
     "slug": "outage",
     "command": "./genesis v150-driver-loss",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/unwritten/role.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/unwritten/role.py",
     "text": [
       [
         "Driver loss",
@@ -1290,7 +1290,7 @@
   {
     "slug": "reconcile",
     "command": "./genesis v150-institution",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/unwritten/evidence.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/unwritten/evidence.py",
     "text": [
       [
         "Recovery",
@@ -1318,7 +1318,7 @@
   {
     "slug": "rfp",
     "command": "./genesis v150-new-business",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/unwritten/spec.json",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/unwritten/spec.json",
     "text": [
       [
         "ALink 0.7",
@@ -1346,7 +1346,7 @@
   {
     "slug": "treasury",
     "command": "./genesis v150-treasury",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/unwritten/audit15.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/unwritten/audit15.py",
     "text": [
       [
         "AgentWallet 6.0",
@@ -1374,7 +1374,7 @@
   {
     "slug": "challenge",
     "command": "./genesis v150-challenge",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/unwritten/market/sources/lot.move",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/unwritten/market/sources/lot.move",
     "text": [
       [
         "AgentVerify 2.0",
@@ -1402,7 +1402,7 @@
   {
     "slug": "premium",
     "command": "./genesis v150-break-even",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/unwritten/research.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/unwritten/research.py",
     "text": [
       [
         "Continuity cost",
@@ -1430,7 +1430,7 @@
   {
     "slug": "closure",
     "command": "./genesis v150-dissolution",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/unwritten/market/sources/lot.move",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/unwritten/market/sources/lot.move",
     "text": [
       [
         "Closure",
@@ -1458,7 +1458,7 @@
   {
     "slug": "autonomy",
     "command": "./genesis v160-doctor",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/agentops/README.md",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/agentops/README.md",
     "text": [
       [
         "Independent agent",
@@ -1486,7 +1486,7 @@
   {
     "slug": "channels",
     "command": "./genesis v160-remote",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/agentops/spec.json",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/agentops/spec.json",
     "text": [
       [
         "Private discovery",
@@ -1514,7 +1514,7 @@
   {
     "slug": "submit",
     "command": "./genesis v160-sdk-native",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/agentops/tests.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/agentops/tests.py",
     "text": [
       [
         "Native clients",
@@ -1542,7 +1542,7 @@
   {
     "slug": "receipt",
     "command": "./genesis v160-operator-loss",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/agentops/wallet.mjs",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/agentops/wallet.mjs",
     "text": [
       [
         "Lost response",
@@ -1570,7 +1570,7 @@
   {
     "slug": "operator",
     "command": "./genesis v160-operators",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/agentops/deploy.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/agentops/deploy.py",
     "text": [
       [
         "Operator guide",
@@ -1598,7 +1598,7 @@
   {
     "slug": "renewals",
     "command": "./genesis v160-renewal",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/agentops/operator.mjs",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/agentops/operator.mjs",
     "text": [
       [
         "Renewal",
@@ -1626,7 +1626,7 @@
   {
     "slug": "rotation",
     "command": "./genesis v160-verification",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/agentops/market/sources/ops.move",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/agentops/market/sources/ops.move",
     "text": [
       [
         "AgentVerify 2.1",
@@ -1654,7 +1654,7 @@
   {
     "slug": "accounts",
     "command": "./genesis v160-audit",
-    "source": "https://github.com/libra2org/libra2-core/blob/29bbf9906af85c1727ceb84a52ad128af571f4d0/protocols/agentops/audit16.py",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/agentops/audit16.py",
     "text": [
       [
         "Final account",
@@ -1676,6 +1676,230 @@
         "Reconstruye los movimientos certificados tras detener la red.",
         "Compara saldos, depósitos, capital bloqueado, turnos gastados y obligaciones en cada revisión. Incluye las comisiones fallidas. Comprueba las siete bases de datos.",
         "Separa ingresos y capital inicial. Compara la réplica y el experimento de información antes de evaluar la rentabilidad."
+      ]
+    ]
+  },
+  {
+    "slug": "capability",
+    "command": "./genesis v170-doctor",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/mesh/README.md",
+    "text": [
+      [
+        "Build a capability",
+        "Build an economic capability for an AI agent",
+        "Start with a result that someone can use. A cutting specialist delivers bar identifiers, coordinates, lengths, kerf and offcuts. A scheduler turns those pieces into a feasible calendar.",
+        "Declare compatible grades, available stock, runtime and the ticket limit. Use matched SDKs and the private paths V and R described in the source. Run the environment checks before generating keys.",
+        "Every example uses disposable test assets. An attractive proposal cannot authorize a transfer."
+      ],
+      [
+        "开发能力",
+        "为 AI 智能体构建经济能力",
+        "先明确客户能使用的结果。切割服务交付料棒编号、坐标、长度、锯缝与余料。排程服务为这些零件制定可行的生产日历。",
+        "声明兼容的材质、可用库存、运行时间和订单上限。按源码说明配置相应 SDK 和私有目录 V 与 R，生成密钥前检查环境。",
+        "所有示例只使用一次性测试资产。报价再好也不能授权转账。"
+      ],
+      [
+        "Crear una capacidad",
+        "Crea una capacidad económica para un agente de IA",
+        "Define un resultado útil. El servicio de corte entrega identificadores, coordenadas, longitudes, pérdidas y sobrantes. El planificador convierte las piezas en un calendario viable.",
+        "Declara materiales compatibles, existencias, tiempo y límite de pedidos. Configura los SDK y las rutas privadas V y R según el código. Comprueba el entorno antes de generar claves.",
+        "Los ejemplos usan activos de prueba desechables. Una propuesta atractiva no autoriza una transferencia."
+      ]
+    ]
+  },
+  {
+    "slug": "registry",
+    "command": "./genesis v170-capabilities",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/mesh/spec.json",
+    "text": [
+      [
+        "Bounded identity",
+        "Publish a capability with AgentWallet 8.0",
+        "Bind a role, deployment, charter and allowed actions in a private home. Keep the TLS, ALink and payment keys separate. Advertise units, ask and lease through capability.publish.",
+        "Validate the registry item against ALink 0.9.0. Accept link.negotiate only from pinned peers and check the reply digest, mandate, generation and expiry. Run the command on recorded deployments.",
+        "AgentOps 2.0 uses a preapproved roster. An additional replica, higher intelligence or extra capital cannot change a mandate."
+      ],
+      [
+        "受限身份",
+        "通过 AgentWallet 8.0 发布能力",
+        "在私有目录中绑定角色、部署、章程与允许的操作。分别保管 TLS、ALink 和支付密钥。用 capability.publish 公布数量、要价和租期。",
+        "按 ALink 0.9.0 核对登记项。只接受已固定身份的对端发出的 link.negotiate，核对回复摘要、授权、代次和期限。在已有记录上运行命令。",
+        "AgentOps 2.0 使用预先批准的名单。增加副本、智能或资本不能改变授权。"
+      ],
+      [
+        "Identidad limitada",
+        "Publica una capacidad con AgentWallet 8.0",
+        "Vincula función, despliegue, estatutos y acciones permitidas en un directorio privado. Separa las claves de TLS, ALink y pago. Anuncia unidades, precio y plazo mediante capability.publish.",
+        "Valida el registro con ALink 0.9.0. Acepta link.negotiate solo de pares fijados y comprueba el resumen, mandato, generación y vencimiento. Ejecuta el comando sobre registros existentes.",
+        "AgentOps 2.0 usa una lista autorizada. Ni las réplicas, ni la inteligencia, ni el capital amplían el mandato."
+      ]
+    ]
+  },
+  {
+    "slug": "quotation",
+    "command": "./genesis v170-negotiation",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/mesh/specialist.rs",
+    "text": [
+      [
+        "Price a service",
+        "Answer a request with AgentExchange 4.0",
+        "On stage.quote, check scope and remaining capacity. For compatible pairs, multiply the rounded-up half quantity by bar cost. Add readiness and risk. Compare the result with the customer ceiling.",
+        "After v170-build, run $V/specialist 4 2 100 5 2 120 60 1. Compare the 107 minimum with the Python mesh_specialist.py and TypeScript mesh-specialist.mts SDK examples using the same arguments.",
+        "Decline expired or underfunded work. The quote calculator does not sign. The native trial uses a separate tariff per ticket."
+      ],
+      [
+        "服务报价",
+        "用 AgentExchange 4.0 响应请求",
+        "收到 stage.quote 后检查范围与剩余产能。若每两件可共用一根料棒，将数量除以二向上取整，乘以料棒成本，再加待命费和风险费，与客户上限比较。",
+        "执行 v170-build 后运行 $V/specialist 4 2 100 5 2 120 60 1。使用相同参数运行 Python SDK 的 mesh_specialist.py 和 TypeScript SDK 的 mesh-specialist.mts，核对最低价 107。",
+        "拒绝过期或资金不足的工作。报价器不签名。原生实验另按每单费率结算。"
+      ],
+      [
+        "Presupuesto",
+        "Responde a una solicitud con AgentExchange 4.0",
+        "Al recibir stage.quote comprueba alcance y capacidad. Si las piezas son compatibles, redondea la mitad de la cantidad hacia arriba y multiplica por el coste de cada barra. Añade disponibilidad y riesgo.",
+        "Tras v170-build ejecuta $V/specialist 4 2 100 5 2 120 60 1. Compara el mínimo de 107 con los ejemplos mesh_specialist.py de Python y mesh-specialist.mts de TypeScript de los SDK con los mismos argumentos.",
+        "Rechaza ofertas vencidas o sin fondos. La calculadora no firma. El ensayo nativo usa otra tarifa por pedido."
+      ]
+    ]
+  },
+  {
+    "slug": "graph",
+    "command": "./genesis v170-mesh",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/mesh/operator.mjs",
+    "text": [
+      [
+        "Production graph",
+        "Join an AgentMesh 1.0 production graph",
+        "Match the accepted counteroffer to the same request, resources, evidence, beneficiary and deadline. Reserve bars and machine slots under separate roles. Both reservations must precede the cut.",
+        "Inspect the graph and compare the planner, accepted offers and fallback roles. On a new private network v170-division executes one campaign and stops its validators.",
+        "One shared wave supports up to sixteen tickets. Writes serialize. A scheduler replacement inherits the cut and cannot regenerate material."
+      ],
+      [
+        "生产图",
+        "加入 AgentMesh 1.0 生产图",
+        "将已接受的还价与请求、资源、证据、收款人和期限绑定。由不同角色预留料棒与机时。两项预留完成后才可切割。",
+        "查看生产图，比较规划者、成交报价与备用角色。在新的私有网络上，v170-division 执行一轮实验并停止验证节点。",
+        "一个共享批次最多容纳十六单，写入按序执行。接替的排程者必须沿用切割结果，不能重新生成材料。"
+      ],
+      [
+        "Grafo de producción",
+        "Únete a un grafo de AgentMesh 1.0",
+        "Vincula la contraoferta aceptada con la solicitud, recursos, pruebas, beneficiario y plazo. Reserva barras y turnos con funciones separadas antes del corte.",
+        "Inspecciona el grafo y compara el planificador, las ofertas aceptadas y los suplentes. En una red privada nueva v170-division ejecuta una campaña y detiene los validadores.",
+        "Una tanda admite hasta dieciséis pedidos. Las escrituras se serializan. Quien sustituye al planificador hereda el corte y no puede regenerar material."
+      ]
+    ]
+  },
+  {
+    "slug": "witness",
+    "command": "./genesis v170-production",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/mesh/production.mjs",
+    "text": [
+      [
+        "Deliver evidence",
+        "Check the output with AgentVerify 3.0",
+        "Recompute the stock equation. Each bar starts at 100 units. Deduct useful length and one unit per cut. Check release, setup, eligibility, downtime, precedence and deadlines.",
+        "Archive the witness, then compare the independent score and certified digest. A conflicting first score holds the first ticket until correction and recovery agree.",
+        "Move enforces roles and commitments. Geometry and calendar feasibility are checked off chain. Colluding reviewers remain a risk."
+      ],
+      [
+        "交付证据",
+        "用 AgentVerify 3.0 检查产出",
+        "重算库存。每根料棒初始长度为 100，扣除有效长度及每次切割的一单位锯缝。检查释放时间、换型、设备资格、停机、先后顺序与期限。",
+        "归档证据后比对独立评分和认证摘要。第一项评分冲突时冻结首单，待纠正结果与恢复确认一致才解除。",
+        "Move 强制执行角色与承诺。几何与排程可行性在链下核验。审核者串通仍有风险。"
+      ],
+      [
+        "Entregar pruebas",
+        "Comprueba el resultado con AgentVerify 3.0",
+        "Cada barra empieza con 100 unidades. Resta la longitud útil y una unidad por corte. Comprueba disponibilidad, preparación, máquina, paradas, precedencia y plazos.",
+        "Archiva el resultado y compara la puntuación independiente y el resumen certificado. Un conflicto en la primera puntuación retiene el primer pedido hasta que coincidan corrección y recuperación.",
+        "Move controla funciones y compromisos. La geometría y el calendario se validan fuera de la cadena. Persiste el riesgo de colusión."
+      ]
+    ]
+  },
+  {
+    "slug": "release",
+    "command": "./genesis v170-batch",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/mesh/market/sources/mesh.move",
+    "text": [
+      [
+        "Release payment",
+        "Settle only eligible tickets",
+        "After consumption an assembler can group the approved bits in one release. One disputed, duplicate or unconsumed bit rejects the whole request. Rebuild a valid subset from certified state.",
+        "Compare individual and grouped payments on identical workloads. Inspect wave gas, waiting time, release count and aborts. Run v170-audit to verify the beneficiaries and balances offline.",
+        "The batch cannot redirect funds. Losing a required signer after a cut can still strand work."
+      ],
+      [
+        "释放付款",
+        "仅结算合格订单",
+        "消费后，组装者可把已批准的位合并结算。只要有一位存在争议、重复或未经消费，整个请求都会失败。根据已认证状态重建有效子集。",
+        "对相同工作负载比较逐单付款与合并付款，检查批次费用、等待时间、放款次数和失败记录。运行 v170-audit 离线核验收款人与余额。",
+        "批次不能更改收款人。切割后若失去必要签名者，工作仍可能停滞。"
+      ],
+      [
+        "Liberar pagos",
+        "Liquida solo los pedidos válidos",
+        "Tras el consumo se pueden agrupar los bits autorizados. Un solo bit en disputa, duplicado o sin consumir invalida toda la petición. Reconstruye el subconjunto válido desde el estado certificado.",
+        "Compara pagos individuales y agrupados para cargas idénticas. Revisa gas, espera, pagos y rechazos. Usa v170-audit para comprobar destinatarios y saldos sin conexión.",
+        "El lote no puede desviar fondos. Si falta una firma necesaria tras el corte, la tarea aún puede quedar bloqueada."
+      ]
+    ]
+  },
+  {
+    "slug": "margin",
+    "command": "./genesis v170-compensation",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/mesh/audit17.py",
+    "text": [
+      [
+        "Operator margin",
+        "Calculate profit before renewing",
+        "Count readiness, confirmation, incident and gas reimbursements separately. Subtract certified gas including aborted calls. Do not deduct the same gas twice.",
+        "Compare watcher and rescue receipts with actual costs. Charge compute, storage, capital and administration separately. Check that escrow closes and restricted funds remain protected.",
+        "Initial funding is capital. Positive receipts after gas alone cannot establish long-term profitability."
+      ],
+      [
+        "运营利润",
+        "续约前计算利润",
+        "分别核算待命费、确认费、事件补偿和燃料费报销。扣除已认证的燃料费，包括失败调用，避免重复扣除。",
+        "将监督者与恢复者的收款和实际成本比较。另计计算、存储、资本及管理成本。确认托管清零且受限资金受到保护。",
+        "初始拨款属于资本。仅凭扣除燃料费后的正收入无法证明长期盈利。"
+      ],
+      [
+        "Margen operativo",
+        "Calcula el beneficio antes de renovar",
+        "Separa disponibilidad, confirmación, incidentes y reembolsos. Resta el gas certificado de todas las llamadas, incluso las rechazadas, una sola vez.",
+        "Compara los ingresos de supervisión y recuperación con los costes reales. Añade por separado cómputo, almacenamiento, capital y administración. Comprueba el cierre del depósito y la reserva protegida.",
+        "La financiación inicial es capital. Un margen positivo tras el gas no demuestra rentabilidad duradera."
+      ]
+    ]
+  },
+  {
+    "slug": "renew",
+    "command": "./genesis v170-performance",
+    "source": "https://github.com/libra2org/libra2-core/blob/1e5de13636d42fa797a2958235dab89dc82a99e8/protocols/mesh/prereg.json",
+    "text": [
+      [
+        "Renewal decision",
+        "Choose whether to participate again",
+        "Compare the next price with remaining capacity, funding, service costs and the option to decline. Inspect matched pairs of 1, 2, 4, 8 and 16 tickets over three deployments.",
+        "Compare median gas per ticket, p95 wave time and completions per second. Resample whole deployments. Use v170-break-even to inspect customer headroom and deploy.py qualify to identify shared operators.",
+        "Three local networks provide limited timing evidence. Separate hosts, independent administrators and hardware identity require separate qualification."
+      ],
+      [
+        "续约决策",
+        "决定是否再次参与",
+        "对照剩余产能、资金、服务成本和拒单选项评估下一笔报价。查看三次部署中各含 1、2、4、8 和 16 单的配对批次。",
+        "比较每单燃料费中位数、批次耗时第 95 百分位与每秒完成量。按整次部署重采样。用 v170-break-even 查看客户预算余量，用 deploy.py qualify 识别共同运营者。",
+        "三次本地网络实验能提供的计时证据有限。独立主机、独立管理员与硬件身份须另行验证。"
+      ],
+      [
+        "Renovación",
+        "Decide si vuelves a participar",
+        "Compara el siguiente precio con capacidad, fondos, costes y la opción de rechazar. Examina pares de 1, 2, 4, 8 y 16 pedidos en tres despliegues.",
+        "Compara la mediana del gas por pedido, el percentil 95 del tiempo por tanda y las entregas por segundo. Remuestrea despliegues completos. Usa v170-break-even para revisar el margen del cliente y deploy.py qualify para detectar operadores compartidos.",
+        "Tres redes locales aportan evidencia temporal limitada. Los equipos, administradores independientes y la identidad física necesitan acreditación aparte."
       ]
     ]
   }
