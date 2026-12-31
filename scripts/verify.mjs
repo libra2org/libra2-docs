@@ -155,6 +155,7 @@ for (const [key, v] of Object.entries(market.methods)) {
 }
 assert.equal(search.filter((x) => x.versions.includes("XX")).length, 3);
 assert.equal(search.filter((x) => x.versions.includes("XXI")).length, 9);
+assert.equal(search.filter((x) => x.versions.includes("XXII")).length, 9);
 const rail = json("dist/ref/vector-industry.json").consumer;
 assert.equal(rail.assembled[1] + rail.kerf + rail.scrap + rail.offcut, rail.bar);
 assert.equal(json("dist/ref/industry.json").stable, false);

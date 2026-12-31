@@ -76,7 +76,7 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
     const hash = createHash("sha256").update(md).digest("hex");
     pages.push({ lang, title, url, source: c.source, markdown: url + "index.md", sha256: hash });
     const versions = c.command.startsWith("./genesis v210-")
-      ? ["XXI"]
+      ? ["XXI", "XXII"]
       : c.command.startsWith("./genesis v200-")
         ? ["XX"]
         : c.command.startsWith("./genesis v190-")
