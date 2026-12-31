@@ -164,7 +164,7 @@ assert.equal(
   refs.sha256["protocols/industry/workshop/sources/industry.move"],
 );
 const cases = {
-  handover: ["v210-recovery"],
+  handover: ["v210-recovery", "v210-continuity", "v210-history"],
   continuityxx: ["v200-test"],
   lot: ["Reserve a scarce resource", "预留稀缺资源"],
   exchange: ["Follow an intelligence purchase", "跟踪一次智能服务采购"],
