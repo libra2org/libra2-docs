@@ -113,6 +113,9 @@ try {
           await p.selectOption("#version", "XXI");
           await p.fill("#query", "v210-recovery");
           await p.waitForSelector("#results a");
+          await p.selectOption("#version", "XXII");
+          await p.fill("#query", "v220-last-invoice");
+          await p.waitForSelector("#results a");
           await p.keyboard.press("Escape");
         }
         if (page.endsWith("/stranger/") || page.endsWith("/proofreader/")) {

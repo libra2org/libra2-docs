@@ -1,7 +1,7 @@
 {
-  "core": "9edcb0cea0223178b0ef9771a7bcb25092115f25",
+  "core": "480b2f19db68c84504f275fb288aeed1a13cc7dc",
   "sha256": {
-    "genesis": "7b226c2abb35c27b4ee8849f51cf589246cae4c517dacbe5f1668628fd1cf25d",
+    "genesis": "9a2fdf8ffc8bf846c31f64d1c3c9ca5bed1fbf30f23068f765296a5dfb7f98b4",
     "protocols/independent/README.md": "2d71da730dcbd5cd079bf3f05e51a1e3fd8ed94c3e15bcc464c9e35fd9875893",
     "protocols/independent/operators.py": "5f797ccfe2fb820ad501383f4dcd45218220e95728a10275095a2a716682c2b2",
     "protocols/independent/spec.json": "52fed32d070874cb881e1ce1aa5277acd7472621cde52df7115884280f5e9f60",
@@ -85,7 +85,7 @@
     "protocols/lot/spec.json": "076b3f4ea8cb58da52a97a2fdf502f4e41531bcd0d782202cdd3fa862fe775b7",
     "protocols/lot/test_lot.py": "c36a3693a58607c4815cd718e95d19f004c9a09fb46291b4d4bf262b9c41fc9b",
     "protocols/lot/views.py": "e1436d323b77476d100f02e12f5f219b5d8dfd3489168ad490cc31a42bbbaf17",
-    "crates/libra2-genesis/src/bin/support/wallet_proof.rs": "8ecd6b3c779ab12d7f79878a94a230c8ee437d6c4d00aa8369ab9e3a44ac2a26",
+    "crates/libra2-genesis/src/bin/support/wallet_proof.rs": "ee79b561fea20ef8398992ca1f15f8a135524d8b134cb47c53eb3e51105f953f",
     "protocols/independent/rust/src/bin/exchange-link.rs": "f87f85db039dc90423447cb9b29e8b95a24b233b1005936152c6cf2414662b23",
     "protocols/unwritten/audit15.py": "9d1bb419472b24cf10a2f883907d80ae199e1e145640ab6e8de893ff2e801676",
     "protocols/unwritten/campaign.py": "6d4dffaa2bd78aed8a3d3cee053b2d9ed1cfa932c0cc4e769a4604a84ac5ee90",
@@ -208,7 +208,7 @@
     "protocols/stranger/README.md": "697b8fd792071fbe3df1f4d6e4b798fb9a4552ead2e6f516261700bd1f11e5a6",
     "protocols/stranger/commands.sh": "f130c52eadc00c33002d1f169ed065cc5c99627751346500555f1524086fe1f0",
     "protocols/stranger/economics.py": "0f37c28e6fb2314b4df5a4148983930c5eb7f362663054d67f8b06768cc2a42e",
-    "protocols/stranger/guard.py": "75fe98f6a4ebf7a2e218e5e69339864c3cdc8d4c6153687a914c1c5819ec1481",
+    "protocols/stranger/guard.py": "26a69d42b9c5b24661fb7911c565eaf5f5c3b16bbc89299788251b2f5c36b4a4",
     "protocols/stranger/inspect19.py": "4165eeed1881e1c49581cfa55ef57c6e16332518c240415b14a859f192f96080",
     "protocols/stranger/interop.py": "0555489a2e6f75f8349644f7c7694ff14501fdb5e964287fb33488db01f8dd68",
     "protocols/stranger/packet/ERRATA.md": "75a42cad06538093a05c01cef7015689aa02a8a50f3853cbd41a79aa9ba7a341",
@@ -246,6 +246,23 @@
     "protocols/industry/test_turnover.py": "3eb85cdc97ec3283aed07f4600696e3db403a385407c31f61b015bebc46bafbf",
     "protocols/industry/workshop/tests/industry.move": "304cce365c509c9fa9f1e87e80c1a17bfb9a44570de389ba6e26114b9dbd369a",
     "protocols/industry/reports.py": "5f92ee76b66898ea2536871f61f311182754ab2d75ade44dd7e79d6e423fbeb1",
-    "protocols/industry/timing21.py": "8f7bf8cca35608664725206311d207e1c79f27332290fe757f3515306f6bf469"
+    "protocols/industry/timing21.py": "8f7bf8cca35608664725206311d207e1c79f27332290fe757f3515306f6bf469",
+    "protocols/continuity/README.md": "51727a4573fec7b3fe78b882e78582959209bb91c89dabdeab6789b3ffda7748",
+    "protocols/continuity/RESULTS.md": "dd9fe7b1ec9aec8e40bcabc71f2bb4fc89217d2ef4f3cf8e9257ebdad7f47e23",
+    "protocols/continuity/ALINK.md": "0dc1802565f0a1a88d75696dd11cc88bb7422db8d5a04ea46a552b2d2e2ef36e",
+    "protocols/continuity/OPERATORS.md": "a3dc8c1a3044c512cd56aab445059c76a8106efbcf49784f463e7ee554ad6a28",
+    "protocols/continuity/workshop/sources/industry.move": "08b53332c5a1bdf90eff5742c903598b3aeb4f410c182c3c0168cc2541855d14",
+    "protocols/continuity/check22.py": "7926c907ef0b5fed8a4878bff326bcea0851b4bd49d4d9c787c151f5458e97ce",
+    "protocols/continuity/assess.py": "aa915527503ab6c63ce1a13eab4a32631619f081682e0073fb9b837a344965ba",
+    "protocols/continuity/lab22.py": "035e362d47bb072138dde9595e0d4b61d29846489e4427a7475e88540a198b21",
+    "protocols/continuity/audit22.py": "17302c6c6ae66f64d08424f20eed48bfc6fbfd19a380a7fe844bfea58d8b20c6",
+    "protocols/continuity/packet.json": "b16b092de88865a3f2031b61ea96ba6a78a877c074321088bf03c18f3a4189dd",
+    "protocols/continuity/vector.json": "cc8faca8024c08b51bf1978a4d5b420486dc4d50367874cf00baa40409f56030",
+    "protocols/continuity/study22.py": "ba619104e976a285f451d243437fee93ac5e14731a0237dce05dec8fd2e7c01c",
+    "protocols/continuity/worker.py": "9d863d4474419ed22682738cbead27adb683bedc234e4ca6708e1ff041872058",
+    "protocols/continuity/choice.py": "73d9e3b8e8389516ccb340e518a53e2ccca6abcbacf10ebb36936091436e70f9",
+    "protocols/continuity/peer.go": "a6f224f818d90184e01c02f894890277fa8483da04a2820d4511d05de2944974",
+    "protocols/continuity/commands.sh": "866082693619d43aaca70780346a7086c98dfba7954fe62da1a1afd509c3c23b",
+    "protocols/continuity/plan.json": "7bf8f2925ab1703bb791fbfd28b59076e502bb5cf60318c969ddc519c83e6dbf"
   }
 }

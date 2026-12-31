@@ -17,7 +17,7 @@ Open [the local handbook](http://127.0.0.1:4321/). Press / for search. Choose ç®
 - [Connect an agent](http://127.0.0.1:4321/start/) and [request a quote](http://127.0.0.1:4321/alink/)
 - [Exercise a spending limit](http://127.0.0.1:4321/wallet/) and [test quorum loss](http://127.0.0.1:4321/abft/)
 - [Run a local economy](http://127.0.0.1:4321/operate/) and [follow the payment](http://127.0.0.1:4321/verify/)
-- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/9edcb0cea0223178b0ef9771a7bcb25092115f25/protocols/institution)
+- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/480b2f19db68c84504f275fb288aeed1a13cc7dc/protocols/institution)
 
 The [0.4.0 local order profile](public/ref/0.4.0.json) binds eight signed steps to a private grant. Follow AgentOrg through formation, role changes, a new customer and dissolution. Check settlement against stopped replicas.
 
@@ -91,3 +91,7 @@ Start with [independent development](/stranger/), [admission](/membership/), [of
 ## Genesis XX and XXI
 
 [Take over a half-finished order without the original planner](/handover/), [trace the second invoice](/rail/) and [measure cooperation costs](/tradeoffs/). Review the [XX authority model](/continuityxx/) before changing control. The [industrial ALink profile](public/ref/industry.json) and [signed example](public/ref/vector-industry.json) apply to private experiments.
+
+## Genesis XXII Â· The last invoice
+
+Follow the [paid closure](/handover/), [offline verification](/rail/) and [cost comparison](/tradeoffs/). Read the [local operator guide](https://github.com/libra2org/libra2-core/blob/480b2f19db68c84504f275fb288aeed1a13cc7dc/protocols/continuity/OPERATORS.md). Continuous operation remains on hold.
