@@ -69,6 +69,10 @@ try {
         "/zh/start/",
         ...["", "/zh", "/es"].flatMap((lang) =>
           [
+            "handover",
+            "rail",
+            "tradeoffs",
+            "continuityxx",
             "participant",
             "procure",
             "supply",
@@ -103,6 +107,14 @@ try {
         await p.goto(origin + page);
         if (mode !== (await p.locator("html").getAttribute("data-theme")))
           await p.locator("#theme").click();
+        if (page.endsWith("/handover/")) {
+          assert.equal(await p.locator("main .purchase ol a").count(), 4);
+          await p.keyboard.press("/");
+          await p.selectOption("#version", "XXI");
+          await p.fill("#query", "v210-recovery");
+          await p.waitForSelector("#results a");
+          await p.keyboard.press("Escape");
+        }
         if (page.endsWith("/stranger/") || page.endsWith("/proofreader/")) {
           assert.equal(await p.locator('main .purchase a[href="/ref/1.0.0-rc.2.json"]').count(), 1);
           assert.equal(await p.locator("main .purchase ol a").count(), 4);

@@ -75,23 +75,27 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
     save(path + "index.md", md);
     const hash = createHash("sha256").update(md).digest("hex");
     pages.push({ lang, title, url, source: c.source, markdown: url + "index.md", sha256: hash });
-    const versions = c.command.startsWith("./genesis v190-")
-      ? ["XIX"]
-      : c.command.startsWith("./genesis v180-")
-        ? ["XVIII"]
-        : c.command.startsWith("./genesis v170-")
-          ? ["XVII"]
-          : c.command.startsWith("./genesis v160-")
-            ? ["XVI"]
-            : c.command.startsWith("./genesis v150-")
-              ? ["XV"]
-              : c.command.startsWith("./genesis v140-")
-                ? ["XIV"]
-                : c.command.startsWith("./genesis v130-")
-                  ? ["XIII"]
-                  : c.command.startsWith("./genesis v120-")
-                    ? ["XII"]
-                    : ["X", "XI"];
+    const versions = c.command.startsWith("./genesis v210-")
+      ? ["XXI"]
+      : c.command.startsWith("./genesis v200-")
+        ? ["XX"]
+        : c.command.startsWith("./genesis v190-")
+          ? ["XIX"]
+          : c.command.startsWith("./genesis v180-")
+            ? ["XVIII"]
+            : c.command.startsWith("./genesis v170-")
+              ? ["XVII"]
+              : c.command.startsWith("./genesis v160-")
+                ? ["XVI"]
+                : c.command.startsWith("./genesis v150-")
+                  ? ["XV"]
+                  : c.command.startsWith("./genesis v140-")
+                    ? ["XIV"]
+                    : c.command.startsWith("./genesis v130-")
+                      ? ["XIII"]
+                      : c.command.startsWith("./genesis v120-")
+                        ? ["XII"]
+                        : ["X", "XI"];
     if (["research", "agents", "operate", "start", "economy"].includes(c.slug)) versions.shift();
     search.push({
       url,
@@ -110,6 +114,8 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
         command: c.command,
         source: c.source,
         classification:
+          c.command.startsWith("./genesis v210-") ||
+          c.command.startsWith("./genesis v200-") ||
           c.command.startsWith("./genesis v190-") ||
           c.command.startsWith("./genesis v180-") ||
           c.command.startsWith("./genesis v170-") ||
@@ -142,7 +148,7 @@ save("ref/examples.json", examples);
 mkdirSync("dist/.well-known", { recursive: true });
 save(".well-known/libra2.json", {
   specification: "Libra2 project discovery",
-  version: "1.8.0",
+  version: "1.9.0",
   status: "experimental",
   productionEndpoints: [],
   source: refs.core,
@@ -157,6 +163,13 @@ save(".well-known/libra2.json", {
     "protocols/independent/gateway.mts",
   ].map((p) => "https://github.com/libra2org/libra2-core/tree/" + refs.core + "/" + p),
   profiles: [
+    {
+      version: "0.21.0",
+      contract: "/ref/industry.json",
+      vector: "/ref/vector-industry.json",
+      stable: false,
+      scope: "Private industry research profile",
+    },
     {
       version: "0.2.0",
       schema: "/ref/0.2.0.json",

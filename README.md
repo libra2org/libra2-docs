@@ -17,7 +17,7 @@ Open [the local handbook](http://127.0.0.1:4321/). Press / for search. Choose ç®
 - [Connect an agent](http://127.0.0.1:4321/start/) and [request a quote](http://127.0.0.1:4321/alink/)
 - [Exercise a spending limit](http://127.0.0.1:4321/wallet/) and [test quorum loss](http://127.0.0.1:4321/abft/)
 - [Run a local economy](http://127.0.0.1:4321/operate/) and [follow the payment](http://127.0.0.1:4321/verify/)
-- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/b27150471af7035cf143772d6ab39ed180e17c57/protocols/institution)
+- [Genesis XII lab and prerequisites](https://github.com/libra2org/libra2-core/tree/3bc3e896d173edd84647856525cbbddc035084e8/protocols/institution)
 
 The [0.4.0 local order profile](public/ref/0.4.0.json) binds eight signed steps to a private grant. Follow AgentOrg through formation, role changes, a new customer and dissolution. Check settlement against stopped replicas.
 
@@ -87,3 +87,7 @@ Start with [the market participant guide](/participant/), [buying](/procure/) or
 ## Genesis XIX
 
 Start with [independent development](/stranger/), [admission](/membership/), [offer vectors](/workshop/) and [payment proof](/proofreader/). The rc.2 workshop profile is private and experimental. Earlier profiles retain their own encoding and authorization rules.
+
+## Genesis XX and XXI
+
+[Take over a half-finished order without the original planner](/handover/), [trace the second invoice](/rail/) and [measure cooperation costs](/tradeoffs/). Review the [XX authority model](/continuityxx/) before changing control. The [industrial ALink profile](public/ref/industry.json) and [signed example](public/ref/vector-industry.json) apply to private experiments.

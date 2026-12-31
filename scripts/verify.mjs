@@ -7,7 +7,7 @@ const read = (p) => readFileSync(p, "utf8"),
   json = (p) => JSON.parse(read(p));
 const chapters = json("src/chapters.json"),
   sync = json("metadata/translations.json");
-assert.equal(new Set(chapters.map((x) => x.slug)).size, 80);
+assert.equal(new Set(chapters.map((x) => x.slug)).size, 84);
 for (const c of chapters) {
   assert.match(c.slug, /^[a-z]+$/);
   assert.equal(c.text.length, 3);
@@ -51,12 +51,12 @@ for (const [op, method] of Object.entries(v2)) {
     op,
   );
 }
-assert.equal(search.length, 240);
-assert.equal(pages.length, 240);
+assert.equal(search.length, 252);
+assert.equal(pages.length, 252);
 for (const ex of json("dist/ref/examples.json")) {
   assert.match(
     ex.command,
-    /^(\.\/genesis v1[123456789]0-[a-z-]+( e2p1c1)?|python conformance.py --client typescript|python protocols\/alink\/mcp_v2.py --help|pnpm docs:verify)$/,
+    /^(\.\/genesis v(?:1[1-9]|2[01])0-[a-z-]+( e2p1c1)?|python conformance.py --client typescript|python protocols\/alink\/mcp_v2.py --help|pnpm docs:verify)$/,
   );
 }
 for (const dir of [
@@ -127,7 +127,7 @@ const profile = catalog.profiles.find((p) => p.version === lot.version);
 assert.deepEqual(profile.methods, Object.keys(lot.methods));
 assert.deepEqual(profile.native, Object.keys(lot.native));
 assert.equal(search.filter((x) => x.versions.includes("XIV")).length, 24);
-assert.equal(catalog.version, "1.8.0");
+assert.equal(catalog.version, "1.9.0");
 const market = json("dist/ref/0.5.0.json");
 assert.equal(market.version, "0.5.0");
 assert.deepEqual(
@@ -153,7 +153,14 @@ for (const [key, v] of Object.entries(market.methods)) {
       v.negative,
   );
 }
+assert.equal(search.filter((x) => x.versions.includes("XX")).length, 3);
+assert.equal(search.filter((x) => x.versions.includes("XXI")).length, 9);
+const rail = json("dist/ref/vector-industry.json").consumer;
+assert.equal(rail.assembled[1] + rail.kerf + rail.scrap + rail.offcut, rail.bar);
+assert.equal(json("dist/ref/industry.json").stable, false);
 const cases = {
+  handover: ["v210-recovery"],
+  continuityxx: ["v200-test"],
   lot: ["Reserve a scarce resource", "预留稀缺资源"],
   exchange: ["Follow an intelligence purchase", "跟踪一次智能服务采购"],
   transport: ["recovery.inspect"],
@@ -180,6 +187,8 @@ if (remote) {
     assert.equal(sha(readFileSync(remote + "/" + rel)), hash, "drift in " + rel);
   for (const [dest, src] of [
     ["openapi", "api/doc/spec.json"],
+    ["industry", "protocols/industry/spec.json"],
+    ["vector-industry", "protocols/industry/vectors.json"],
     ["vector", "protocols/alink/docs/v2-vector.json"],
     ["0.3.0", "protocols/independent/spec.json"],
     ["0.8.0", "protocols/agentops/spec.json"],

@@ -110,7 +110,9 @@ const stages = tr(
         ><option value="">{tr("All versions", "所有版本", "Versiones")}</option><option>X</option
         ><option>XI</option><option>XII</option><option>XIII</option><option>XIV</option><option
           >XV</option
-        ><option>XVI</option><option>XVII</option><option>XVIII</option><option>XIX</option></select
+        ><option>XVI</option><option>XVII</option><option>XVIII</option><option>XIX</option><option
+          >XX</option
+        ><option>XXI</option></select
       ><div id="results"></div>
     </dialog>
     <div class="frame">
@@ -135,11 +137,19 @@ const stages = tr(
             <section class="hero">
               <div>
                 <>
-                  <b class="tag">GENESIS XIX / {lab}</b>
+                  <b class="tag">GENESIS XXI / {lab}</b>
                   <h1>{t}</h1>
                   <p>{intro}</p>
                 </>
-                <a class="action" href={url("participant")}>
+                <a class="action" href={url("handover")}>
+                  {tr(
+                    "Take over a half-finished order",
+                    "接手半成品订单",
+                    "Retoma un pedido a medio hacer",
+                  )}{" "}
+                  ↗
+                </a>
+                <a class="quiet" href={url("participant")}>
                   {tr(
                     "Build an autonomous market participant",
                     "构建自主市场参与者",
@@ -239,6 +249,25 @@ const stages = tr(
                 <h2 id="verify">{tr("Verify", "验证", "Verifica")}</h2>
                 <p>{verify}</p>
               </>
+              {(chapter.command.startsWith("./genesis v210-") ||
+                chapter.command.startsWith("./genesis v200-")) && (
+                <section class="purchase">
+                  <h2>{tr("Production and authority", "生产与授权", "Producción y autoridad")}</h2>
+                  <ol>
+                    {chapters
+                      .filter((c) => /^\.\/genesis v2[01]0-/.test(c.command))
+                      .map((c) => (
+                        <li>
+                          <a href={url(c.slug)}>{c.text[i]?.[1]}</a>
+                        </li>
+                      ))}
+                  </ol>
+                  <a href="/ref/industry.json">ALink Industry · JSON</a>
+                  <a href="/ref/vector-industry.json">
+                    {tr("Signed example", "签名示例", "Ejemplo firmado")}
+                  </a>
+                </section>
+              )}
               {chapter.command.startsWith("./genesis v190-") && (
                 <section class="purchase">
                   <h2>
