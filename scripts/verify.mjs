@@ -158,6 +158,11 @@ assert.equal(search.filter((x) => x.versions.includes("XXI")).length, 9);
 const rail = json("dist/ref/vector-industry.json").consumer;
 assert.equal(rail.assembled[1] + rail.kerf + rail.scrap + rail.offcut, rail.bar);
 assert.equal(json("dist/ref/industry.json").stable, false);
+assert.equal(json("dist/ref/industry.json").constraints.sponsorLifetimeGross, 3000000);
+assert.equal(
+  json("dist/ref/industry.json").contractSourceSHA256,
+  refs.sha256["protocols/industry/workshop/sources/industry.move"],
+);
 const cases = {
   handover: ["v210-recovery"],
   continuityxx: ["v200-test"],
