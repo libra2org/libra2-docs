@@ -7,11 +7,20 @@ const read = (p) => readFileSync(p, "utf8"),
   json = (p) => JSON.parse(read(p));
 const chapters = json("src/chapters.json"),
   sync = json("metadata/translations.json");
-assert.equal(new Set(chapters.map((x) => x.slug)).size, 84);
+assert.equal(new Set(chapters.map((x) => x.slug)).size, 87);
 for (const c of chapters) {
   assert.match(c.slug, /^[a-z]+$/);
   assert.equal(c.text.length, 3);
-  assert.match(c.source, /^https:\/\/github.com\/libra2org\/libra2-core\/blob\/[0-9a-f]{40}\//);
+  if (c.command.startsWith("./genesis v230-")) {
+    assert.match(c.source, /^\/ref\/standard\/(README|NATIVE|SPEC)\.md\.txt$/);
+    assert.equal(
+      sha(readFileSync("public" + c.source)),
+      json("public/ref/sources.json").sha256[
+        "protocols/standard/" + c.source.split("/").pop().slice(0, -4)
+      ],
+    );
+  } else
+    assert.match(c.source, /^https:\/\/github.com\/libra2org\/libra2-core\/blob\/[0-9a-f]{40}\//);
   assert.deepEqual(
     c.text.map((v) => sha(v.join("|"))),
     sync[c.slug],
@@ -51,12 +60,12 @@ for (const [op, method] of Object.entries(v2)) {
     op,
   );
 }
-assert.equal(search.length, 252);
-assert.equal(pages.length, 252);
+assert.equal(search.length, 261);
+assert.equal(pages.length, 261);
 for (const ex of json("dist/ref/examples.json")) {
   assert.match(
     ex.command,
-    /^(\.\/genesis v(?:1[1-9]|2[01])0-[a-z-]+( e2p1c1)?|python conformance.py --client typescript|python protocols\/alink\/mcp_v2.py --help|pnpm docs:verify)$/,
+    /^(\.\/genesis v(?:1[1-9]|2[013])0-[a-z-]+( e2p1c1| last)?|python conformance.py --client typescript|python protocols\/alink\/mcp_v2.py --help|pnpm docs:verify)$/,
   );
 }
 for (const dir of [
@@ -167,6 +176,8 @@ assert.equal(
 const cases = {
   handover: ["v210-recovery", "v210-continuity", "v210-history"],
   continuityxx: ["v200-test"],
+  secondclient: ["v230-switch"],
+  signedoffers: ["v230-discovery"],
   lot: ["Reserve a scarce resource", "预留稀缺资源"],
   exchange: ["Follow an intelligence purchase", "跟踪一次智能服务采购"],
   transport: ["recovery.inspect"],
@@ -237,7 +248,13 @@ for (const row of pages) {
   assert.equal(sha(md), row.sha256);
   assert.equal(md.split("```").length % 2, 1);
   assert(md.includes(row.source));
-  assert(refs.sha256[row.source.split(refs.core + "/")[1]]);
+  if (row.source.startsWith("/ref/standard/")) {
+    const rel = "protocols/standard/" + row.source.split("/").pop().slice(0, -4);
+    assert.equal(sha(readFileSync("dist" + row.source)), refs.sha256[rel]);
+  } else {
+    const rel = row.source.split(refs.historicalCore + "/")[1];
+    assert(rel && (refs.historicalDigests[rel] || refs.sha256[rel]));
+  }
 }
 const redirects = json("dist/ref/redirects.json");
 const srv = serve().listen(0, "127.0.0.1");

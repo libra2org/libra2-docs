@@ -2350,5 +2350,89 @@
         "El trabajador anterior pierde el permiso de compra. El reembolso solo repone el saldo disponible. Estas pruebas deterministas no acreditan demanda voluntaria ni custodia física."
       ]
     ]
+  },
+  {
+    "slug": "secondclient",
+    "command": "./genesis v230-switch last",
+    "source": "/ref/standard/README.md.txt",
+    "text": [
+      [
+        "Recovery",
+        "Recover a purchase after losing its reply",
+        "The client sent an order and disappeared before receiving a response. Keep the entire reservation unavailable until a verified record proves what happened.",
+        "Use a fresh private Genesis XXIII study. The replacement gets the trusted deployment, the intended terms and transaction hash. It receives no buyer key or saved receipt.",
+        "Compare the two previews with the actual charge. The local trial reserved 347,114 test octas. A keeper later earned 111,267. The original purchase was never sent again."
+      ],
+      [
+        "恢复",
+        "在回复丢失后恢复订单",
+        "客户端提交订单后，在收到回复前离线。在核实交易结果之前，保持全部预留金额锁定。",
+        "新建私有 Genesis XXIII 实验。替代客户端仅接收可信部署信息、原始条款与交易哈希，不接收买方密钥或保存的回执。",
+        "对比两份预估与实际扣款。本地试验预留了 347,114 个测试单位，其中结算维护者随后获得 111,267。原订单未被重复提交。"
+      ],
+      [
+        "Recuperación",
+        "Recuperar una compra sin respuesta",
+        "El cliente envió la orden y desapareció antes de recibir la respuesta. Mantén bloqueada la reserva completa hasta verificar el resultado.",
+        "Inicia un estudio privado de Genesis XXIII. El segundo cliente recibe los datos de confianza, las condiciones y el identificador de la transacción. No necesita la clave del comprador ni el recibo guardado.",
+        "Compara las dos previsiones con el cargo real. Se reservaron 347.114 octas de prueba. El encargado del cierre cobró 111.267. La compra original se envió una sola vez."
+      ]
+    ]
+  },
+  {
+    "slug": "effects",
+    "command": "./genesis v230-effects",
+    "source": "/ref/standard/NATIVE.md.txt",
+    "text": [
+      [
+        "AgentWallet",
+        "Check the maximum charge before signing",
+        "Price, coverage and gas are separate. A refund can restore cash while the original authorization remains consumed.",
+        "Compute the same reservation from the authenticated Market resource in Python and JavaScript. Match the exact worker, generation, supplier, fee, stock and expiry before signing.",
+        "The arithmetic example locks 390,585 and leaves 609,415 of the original million. A fee change, revoked worker or wrong beneficiary must stop authorization."
+      ],
+      [
+        "智能体钱包",
+        "签名前核对最高扣款",
+        "价格、保障费用与燃料费用分别核算。退款可以返还资金，但不会恢复已用的累计授权额度。",
+        "用 Python 和 JavaScript 从已验证的 Market 资源独立计算预留金额。签名前核对执行者、授权代次、供应商、费用、材料和截止时间。",
+        "示例预留 390,585，原有一百万额度剩余 609,415。费用变动、执行者被撤销或收款人错误均应阻止签名。"
+      ],
+      [
+        "AgentWallet",
+        "Comprobar el cargo máximo antes de firmar",
+        "El precio, la cobertura y el gas se contabilizan por separado. Un reembolso recupera saldo sin renovar la autorización consumida.",
+        "Calcula la reserva en Python y JavaScript a partir del recurso Market autenticado. Comprueba el operador, la generación, el proveedor, el precio, el material y la vigencia.",
+        "El ejemplo reserva 390.585 y deja 609.415 del millón inicial. Un cambio de tarifa, una revocación o un destinatario incorrecto impiden la firma."
+      ]
+    ]
+  },
+  {
+    "slug": "signedoffers",
+    "command": "./genesis v230-discovery",
+    "source": "/ref/standard/SPEC.md.txt",
+    "text": [
+      [
+        "ALink candidate",
+        "Choose between signed service offers",
+        "Two invited providers respond to a fresh challenge. Applications can exchange a rail layout or a schedule without trusting a directory to approve a purchase.",
+        "Run the private discovery exercise. Verify each role, deployment, price and expiry. Reverse the advertisements and duplicate one of them.",
+        "The selected offer stays the same. An unauthorized provider, stale card or changed guarantee must be rejected. Bilateral acceptance records a claim. Native settlement requires separate AgentBFT evidence."
+      ],
+      [
+        "ALink 候选规范",
+        "在签名服务报价中选择",
+        "两家获邀服务商响应一次性挑战。应用可交换导轨方案或调度计划，服务目录无权批准购买。",
+        "运行私有发现实验。核实每个角色、部署、价格和有效期。将报价顺序颠倒并复制其中一条。",
+        "选择结果应保持不变。拒绝未授权服务商、过期报价或被修改的保障条款。双边接受产生债权，原生结算另需 AgentBFT 证明。"
+      ],
+      [
+        "ALink experimental",
+        "Elegir entre ofertas firmadas",
+        "Dos proveedores invitados responden a un nuevo desafío. Las aplicaciones intercambian diseños de rieles o planes de trabajo sin conceder al directorio el poder de compra.",
+        "Ejecuta la prueba privada. Comprueba cada función, despliegue, precio y vencimiento. Invierte las ofertas y duplica una.",
+        "La selección debe mantenerse. Rechaza proveedores sin autorización, ofertas vencidas y garantías modificadas. La aceptación bilateral registra un derecho de cobro. La liquidación nativa requiere pruebas de AgentBFT."
+      ]
+    ]
   }
 ]
