@@ -75,29 +75,31 @@ for (const [locale, lang] of ["en", "zh", "es"].entries()) {
     save(path + "index.md", md);
     const hash = createHash("sha256").update(md).digest("hex");
     pages.push({ lang, title, url, source: c.source, markdown: url + "index.md", sha256: hash });
-    const versions = c.command.startsWith("./genesis v230-")
-      ? ["XXIII"]
-      : c.command.startsWith("./genesis v210-")
-        ? ["XXI", "XXII"]
-        : c.command.startsWith("./genesis v200-")
-          ? ["XX"]
-          : c.command.startsWith("./genesis v190-")
-            ? ["XIX"]
-            : c.command.startsWith("./genesis v180-")
-              ? ["XVIII"]
-              : c.command.startsWith("./genesis v170-")
-                ? ["XVII"]
-                : c.command.startsWith("./genesis v160-")
-                  ? ["XVI"]
-                  : c.command.startsWith("./genesis v150-")
-                    ? ["XV"]
-                    : c.command.startsWith("./genesis v140-")
-                      ? ["XIV"]
-                      : c.command.startsWith("./genesis v130-")
-                        ? ["XIII"]
-                        : c.command.startsWith("./genesis v120-")
-                          ? ["XII"]
-                          : ["X", "XI"];
+    const versions = c.command.startsWith("./genesis v240-")
+      ? ["XXIV"]
+      : c.command.startsWith("./genesis v230-")
+        ? ["XXIII"]
+        : c.command.startsWith("./genesis v210-")
+          ? ["XXI", "XXII"]
+          : c.command.startsWith("./genesis v200-")
+            ? ["XX"]
+            : c.command.startsWith("./genesis v190-")
+              ? ["XIX"]
+              : c.command.startsWith("./genesis v180-")
+                ? ["XVIII"]
+                : c.command.startsWith("./genesis v170-")
+                  ? ["XVII"]
+                  : c.command.startsWith("./genesis v160-")
+                    ? ["XVI"]
+                    : c.command.startsWith("./genesis v150-")
+                      ? ["XV"]
+                      : c.command.startsWith("./genesis v140-")
+                        ? ["XIV"]
+                        : c.command.startsWith("./genesis v130-")
+                          ? ["XIII"]
+                          : c.command.startsWith("./genesis v120-")
+                            ? ["XII"]
+                            : ["X", "XI"];
     if (["research", "agents", "operate", "start", "economy"].includes(c.slug)) versions.shift();
     search.push({
       url,

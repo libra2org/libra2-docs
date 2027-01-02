@@ -69,6 +69,9 @@ try {
         "/zh/start/",
         ...["", "/zh", "/es"].flatMap((lang) =>
           [
+            "forgottenorder",
+            "safeactions",
+            "righttoleave",
             "secondclient",
             "effects",
             "signedoffers",
