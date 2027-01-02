@@ -2350,5 +2350,173 @@
         "El trabajador anterior pierde el permiso de compra. El reembolso solo repone el saldo disponible. Estas pruebas deterministas no acreditan demanda voluntaria ni custodia física."
       ]
     ]
+  },
+  {
+    "slug": "forgottenorder",
+    "command": "./genesis v240-forgotten-order node held",
+    "source": "/ref/exit/README.md.txt",
+    "text": [
+      [
+        "Recovery",
+        "Serve a second need while the first order is unresolved",
+        "A customer authorized order A, the reply never came and the application that sent it is gone. A different implementation starts from an empty directory, finds the customer's complete obligations from one authenticated boundary without any order identifier, and serves a second need before A is resolved.",
+        "Use a fresh private Genesis XXIV study. The replacement receives a deployment pin, a waypoint, a publisher and the principal. It never receives a key, a journal, a receipt or a transaction hash. Both calculators, Python and Node, must agree byte for byte before anything is signed.",
+        "In the public arithmetic check the replacement proves 432,886 test octas remaining after the hidden order, refuses 432,887, refuses the lot A may still take, and buys lot B. The held instruction for A is delivered only after the lawful revocation and is then refused at execution."
+      ],
+      [
+        "恢复",
+        "在首笔订单未决时完成第二项需求",
+        "客户授权了订单 A，回复从未到达，发送它的应用已经消失。另一套独立实现从空目录启动，仅凭一个经过认证的账本边界、无需任何订单标识，就找出客户的全部义务，并在 A 未决之前完成第二项需求。",
+        "新建私有 Genesis XXIV 实验。替代客户端只接收部署指纹、路标、发布者与委托人地址，不接收密钥、日志、回执或交易哈希。Python 与 Node 两个计算器必须在签名前逐字节一致。",
+        "在公开算术检验中，替代客户端证明隐藏订单之后仍余 432,886 个测试单位，拒绝 432,887，拒绝 A 仍可能占用的批次，并购入批次 B。被扣留的 A 指令仅在合法撤销之后投递，并在执行时被拒绝。"
+      ],
+      [
+        "Recuperación",
+        "Atender una segunda necesidad mientras la primera orden sigue abierta",
+        "Un cliente autorizó la orden A, la respuesta nunca llegó y la aplicación que la envió desapareció. Otra implementación arranca desde un directorio vacío, reconstruye todas las obligaciones del cliente a partir de una sola frontera autenticada, sin identificador de orden, y atiende una segunda necesidad antes de que A se resuelva.",
+        "Usa un estudio privado nuevo de Genesis XXIV. El reemplazo recibe el sello del despliegue, el punto de referencia, el editor y el principal. Nunca recibe una clave, un diario, un recibo ni un hash de transacción. Las dos calculadoras, Python y Node, deben coincidir byte a byte antes de firmar.",
+        "En la comprobación aritmética pública el reemplazo demuestra 432.886 octas de prueba restantes tras la orden oculta, rechaza 432.887, rechaza el lote que A aún podría tomar y compra el lote B. La instrucción retenida de A se entrega solo tras la revocación lícita y se rechaza en la ejecución."
+      ]
+    ]
+  },
+  {
+    "slug": "safeactions",
+    "command": "./genesis v240-safe-actions",
+    "source": "/ref/exit/NATIVE.md.txt",
+    "text": [
+      [
+        "Evidence",
+        "Decide safely under uncertainty",
+        "One boundary yields three answers: what is proved, what is still possible through a live grant, and which actions survive every admissible history. A hidden order is bounded natively by the grant limit and the supplier's fixed ask, never by trust in the missing application.",
+        "The exit charter adds one rule to the reference charter: a delegated worker holds at most one open first cut. An exhaustive model of 2,160 bounded histories and 2,000 random ones found zero unsafe allows and zero unnecessary refusals against the implementation.",
+        "The executable reserve proof enumerates 17,899 states and 210,301 transitions: the reserve floor never binds, so the reachable limits are the open count, lifetime gross, the grant limit, supplier capacity and the job table."
+      ],
+      [
+        "证据",
+        "在不确定中安全决策",
+        "一个账本边界给出三个答案：已证明的事实、通过仍有效的授权还可能发生的事，以及在所有可容许历史中都成立的行动。隐藏订单由授权上限与供应商固定报价在链上约束，而不是依赖对已消失应用的信任。",
+        "退出章程在参考章程之上只增加一条规则：每个受托工人最多持有一笔未决的首单。对 2,160 个有界历史与 2,000 个随机历史的穷举模型表明，实现没有任何不安全的放行，也没有任何不必要的拒绝。",
+        "可执行的储备证明枚举了 17,899 个状态与 210,301 次转移：储备下限从不成为约束，因此可达的限制是未决数量、终身总额、授权上限、供应商容量与作业表。"
+      ],
+      [
+        "Evidencia",
+        "Decidir con seguridad bajo incertidumbre",
+        "Una sola frontera produce tres respuestas: lo demostrado, lo que aún es posible mediante una autorización viva y las acciones que sobreviven a toda historia admisible. Una orden oculta queda acotada de forma nativa por el límite de la autorización y el precio fijo del proveedor, nunca por confianza en la aplicación desaparecida.",
+        "La carta de salida añade una sola regla a la carta de referencia: un trabajador delegado mantiene como máximo un primer corte abierto. Un modelo exhaustivo de 2.160 historias acotadas y 2.000 aleatorias no encontró ninguna autorización insegura ni ningún rechazo innecesario frente a la implementación.",
+        "La prueba ejecutable de la reserva enumera 17.899 estados y 210.301 transiciones: el suelo de la reserva nunca limita, así que los límites alcanzables son el número de órdenes abiertas, el bruto vitalicio, el límite de la autorización, la capacidad del proveedor y la tabla de trabajos."
+      ]
+    ]
+  },
+  {
+    "slug": "righttoleave",
+    "command": "./genesis v240-exit",
+    "source": "/ref/exit/SPEC.md.txt",
+    "text": [
+      [
+        "Exit",
+        "Leave a settlement service lawfully",
+        "A principal leaves by retiring its root and withdrawing liquid credit. Open rows settle by delivery, consumption, resolution or refund as before. No permission is needed to place an independently originated job with another settlement service.",
+        "In each trial the exited principal placed a scheduling job with the outside service at 198,000 test octas and recorded the next Libra2 quote. Readmission requires a fresh join, which the client did not attempt, so return demand was not observed.",
+        "The recorded matched blocks from Genesis XXIII still show the strongest incumbent ahead in every block. Genesis XXIV reports the independent-work benefit of serving lot B before A resolved separately from that comparison. The network decision remains HOLD."
+      ],
+      [
+        "退出",
+        "合法离开一个结算服务",
+        "委托人通过退休其根账户并提取流动额度来离开。未决行可照常通过交付、消费、裁定或退款结算。向另一个结算服务提交独立发起的作业不需要任何许可。",
+        "每次试验中，退出的委托人以 198,000 个测试单位向外部服务提交了一项排程作业，并记录了下一次 Libra2 报价。重新加入需要全新的入场，客户端没有尝试，因此未观察到回流需求。",
+        "Genesis XXIII 记录的匹配区块仍显示最强在位方案在每个区块领先。Genesis XXIV 把在 A 未决前完成批次 B 的独立工作收益与该比较分开报告。网络决定仍为暂缓。"
+      ],
+      [
+        "Salida",
+        "Abandonar un servicio de liquidación de forma lícita",
+        "Un principal se va retirando su raíz y retirando el crédito líquido. Las filas abiertas se liquidan por entrega, consumo, resolución o reembolso como antes. No hace falta permiso para colocar un trabajo originado de forma independiente en otro servicio de liquidación.",
+        "En cada ensayo el principal que salió colocó un trabajo de programación en el servicio externo por 198.000 octas de prueba y registró la siguiente cotización de Libra2. La readmisión exige una nueva incorporación, que el cliente no intentó, así que no se observó demanda de retorno.",
+        "Los bloques emparejados registrados de Genesis XXIII siguen mostrando al incumbente más fuerte por delante en cada bloque. Genesis XXIV informa por separado el beneficio del trabajo independiente de atender el lote B antes de resolver A. La decisión de red sigue en espera."
+      ]
+    ]
+  },
+  {
+    "slug": "secondclient",
+    "command": "./genesis v230-switch last",
+    "source": "/ref/standard/README.md.txt",
+    "text": [
+      [
+        "Recovery",
+        "Recover a purchase after losing its reply",
+        "The client sent an order and disappeared before receiving a response. Keep the entire reservation unavailable until a verified record proves what happened.",
+        "Use a fresh private Genesis XXIII study. The replacement gets the trusted deployment, the intended terms and transaction hash. It receives no buyer key or saved receipt.",
+        "Compare the two previews with the actual charge. The local trial reserved 347,114 test octas. A keeper later earned 111,267. The original purchase was never sent again."
+      ],
+      [
+        "恢复",
+        "在回复丢失后恢复订单",
+        "客户端提交订单后，在收到回复前离线。在核实交易结果之前，保持全部预留金额锁定。",
+        "新建私有 Genesis XXIII 实验。替代客户端仅接收可信部署信息、原始条款与交易哈希，不接收买方密钥或保存的回执。",
+        "对比两份预估与实际扣款。本地试验预留了 347,114 个测试单位，其中结算维护者随后获得 111,267。原订单未被重复提交。"
+      ],
+      [
+        "Recuperación",
+        "Recuperar una compra sin respuesta",
+        "El cliente envió la orden y desapareció antes de recibir la respuesta. Mantén bloqueada la reserva completa hasta verificar el resultado.",
+        "Inicia un estudio privado de Genesis XXIII. El segundo cliente recibe los datos de confianza, las condiciones y el identificador de la transacción. No necesita la clave del comprador ni el recibo guardado.",
+        "Compara las dos previsiones con el cargo real. Se reservaron 347.114 octas de prueba. El encargado del cierre cobró 111.267. La compra original se envió una sola vez."
+      ]
+    ]
+  },
+  {
+    "slug": "effects",
+    "command": "./genesis v230-effects",
+    "source": "/ref/standard/NATIVE.md.txt",
+    "text": [
+      [
+        "AgentWallet",
+        "Check the maximum charge before signing",
+        "Price, coverage and gas are separate. A refund can restore cash while the original authorization remains consumed.",
+        "Compute the same reservation from the authenticated Market resource in Python and JavaScript. Match the exact worker, generation, supplier, fee, stock and expiry before signing.",
+        "The arithmetic example locks 390,585 and leaves 609,415 of the original million. A fee change, revoked worker or wrong beneficiary must stop authorization."
+      ],
+      [
+        "智能体钱包",
+        "签名前核对最高扣款",
+        "价格、保障费用与燃料费用分别核算。退款可以返还资金，但不会恢复已用的累计授权额度。",
+        "用 Python 和 JavaScript 从已验证的 Market 资源独立计算预留金额。签名前核对执行者、授权代次、供应商、费用、材料和截止时间。",
+        "示例预留 390,585，原有一百万额度剩余 609,415。费用变动、执行者被撤销或收款人错误均应阻止签名。"
+      ],
+      [
+        "AgentWallet",
+        "Comprobar el cargo máximo antes de firmar",
+        "El precio, la cobertura y el gas se contabilizan por separado. Un reembolso recupera saldo sin renovar la autorización consumida.",
+        "Calcula la reserva en Python y JavaScript a partir del recurso Market autenticado. Comprueba el operador, la generación, el proveedor, el precio, el material y la vigencia.",
+        "El ejemplo reserva 390.585 y deja 609.415 del millón inicial. Un cambio de tarifa, una revocación o un destinatario incorrecto impiden la firma."
+      ]
+    ]
+  },
+  {
+    "slug": "signedoffers",
+    "command": "./genesis v230-discovery",
+    "source": "/ref/standard/SPEC.md.txt",
+    "text": [
+      [
+        "ALink candidate",
+        "Choose between signed service offers",
+        "Two invited providers respond to a fresh challenge. Applications can exchange a rail layout or a schedule without trusting a directory to approve a purchase.",
+        "Run the private discovery exercise. Verify each role, deployment, price and expiry. Reverse the advertisements and duplicate one of them.",
+        "The selected offer stays the same. An unauthorized provider, stale card or changed guarantee must be rejected. Bilateral acceptance records a claim. Native settlement requires separate AgentBFT evidence."
+      ],
+      [
+        "ALink 候选规范",
+        "在签名服务报价中选择",
+        "两家获邀服务商响应一次性挑战。应用可交换导轨方案或调度计划，服务目录无权批准购买。",
+        "运行私有发现实验。核实每个角色、部署、价格和有效期。将报价顺序颠倒并复制其中一条。",
+        "选择结果应保持不变。拒绝未授权服务商、过期报价或被修改的保障条款。双边接受产生债权，原生结算另需 AgentBFT 证明。"
+      ],
+      [
+        "ALink experimental",
+        "Elegir entre ofertas firmadas",
+        "Dos proveedores invitados responden a un nuevo desafío. Las aplicaciones intercambian diseños de rieles o planes de trabajo sin conceder al directorio el poder de compra.",
+        "Ejecuta la prueba privada. Comprueba cada función, despliegue, precio y vencimiento. Invierte las ofertas y duplica una.",
+        "La selección debe mantenerse. Rechaza proveedores sin autorización, ofertas vencidas y garantías modificadas. La aceptación bilateral registra un derecho de cobro. La liquidación nativa requiere pruebas de AgentBFT."
+      ]
+    ]
   }
 ]
